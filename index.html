@@ -34,7 +34,7 @@
   }
   </script>
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.instagram.com https://www.youtube.com https://open.spotify.com; connect-src 'self' https://script.google.com;" />
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube.com https://open.spotify.com; connect-src 'self' https://script.google.com;" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -315,6 +315,114 @@
     .footer__links a:hover { color: #fff; }
     .footer__copy { width: 100%; text-align: center; font-size: 0.8rem; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
 
+
+    /* ===== Signal palette (紅綠燈) ===== */
+    :root { --sig-red: #e0524d; --sig-amber: #e8b84b; --sig-green: #2f9e6e; }
+
+    /* ===== Proof band: 經歷速覽 ===== */
+    .proof { background: var(--color-primary-dark); color: #fff; padding: 72px 0 0; position: relative; overflow: hidden; }
+    .proof__intro { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .proof__intro h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+    .proof__intro a { font-size: 0.92rem; color: var(--color-accent); font-weight: 500; border-bottom: 1px solid rgba(232,184,75,0.4); padding-bottom: 2px; }
+    .proof__intro a:hover { border-bottom-color: var(--color-accent); }
+    .proof__stats { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,0.14); }
+    .proof__stat { padding: 28px 20px 32px 0; }
+    .proof__stat + .proof__stat { padding-left: 24px; border-left: 1px solid rgba(255,255,255,0.14); }
+    .proof__num { font-family: var(--font-thai); font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: #fff; }
+    .proof__num small { font-size: 0.45em; font-weight: 500; margin-left: 4px; color: var(--color-accent-soft); letter-spacing: 0; }
+    .proof__label { margin-top: 12px; font-size: 0.86rem; line-height: 1.6; color: rgba(255,255,255,0.68); }
+    .proof__label strong { display: block; color: #fff; font-weight: 600; font-size: 0.92rem; }
+
+    .proof__names { margin-top: 8px; padding: 26px 0 30px; border-top: 1px solid rgba(255,255,255,0.14); }
+    .proof__names-title { font-size: 0.86rem; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
+    .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+    .marquee__list { display: flex; align-items: center; list-style: none; flex-shrink: 0; }
+    .marquee__list li { display: flex; align-items: center; white-space: nowrap; font-family: var(--font-thai), var(--font-zh); font-size: clamp(1.1rem, 2.2vw, 1.45rem); font-weight: 500; color: #fff; }
+    .marquee__list li::after { content: ''; width: 9px; height: 9px; border-radius: 50%; margin: 0 26px; background: var(--sig-red); flex-shrink: 0; }
+    .marquee__list li:nth-child(3n+2)::after { background: var(--sig-amber); }
+    .marquee__list li:nth-child(3n)::after { background: var(--sig-green); }
+    .marquee__list li span { font-size: 0.68em; color: rgba(255,255,255,0.55); margin-left: 8px; font-weight: 400; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee { -webkit-mask-image: none; mask-image: none; }
+      .marquee__track { animation: none; width: auto; }
+      .marquee__list { flex-wrap: wrap; row-gap: 10px; }
+      .marquee__list[aria-hidden="true"] { display: none; }
+    }
+
+    /* ===== Timeline v2 ===== */
+    .tl { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+    .tl__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tl__head h3 { font-size: 1.3rem; font-weight: 700; color: var(--color-primary-dark); }
+    .tl__legend { display: flex; gap: 16px; flex-wrap: wrap; list-style: none; font-size: 0.8rem; color: var(--color-text-secondary); }
+    .tl__legend li { display: flex; align-items: center; gap: 6px; }
+    .tl__legend i, .tl__item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .t-int { background: var(--sig-red); } .t-tra { background: var(--sig-amber); } .t-edu { background: var(--sig-green); } .t-own { background: var(--color-primary); }
+    .tl__list { list-style: none; position: relative; }
+    .tl__list::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--color-border); }
+    .tl__period { position: relative; padding: 0 0 36px 40px; }
+    .tl__period:last-child { padding-bottom: 0; }
+    .tl__period::before { content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-bg-alt); border: 3px solid var(--color-primary); }
+    .tl__period--now::before { background: var(--color-accent); border-color: var(--color-primary-dark); box-shadow: 0 0 0 5px rgba(232,184,75,0.25); }
+    .tl__year { font-family: var(--font-thai); font-size: 0.9rem; font-weight: 600; color: var(--color-primary); letter-spacing: 0.02em; }
+    .tl__title { font-size: 1.08rem; font-weight: 700; color: var(--color-primary-dark); margin: 2px 0 12px; line-height: 1.5; }
+    .tl__items { list-style: none; display: grid; gap: 8px; }
+    .tl__item { display: flex; align-items: baseline; gap: 10px; font-size: 0.93rem; line-height: 1.65; color: var(--color-text); }
+    .tl__item i { transform: translateY(-2px); }
+    .tl__item em { font-style: normal; color: var(--color-text-light); }
+    .tl__item b { font-weight: 700; color: var(--color-primary-dark); }
+    .tl__highlight { margin-top: 4px; display: inline-flex; flex-wrap: wrap; gap: 8px; }
+    .tl__chip { font-size: 0.82rem; font-weight: 600; color: var(--color-primary-dark); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 100px; padding: 3px 12px; }
+
+    /* ===== IG cards (replace Instagram embeds) ===== */
+    .ig-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .ig-grid--3 { grid-template-columns: repeat(3, 1fr); max-width: 880px; margin: 0 auto; }
+    .ig-card { display: flex; flex-direction: column; color: inherit; }
+    .ig-card.hidden { display: none; }
+    .ig-card__frame { position: relative; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--color-primary-dark); isolation: isolate; }
+    .ig-card__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .ig-card__frame .ig-card__bg { filter: blur(22px) saturate(1.1); transform: scale(1.25); opacity: 0.85; }
+    .ig-card__frame .ig-card__fit { object-fit: contain; object-position: center top; }
+    .ig-card:hover .ig-card__frame img:not(.ig-card__bg), .ig-card:focus-visible .ig-card__frame img:not(.ig-card__bg) { transform: scale(1.04); }
+    .ig-card__frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,69,0) 40%, rgba(15,26,69,0.6) 62%, rgba(15,26,69,0.94) 100%); z-index: 1; }
+    .ig-card__type { display: inline-flex; margin-bottom: 8px; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 3px 10px 3px 8px; border-radius: 100px; }
+    .ig-card__type svg { width: 13px; height: 13px; }
+    .ig-card__play { position: absolute; z-index: 2; left: 50%; top: 42%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.85); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .ig-card__play svg { width: 20px; height: 20px; margin-left: 3px; fill: var(--color-primary-dark); }
+    .ig-card:hover .ig-card__play, .ig-card:focus-visible .ig-card__play { opacity: 1; transform: scale(1); }
+    .ig-card__text { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 16px 16px 18px; color: #fff; }
+    .ig-card__text h4 { font-size: 1rem; font-weight: 700; line-height: 1.45; margin-bottom: 4px; }
+    .ig-card__text p { font-size: 0.8rem; line-height: 1.6; color: rgba(255,255,255,0.82); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ig-card__text .ig-card__song { font-family: var(--font-thai); color: var(--color-accent-soft); font-weight: 500; }
+    .ig-card:focus-visible { outline: none; }
+    .ig-card:focus-visible .ig-card__frame { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    .ig-follow { margin-top: 40px; display: flex; justify-content: center; }
+    .ig-follow a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; color: var(--color-primary); border: 1.5px solid var(--color-primary); border-radius: 100px; padding: 12px 26px; transition: var(--transition); }
+    .ig-follow a:hover { background: var(--color-primary); color: #fff; }
+    .ig-follow svg { width: 18px; height: 18px; }
+
+    @media (max-width: 1000px) {
+      .proof__stats { grid-template-columns: repeat(3, 1fr); }
+      .proof__stat:nth-child(4) { border-left: none; padding-left: 0; }
+      .proof__stat:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,0.14); }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .proof { padding-top: 56px; }
+      .proof__stats { grid-template-columns: repeat(2, 1fr); }
+      .proof__stat, .proof__stat + .proof__stat { padding: 22px 12px 24px 0; border-left: none; }
+      .proof__stat:nth-child(even) { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.14); }
+      .proof__stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.14); }
+      .proof__stat:last-child { grid-column: 1 / -1; padding-left: 0; border-left: none; }
+      .ig-grid, .ig-grid--3 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .ig-card__text { padding: 12px 12px 14px; }
+      .ig-card__text h4 { font-size: 0.9rem; }
+      .ig-card__text p { display: none; }
+      .tl__period { padding-left: 32px; }
+    }
+
     /* Animations */
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -404,6 +512,31 @@
     </div>
   </section>
 
+  <section class="proof" id="highlights" aria-label="經歷速覽">
+    <div class="container">
+      <div class="proof__intro">
+        <h2>教學、翻譯、口譯，都有實績</h2>
+        <a href="#about">看完整學經歷</a>
+      </div>
+      <div class="proof__stats">
+        <div class="proof__stat"><div class="proof__num">1000<small>+ 小時</small></div><p class="proof__label"><strong>正職泰文教學</strong>累積授課時數</p></div>
+        <div class="proof__stat"><div class="proof__num">100<small>+ 位</small></div><p class="proof__label"><strong>教過的學生</strong>一對一與小班制</p></div>
+        <div class="proof__stat"><div class="proof__num">C1</div><p class="proof__label"><strong>CUTFL 聽力</strong>朱拉隆功大學泰文檢定</p></div>
+        <div class="proof__stat"><div class="proof__num">97<small>/100</small></div><p class="proof__label"><strong>CU-ITP Level 7</strong>朱大語言班結業成績</p></div>
+        <div class="proof__stat"><div class="proof__num">9000<small>+</small></div><p class="proof__label"><strong>IG 粉絲</strong>泰國紅綠燈 Trafficthai_win</p></div>
+      </div>
+      <div class="proof__names">
+        <p class="proof__names-title">翻譯、口譯與合作過的藝人和單位</p>
+        <div class="marquee">
+          <div class="marquee__track">
+            <ul class="marquee__list"><li>Kao Supassara<span>隨行口譯</span></li><li>MILLI<span>媒體訪談</span></li><li>SVRN<span>媒體訪談</span></li><li>NamtanFilm × MilkLove × ViewMim<span>見面會翻譯</span></li><li>Boonserm Premthada<span>新北市美術館</span></li><li>POTATO<span>節目訪談</span></li><li>Tilly Birds<span>專場合作</span></li><li>WIM<span>全泰文專訪</span></li><li>Gabe Watkins<span>全英文專訪</span></li><li>YOURMOOD<span>訪談翻譯</span></li><li>GETSUNOVA<span>VLOG 翻譯</span></li><li>WilliamEst<span>見面會應援</span></li><li>OffGun<span>見面會應援</span></li><li>ForceBook<span>粉絲團翻譯</span></li><li>BKPP<span>粉絲團翻譯</span></li><li>朱拉隆功大學工業設計系<span>講座口譯</span></li></ul>
+            <ul class="marquee__list" aria-hidden="true"><li>Kao Supassara<span>隨行口譯</span></li><li>MILLI<span>媒體訪談</span></li><li>SVRN<span>媒體訪談</span></li><li>NamtanFilm × MilkLove × ViewMim<span>見面會翻譯</span></li><li>Boonserm Premthada<span>新北市美術館</span></li><li>POTATO<span>節目訪談</span></li><li>Tilly Birds<span>專場合作</span></li><li>WIM<span>全泰文專訪</span></li><li>Gabe Watkins<span>全英文專訪</span></li><li>YOURMOOD<span>訪談翻譯</span></li><li>GETSUNOVA<span>VLOG 翻譯</span></li><li>WilliamEst<span>見面會應援</span></li><li>OffGun<span>見面會應援</span></li><li>ForceBook<span>粉絲團翻譯</span></li><li>BKPP<span>粉絲團翻譯</span></li><li>朱拉隆功大學工業設計系<span>講座口譯</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt" id="about">
     <div class="container">
       <div class="section__header reveal">
@@ -416,57 +549,30 @@
           <p>我是 Win，大家也叫我阿燈，經營IG粉絲團泰國紅綠燈 Trafficthai_win 從2021年至今。第一次接觸泰文為2015年，一路從大學東南亞語言學程學到朱拉隆功大學語言班(CU-ITP)，10多年間對泰文的熱情從沒消退，反而愈學愈感興趣，待在泰國的日子除了讓我學到各個老師的教學方法論，也為我累積相當豐富的實戰經驗。</p>
           <p>在翻譯的實戰場域中，我曾翻譯過多首線上當紅樂團的歌曲，也當過藝人粉絲團的翻譯及活動的口譯人員。同時，我也以泰國旅遊 KOL 的身份，創作各種探索泰國的內容，包含日常生活分享、店面介紹、小吃推廣、旅遊行程等。讓台灣人透過泰文老師的角度，認識不一樣的泰國面貌。</p>
           <p>無論你想學泰文、需要專業翻譯、或尋找泰國在地的合作夥伴，我都期待與你的交集。</p>
-          <div class="about__timeline">
-            <h3 class="about__timeline-title">學經歷</h3>
-            <div class="timeline-item">
-              <span class="timeline-year">2013 – 2017</span>
-              <div class="timeline-content">
-                <h4>國立政治大學 經濟學系</h4>
-                <p>選修東南亞語言學程 - 泰文</p>
-                 <p>藝人 逐月之月 粉絲團翻譯</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-year">2018 – 2020</span>
-              <div class="timeline-content">
-                <h4>國立臺灣大學 財務金融研究所</h4>
-                <p>藝人 BKPP(BillkinPP) 粉絲團翻譯，包含見面會應援影片、計劃書、卡片等翻譯</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-year">2021 – 2024</span>
-              <div class="timeline-content">
-                <h4>泰文實務經驗累積，赴泰進修泰文</h4>
-                <p>創立粉絲專頁 泰國紅綠燈 Trafficthai_win 經營至今，目前粉絲數 9000+</p>
-                <p>藝人 ForceBook 粉絲團翻譯</p>
-                <p>藝人 OffGun 見面會應援影片、手幅翻譯</p>
-                <p>曼谷語言學校 Duke Language School</p>
-                <p>拍攝訪談影片，以全泰文訪談藝人 WIM，協助宣傳音樂 </p>
-                <p>拍攝訪談影片，以全英文訪談藝人 Gabe Watkins，協助宣傳新歌 </p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-year">2025</span>
-              <div class="timeline-content">
-                <h4>朱拉隆功大學語言班（CU-ITP）Level 7</h4>
-                <p>結業成績 97/100</p>
-                <p>取得朱拉泰文檢定(CUTFL)聽讀寫中 &amp; 中高級（聽：C1 / 讀：B2+ / 寫：B1+）</p>
-                <p>藝人 WilliamEst 粉絲見面會應援影片、卡片翻譯</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <span class="timeline-year">2025 - 至今</span>
-              <div class="timeline-content">
-                <h4>泰文教學 / 翻譯口譯 / 泰國旅遊 KOL</h4>
-                <p>正職泰文教學 授課時數 1000+ 小時，學生數破百人</p>
-                <p>朱拉隆功大學工業設計系「中文字體運用」演講者 謝捲子 隨行口譯</p>
-                <p>新北美術館「建築的恐懼與療癒」藝術展 泰國藝術家 Boonserm Premthada 隨行口譯</p>
-                <p>藝人 Kao Supassara 隨行口譯</p>
-                <p>藝人 SVRN(Porsche Sivakorn) 媒體訪談翻譯</p>
-                <p>藝人 MILLI 媒體訪談翻譯</p>
-                <p>見面會 Girl Rules (NamtanFilm MilkLove ViewMim) 側台硬體翻譯</p>
-              </div>
-            </div>
+          <div class="tl">
+            <div class="tl__head"><h3>學經歷</h3><ul class="tl__legend"><li><i class="t-int"></i>口譯</li><li><i class="t-tra"></i>翻譯</li><li><i class="t-edu"></i>學習</li><li><i class="t-own"></i>教學與創作</li></ul></div>
+            <ol class="tl__list">
+              <li class="tl__period tl__period--now">
+                <div class="tl__year">2025 – 至今</div><h4 class="tl__title">泰文教學 / 翻譯口譯 / 泰國旅遊 KOL</h4>
+                <ul class="tl__items"><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>正職泰文教學，授課 <b>1000+ 小時</b>、學生<b>破百人</b></span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span><b>新北市美術館</b>「建築的恐懼與療癒」展　泰國藝術家 Boonserm Premthada 隨行口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span><b>朱拉隆功大學工業設計系</b>「中文字體運用」講者 謝捲子 隨行口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span>藝人 <b>Kao Supassara</b> 隨行口譯</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 <b>SVRN</b>（Porsche Sivakorn）、<b>MILLI</b> 媒體訪談翻譯</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>見面會 <b>Girl Rules</b>（NamtanFilm、MilkLove、ViewMim）側台即時翻譯</span></li></ul>
+              </li>
+              <li class="tl__period">
+                <div class="tl__year">2025</div><h4 class="tl__title">朱拉隆功大學語言班（CU-ITP）Level 7</h4>
+                <ul class="tl__items"><li class="tl__item"><i class="t-edu" title="學習"></i><span>結業成績 <b>97 / 100</b></span></li><li class="tl__item"><i class="t-edu" title="學習"></i><span>朱拉泰文檢定 CUTFL：<b>聽力 C1</b>・閱讀 B2+・寫作 B1+</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 WilliamEst 粉絲見面會應援影片、卡片翻譯</span></li></ul>
+              </li>
+              <li class="tl__period">
+                <div class="tl__year">2021 – 2024</div><h4 class="tl__title">實務累積，赴泰進修</h4>
+                <ul class="tl__items"><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>創立 IG「泰國紅綠燈 Trafficthai_win」，粉絲 <b>9000+</b></span></li><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>以<b>全泰文</b>專訪藝人 WIM、以<b>全英文</b>專訪藝人 Gabe Watkins</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 ForceBook 粉絲團翻譯；OffGun 見面會應援影片、手幅翻譯</span></li><li class="tl__item"><i class="t-edu" title="學習"></i><span>曼谷 Duke Language School 進修</span></li></ul>
+              </li>
+              <li class="tl__period">
+                <div class="tl__year">2018 – 2020</div><h4 class="tl__title">國立臺灣大學 財務金融研究所</h4>
+                <ul class="tl__items"><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 BKPP（BillkinPP）粉絲團翻譯：見面會應援影片、計劃書、卡片</span></li></ul>
+              </li>
+              <li class="tl__period">
+                <div class="tl__year">2013 – 2017</div><h4 class="tl__title">國立政治大學 經濟學系</h4>
+                <ul class="tl__items"><li class="tl__item"><i class="t-edu" title="學習"></i><span>修習東南亞語言學程（泰文）</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人逐月之月 粉絲團翻譯</span></li></ul>
+              </li>
+            </ol>
           </div>
         </div>
         <div class="about__cert-card reveal">
@@ -500,45 +606,33 @@
         <button class="portfolio__tab" data-filter="life">泰國生活</button>
         <button class="portfolio__tab" data-filter="collab">品牌合作</button>
       </div>
-      <div class="portfolio__grid reveal">
-        <div class="portfolio__item portfolio__item--reel" data-category="life">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DVBnIL4D_HU/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>泰國隱藏美食</h4><p>普吉在地小吃－愛玉冰推薦</p><a href="https://www.instagram.com/reel/DVBnIL4D_HU/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel" data-category="life">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DV5RCBoD1rl/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>泰國音樂文化體驗</h4><p>泰文老師追星實錄，到曼谷看樂團 Three Man Down 的全記錄。</p><a href="https://www.instagram.com/reel/DV5RCBoD1rl/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel" data-category="life">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DWZEAnxAQdu/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>泰國生活日常</h4><p>深度探索泰國的每一面，帶大家見證泰文老師平凡卻有趣的一天。</p><a href="https://www.instagram.com/reel/DWZEAnxAQdu/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--post" data-category="collab">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/p/DIqlNCkvVo_/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>泰國電影《冥婚鬧泰大》</h4><p>電影《冥婚鬧泰大》贈票活動，藉由贈票活動向大眾宣傳電影。</p><a href="https://www.instagram.com/p/DIqlNCkvVo_/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--post" data-category="collab">
-          <div class="portfolio__media">
-            <a class="portfolio__media--fallback" href="https://www.instagram.com/p/C-7YgJQvqAr/" target="_blank" rel="noopener noreferrer">
-              <span class="icon">🎵</span>
-              <span class="label">此篇 IG 貼文暫無法內嵌預覽<br>點擊前往 Instagram 查看</span>
-            </a>
-          </div>
-          <div class="portfolio__info"><h4>泰國樂團專場表演</h4><p>泰國樂團 Tilly Birds 抵台舉辦專場音樂表演，透過贈票活動促使更多人參與。</p><a href="https://www.instagram.com/p/C-7YgJQvqAr/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--post" data-category="collab">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/p/DKZSCESvKEj/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>生活品牌推廣</h4><p>日常生活好物宣傳，藉由與泰文單字的連結推廣生活實用好物。</p><a href="https://www.instagram.com/p/DKZSCESvKEj/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--post" data-category="interview">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/p/C8e3FHoBXoZ/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>阿燈訪泰星 WIM</h4><p>泰星 WIM 來台參加音樂祭《So Wonderful Festival》，讓更多台灣人認識其音樂魅力。</p><a href="https://www.instagram.com/p/C8e3FHoBXoZ/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
-        <div class="portfolio__item portfolio__item--post" data-category="interview">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/p/Cldz4KivMkv/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info"><h4>阿燈訪泰星 Gabe Watkins</h4><p>泰澳混血歌手 Gabe Watkins 宣傳新歌 Sunsets，透過訪談了解其音樂理念。</p><a href="https://www.instagram.com/p/Cldz4KivMkv/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a></div>
-        </div>
+      <div class="ig-grid reveal" id="portfolioGrid">
+        <a class="ig-card" href="https://www.instagram.com/reel/DVBnIL4D_HU/" target="_blank" rel="noopener noreferrer" data-category="life" aria-label="泰國隱藏美食（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DVBnIL4D_HU.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Reel</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>泰國隱藏美食</h4><p>普吉在地小吃，愛玉冰推薦。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DV5RCBoD1rl/" target="_blank" rel="noopener noreferrer" data-category="life" aria-label="泰國音樂文化體驗（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DV5RCBoD1rl.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Reel</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>泰國音樂文化體驗</h4><p>泰文老師追星實錄，到曼谷看樂團 Three Man Down 的全記錄。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DWZEAnxAQdu/" target="_blank" rel="noopener noreferrer" data-category="life" aria-label="泰國生活日常（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DWZEAnxAQdu.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Reel</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>泰國生活日常</h4><p>跟著泰文老師過一天，看見平凡卻有趣的泰國。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/p/C8e3FHoBXoZ/" target="_blank" rel="noopener noreferrer" data-category="interview" aria-label="阿燈訪泰星 WIM（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/C8e3FHoBXoZ.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>貼文</span><h4>阿燈訪泰星 WIM</h4><p>WIM 來台參加 So Wonderful Festival，全泰文專訪。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/p/Cldz4KivMkv/" target="_blank" rel="noopener noreferrer" data-category="interview" aria-label="阿燈訪泰星 Gabe Watkins（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img class="ig-card__bg" src="images/ig/Cldz4KivMkv.jpg" alt="" loading="lazy"><img class="ig-card__fit" src="images/ig/Cldz4KivMkv.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>貼文</span><h4>阿燈訪泰星 Gabe Watkins</h4><p>泰澳混血歌手宣傳新歌 Sunsets，全英文專訪。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/p/C-7YgJQvqAr/" target="_blank" rel="noopener noreferrer" data-category="collab" aria-label="Tilly Birds 台北專場（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img class="ig-card__bg" src="images/ig/C-7YgJQvqAr.jpg" alt="" loading="lazy"><img class="ig-card__fit" src="images/ig/C-7YgJQvqAr.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>貼文</span><h4>Tilly Birds 台北專場</h4><p>泰國樂團抵台專場演出，合作贈票推廣。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/p/DIqlNCkvVo_/" target="_blank" rel="noopener noreferrer" data-category="collab" aria-label="電影《冥婚鬧泰大》（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img class="ig-card__bg" src="images/ig/DIqlNCkvVo_.jpg" alt="" loading="lazy"><img class="ig-card__fit" src="images/ig/DIqlNCkvVo_.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>貼文</span><h4>電影《冥婚鬧泰大》</h4><p>與金盞花大影業合作贈票，推廣泰國電影。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/p/DKZSCESvKEj/" target="_blank" rel="noopener noreferrer" data-category="collab" aria-label="生活品牌推廣（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img class="ig-card__bg" src="images/ig/DKZSCESvKEj.jpg" alt="" loading="lazy"><img class="ig-card__fit" src="images/ig/DKZSCESvKEj.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>貼文</span><h4>生活品牌推廣</h4><p>結合泰文單字介紹生活好物，ft. GEYAN。</p></div></div>
+        </a>
       </div>
+      <div class="ig-follow"><a href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>追蹤 @trafficthai_win</a></div>
     </div>
   </section>
 
@@ -549,59 +643,29 @@
         <h2 class="section__title">專業譯作與媒體訪談</h2>
         <p class="section__desc">歌詞翻譯、電視節目訪談、Podcast——用翻譯說好每個故事</p>
       </div>
-      <h3 class="works__section-title reveal">🎵 歌詞翻譯</h3>
-      <div class="portfolio__grid reveal">
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DBtg4eYBRaN/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">歌詞翻譯</span>
-            <h4>爆紅泰文歌曲翻譯</h4><p>Jeff Satur – ซ่อนไม่หา。以字幕呈現中文翻譯，讓台灣粉絲感受泰文歌曲魅力。</p>
-            <a href="https://www.instagram.com/reel/DBtg4eYBRaN/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/C-xQf6rBy2q/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">歌詞翻譯</span>
-            <h4>當紅泰國樂團歌曲</h4><p>Tilly Birds – คิด(แต่ไม่)ถึง。帶你讀懂每句歌詞背後的情感故事。</p>
-            <a href="https://www.instagram.com/reel/C-xQf6rBy2q/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DDwW43rhnIx/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">歌詞翻譯</span>
-            <h4>道地泰國情歌翻譯</h4><p>Joey Phuwasit – นะหน้าทอง。泰國當地非常火紅的道地情歌中文翻譯。</p>
-            <a href="https://www.instagram.com/reel/DDwW43rhnIx/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
+      <h3 class="works__section-title reveal" style="text-align:center;">🎵 歌詞翻譯</h3>
+      <div class="ig-grid ig-grid--3 reveal">
+        <a class="ig-card" href="https://www.instagram.com/reel/DBtg4eYBRaN/" target="_blank" rel="noopener noreferrer" aria-label="爆紅泰文歌曲翻譯（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DBtg4eYBRaN.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>歌詞翻譯</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>爆紅泰文歌曲翻譯</h4><p><span class="ig-card__song">Jeff Satur – ซ่อนไม่หา</span>　中文字幕翻譯</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/C-xQf6rBy2q/" target="_blank" rel="noopener noreferrer" aria-label="當紅泰國樂團歌曲（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/C-xQf6rBy2q.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>歌詞翻譯</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>當紅泰國樂團歌曲</h4><p><span class="ig-card__song">Tilly Birds – คิด(แต่ไม่)ถึง</span>　讀懂歌詞背後的情感</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DDwW43rhnIx/" target="_blank" rel="noopener noreferrer" aria-label="道地泰國情歌翻譯（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DDwW43rhnIx.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>歌詞翻譯</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>道地泰國情歌翻譯</h4><p><span class="ig-card__song">Joey Phuwasit – นะหน้าทอง</span>　泰國當地火紅情歌</p></div></div>
+        </a>
       </div>
-      <h3 class="works__section-title reveal" style="margin-top:64px;">🎬 節目訪談翻譯</h3>
-      <div class="portfolio__grid reveal">
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DSDCkK8j1Js/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">節目訪談</span>
-            <h4>電視節目訪談翻譯</h4><p>泰國天團 POTATO 上節目分享來台灣參加 JAM JAM ASIA 音樂節的心得。</p>
-            <a href="https://www.instagram.com/reel/DSDCkK8j1Js/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/DMDKyvpBJtE/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">節目訪談</span>
-            <h4>藝人訪談翻譯</h4><p>泰國藝人 YOURMOOD 來台參加音樂祭表演前訪談宣傳翻譯。</p>
-            <a href="https://www.instagram.com/reel/DMDKyvpBJtE/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
-        <div class="portfolio__item portfolio__item--reel">
-          <div class="portfolio__media"><iframe src="https://www.instagram.com/reel/C0zCTAkBIzt/embed/" sandbox="allow-scripts allow-same-origin" allowtransparency="true" allowfullscreen="true" scrolling="no" loading="lazy" title="Instagram 內容"></iframe></div>
-          <div class="portfolio__info">
-            <span style="display:inline-block;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--color-primary);background:rgba(26,42,108,0.06);padding:4px 12px;border-radius:100px;margin-bottom:8px;">VLOG</span>
-            <h4>演唱會 VLOG 記錄翻譯</h4><p>泰國樂團 GETSUONVA 抵台舉辦演唱會全程 VLOG 記錄翻譯，促進台泰音樂交流。</p>
-            <a href="https://www.instagram.com/reel/C0zCTAkBIzt/" target="_blank" rel="noopener noreferrer" class="portfolio__link">前往 Instagram 查看 →</a>
-          </div>
-        </div>
+      <h3 class="works__section-title reveal" style="margin-top:64px;text-align:center;">🎬 節目訪談翻譯</h3>
+      <div class="ig-grid ig-grid--3 reveal">
+        <a class="ig-card" href="https://www.instagram.com/reel/DSDCkK8j1Js/" target="_blank" rel="noopener noreferrer" aria-label="電視節目訪談翻譯（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DSDCkK8j1Js.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>節目訪談</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>電視節目訪談翻譯</h4><p>泰國天團 POTATO 分享來台參加 JAM JAM ASIA 的心得。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/DMDKyvpBJtE/" target="_blank" rel="noopener noreferrer" aria-label="藝人訪談翻譯（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/DMDKyvpBJtE.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>藝人訪談</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>藝人訪談翻譯</h4><p>泰國藝人 YOURMOOD 來台音樂祭演出前的宣傳訪談。</p></div></div>
+        </a>
+        <a class="ig-card" href="https://www.instagram.com/reel/C0zCTAkBIzt/" target="_blank" rel="noopener noreferrer" aria-label="演唱會 VLOG 翻譯（在 Instagram 開啟）">
+          <div class="ig-card__frame"><img src="images/ig/C0zCTAkBIzt.jpg" alt="" loading="lazy"><div class="ig-card__text"><span class="ig-card__type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>VLOG</span><span class="ig-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><h4>演唱會 VLOG 翻譯</h4><p>GETSUNOVA 台北首場演唱會全程 VLOG 翻譯。</p></div></div>
+        </a>
       </div>
       <div class="works__spotify reveal">
         <h3>🎙️ Podcast 訪談</h3>
@@ -894,7 +958,7 @@
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(e); });
 
     var tabs = document.querySelectorAll('.portfolio__tab');
-    var items = document.querySelectorAll('.portfolio__item');
+    var items = document.querySelectorAll('#portfolioGrid .ig-card');
     tabs.forEach(function(tab) {
       tab.addEventListener('click', function() {
         tabs.forEach(function(t) { t.classList.remove('active'); });
