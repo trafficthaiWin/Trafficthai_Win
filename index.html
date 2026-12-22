@@ -117,10 +117,11 @@
     .lead p { margin-top: 12px; max-width: 40em; font-size: 1.05rem; }
     .cases { display: grid; gap: 28px; }
     .case { display: grid; grid-template-columns: 250px 3fr 4fr; gap: 20px; }
-    .case > img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+    .shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; }
+    .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .case .txt { display: flex; flex-direction: column; border-top: 3px solid var(--c); padding-top: 14px; }
     .case h3 { margin: 0 0 8px; font-size: 1.4rem; } .when { color: var(--soft); } .src { margin-top: auto; font-size: 0.9rem; color: var(--soft); }
-    .film { position: relative; display: block; height: 100%; } .film img { width: 100%; height: 100%; object-fit: cover; }
+    .case .vid { position: relative; } .film { position: absolute; inset: 0; display: block; } .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .film span { position: absolute; left: 14px; bottom: 14px; padding: 6px 16px; border-radius: 20px; background: #fff; color: var(--ink); font-weight: 600; font-size: 0.95rem; } .film:hover span { background: var(--c); color: #fff; }
     .jobs { width: 100%; border-collapse: collapse; } .jobs th, .jobs td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); vertical-align: baseline; }
     .jobs thead th { font-size: 0.92rem; font-weight: 500; color: var(--soft); padding-block: 0 8px; border-bottom: 2px solid var(--c); }
@@ -277,22 +278,22 @@
       <div class="cases">
         <article class="case">
           <div class="txt"><h3>Boonserm Premthada</h3><p>新北市美術館「建築的恐懼與療癒」展，為這位泰國藝術家擔任隨行口譯</p><p class="when">2025 年 10 月</p><p class="src">影片來源：新北市美術館</p></div>
-          <img src="images/work/ntcam-1.jpg?v=2" width="1000" height="750" alt="Win 與藝術家 Boonserm Premthada、兩位僧侶站在葉片裝置作品中" loading="lazy">
+          <div class="shot"><img src="images/work/ntcam-1.jpg?v=2" width="1000" height="750" alt="Win 與藝術家 Boonserm Premthada、兩位僧侶站在葉片裝置作品中" loading="lazy"></div>
           <div class="vid"><a class="film" href="https://www.instagram.com/reel/DSpJ8WiAoVJ/" target="_blank" rel="noopener noreferrer" aria-label="新北市美術館成果影片（在 Instagram 開啟）"><img src="images/work/ntcam-video.jpg" alt="" loading="lazy"><span>看影片</span></a></div>
         </article>
         <article class="case">
           <div class="txt"><h3>POTATO</h3><p>泰國樂團台灣演出，後台隨行與媒體採訪口譯</p><p class="when">2026 年 9 月</p><p class="src">影片來源：NAC 可以娛樂</p></div>
-          <img src="images/work/potato.jpg?v=2" width="1000" height="750" alt="Win 與 POTATO 樂團合照" loading="lazy">
+          <div class="shot"><img src="images/work/potato.jpg?v=2" width="1000" height="750" alt="Win 與 POTATO 樂團合照" loading="lazy"></div>
           <div class="vid"><a class="film" href="https://www.instagram.com/reel/DdBbDvxhkLV/" target="_blank" rel="noopener noreferrer" aria-label="POTATO 台灣演出影片（在 Instagram 開啟）"><img src="images/work/potato-video.jpg" alt="" loading="lazy"><span>看影片</span></a></div>
         </article>
         <article class="case">
           <div class="txt"><h3>MILLI</h3><p>ETtoday 星光雲專訪，媒體訪談口譯</p><p class="when">2026 年 9 月</p><p class="src">影片來源：ETtoday 星光雲</p></div>
-          <img src="images/work/milli.jpg?v=2" width="1000" height="750" alt="Win 與 MILLI 合照" loading="lazy">
+          <div class="shot"><img src="images/work/milli.jpg?v=2" width="1000" height="750" alt="Win 與 MILLI 合照" loading="lazy"></div>
           <div class="vid"><iframe src="https://www.youtube.com/embed/MQHkDktezwo" sandbox="allow-scripts allow-same-origin" title="MILLI 專訪影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         </article>
         <article class="case">
           <div class="txt"><h3>SVRN（Porsche Sivakorn）</h3><p>TVBS 新聞專訪，媒體訪談口譯</p><p class="when">2026 年 6 月</p><p class="src">影片來源：TVBS NEWS</p></div>
-          <img src="images/work/svrn.jpg?v=2" width="1000" height="750" alt="Win 與 SVRN 合照" loading="lazy">
+          <div class="shot"><img src="images/work/svrn.jpg?v=2" width="1000" height="750" alt="Win 與 SVRN 合照" loading="lazy"></div>
           <div class="vid"><iframe src="https://www.youtube.com/embed/4Yw5bqXbeg8" sandbox="allow-scripts allow-same-origin" title="SVRN 專訪影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         </article>
       </div>
