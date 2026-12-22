@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noimageindex" />
   <meta name="format-detection" content="telephone=no, date=no, address=no" />
   <title>泰國紅綠燈 Win｜泰文口譯翻譯、泰文課程、KOL 合作</title>
   <meta name="description" content="阿燈 Win：泰文口譯與翻譯、線上泰文課程、KOL 影片拍攝。曾為新北市美術館、朱拉隆功大學講座與 MILLI、SVRN、POTATO 等泰國藝人口譯。" />
@@ -49,7 +50,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; min-width: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body { font: 400 16px/1.8 var(--font); color: var(--ink); background: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-    img { display: block; max-width: 100%; height: auto; }
+    img { display: block; max-width: 100%; height: auto; -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
     a { color: inherit; }
     p, figcaption, .lamp span { text-wrap: pretty; }
     ul, ol { list-style: none; padding: 0; }
@@ -78,7 +79,7 @@
 
     /* 首屏 */
     .hero { background: var(--warm); padding: 32px 0 56px; }
-    .hero .top { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center; }
+    .hero .top { display: grid; grid-template-columns: 1fr 330px; gap: 56px; align-items: center; }
     .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.25; letter-spacing: -0.01em; }
     .hero h1 small { display: block; margin-top: 10px; font-size: 0.46em; font-weight: 500; letter-spacing: 0; }
     .hero h1 + p { margin-top: 22px; max-width: 35em; font-size: 1.08rem; }
@@ -94,7 +95,7 @@
     .flip.is-back .mini img { opacity: 0; } .flip.is-back .mini img + img { opacity: 1; }
     .peek b { position: relative; display: table; margin: -13px auto 0; padding: 3px 12px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.45; white-space: nowrap; }
     @media (hover: hover) { .flip:hover .peek { transform: scale(1.06); } }
-    .art::after { content: ''; position: absolute; z-index: -2; right: 0; top: 0; width: 252px; height: 216px; background: radial-gradient(circle, #e08d57 2.2px, transparent 2.6px) 0 0 / 18px 18px; }
+    .art::after { content: ''; position: absolute; z-index: -2; right: 0; top: 0; width: 216px; height: 180px; background: radial-gradient(circle, #e08d57 2.2px, transparent 2.6px) 0 0 / 18px 18px; }
     .ask-h { font-size: 1.2rem; margin: 26px 0 18px; }
     .signal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .lamp { display: grid; grid-template-columns: 92px 1fr; column-gap: 18px; align-content: center; text-decoration: none; border-radius: 48px; }
@@ -184,7 +185,7 @@
     label em { margin-left: 6px; font-size: 0.85rem; font-weight: 500; color: #b23a2e; }
     select { appearance: none; -webkit-appearance: none; padding-right: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231a2247' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center; }
     .note { margin-top: 14px; min-height: 1.8em; font-weight: 500; }
-    .foot { border-top: 1px solid var(--line); padding: 28px 0; color: var(--soft); font-size: 0.95rem; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    .foot { border-top: 1px solid var(--line); padding: 28px 0; color: var(--soft); font-size: 0.95rem; } .foot .wrap span { margin-right: 76px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
     dialog { margin: auto; padding: 16px; border: 0; border-radius: 12px; max-width: 94vw; max-height: 94vh; } dialog::backdrop { background: rgba(26, 34, 71, .75); }
     dialog img { max-height: calc(94vh - 92px); margin-top: 12px; } dialog button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1rem var(--font); cursor: pointer; }
 
@@ -196,7 +197,7 @@
     .float-ask { display: none; }
 
     @media (max-width: 1000px) {
-      .hero .top { grid-template-columns: 1fr 280px; gap: 28px; } .signal { grid-template-columns: 1fr; gap: 18px; }
+      .hero .top { grid-template-columns: 1fr 260px; gap: 28px; } .signal { grid-template-columns: 1fr; gap: 18px; }
       .case { grid-template-columns: 3fr 4fr; } .case .txt { grid-column: 1 / -1; } .src { margin-top: 4px; }
       .plans { grid-template-columns: 1fr; } .plan .btn { align-self: start; } .says { grid-template-columns: 1fr 1fr; }
       .steps { grid-template-columns: 1fr; border-top: 0; margin: 26px 0 16px; position: relative; } .steps::before { content: ''; position: absolute; left: 8px; top: 12px; bottom: 30px; width: 2px; background: #c9cfdd; }
@@ -219,7 +220,7 @@
     }
     @media (max-width: 600px) {
       .wrap { padding: 0 18px; }
-      .hero { padding: 20px 0 44px; } .hero .top { grid-template-columns: 1fr; gap: 14px; } .art { order: -1; width: 240px; } .flip { margin-top: 20px; } .peek { width: 34%; right: -12%; } .art::after { width: 144px; height: 126px; } .mini { border-width: 3px; }
+      .hero { padding: 20px 0 44px; } .hero .top { grid-template-columns: 1fr; gap: 14px; } .art { order: -1; width: 200px; } .flip { margin-top: 20px; } .peek { width: 36%; right: -16%; } .art::after { width: 126px; height: 108px; } .mini { border-width: 3px; }
       .lamp { grid-template-columns: 72px 1fr; column-gap: 16px; } .light { width: 72px; height: 72px; } .light svg { width: 36px; height: 36px; }
       .case { grid-template-columns: 1fr; gap: 12px; } .case .vid { aspect-ratio: 16 / 9; }
       .posts { grid-template-columns: 1fr; gap: 18px; } .post { display: grid; grid-template-columns: 124px 1fr; column-gap: 16px; align-content: start; grid-auto-rows: min-content; } .post .pic { grid-row: 1 / span 4; align-self: start; } .post strong { margin-top: 0; } .says { grid-template-columns: 1fr; } .facts { gap: 12px 32px; } .facts-row .facts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .facts dd { font-size: 1.5rem; }
@@ -254,8 +255,8 @@
       </div>
       <div class="art"><button type="button" class="flip" id="flip" aria-label="大頭貼，點一下看 Win 本人的照片">
         <span class="face front"><img src="images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫" draggable="false"></span>
-        <span class="face back"><img src="images/win.webp?v=2" width="720" height="720" alt="Win 本人的照片" draggable="false"></span>
-        <span class="peek" aria-hidden="true"><span class="mini"><img src="images/win.webp?v=2" alt="" draggable="false"><img src="images/mascot.webp" alt="" draggable="false"></span><b id="flipWord">看本人</b></span>
+        <span class="face back"><img src="images/win.webp?v=3" width="720" height="720" alt="Win 本人的照片" draggable="false"></span>
+        <span class="peek" aria-hidden="true"><span class="mini"><img src="images/win.webp?v=3" alt="" draggable="false"><img src="images/mascot.webp" alt="" draggable="false"></span><b id="flipWord">看本人</b></span>
       </button></div>
     </div>
     <div class="wrap">
@@ -510,7 +511,7 @@
     <a class="float-ask" id="floatAsk" href="#contact">聯絡 Win</a>
   </div>
 
-  <footer class="foot"><div class="wrap"><span>© 2026 泰國紅綠燈 Win</span></div></footer>
+  <footer class="foot"><div class="wrap"><span>© 2026 泰國紅綠燈 Win</span><span>本站照片、插畫、講義與文字未經同意，請勿下載、轉載或作商業使用。合作與影片畫面的權利屬各原權利人。</span></div></footer>
 
   <dialog id="lightbox" aria-label="放大圖片"><button type="button" id="lightboxClose">關閉</button><img id="lightboxImg" src="data:," alt=""></dialog>
 
@@ -610,6 +611,13 @@
       });
       draw();
     })();
+
+    // 圖片不開放另存：關閉圖片上的右鍵、長按選單與拖曳
+    ['contextmenu', 'dragstart'].forEach(function(type) {
+      document.addEventListener(type, function(e) {
+        if (e.target.closest && e.target.closest('img, .flip, .zoom, .film, .pic, #lightbox')) e.preventDefault();
+      });
+    });
 
     // 點圖放大
     document.querySelectorAll('.zoom, .proof').forEach(function(b) {
