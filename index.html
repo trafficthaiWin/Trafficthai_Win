@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>泰國紅綠燈 Win｜泰文口譯翻譯、泰文課程、KOL 合作</title>
-  <meta name="description" content="Win（阿燈）提供專業泰文教學、泰國旅遊 KOL 合作與影視歌詞翻譯服務。持有朱拉隆功大學泰文檢定證明，擁有豐富藝人翻譯與口譯實戰經驗。泰文課程、品牌合作、翻譯委託歡迎聯繫。" />
+  <meta name="description" content="阿燈 Win：泰文口譯與翻譯、線上泰文課程、KOL 影片拍攝。曾為新北市美術館、朱拉隆功大學講座與 MILLI、SVRN、POTATO 等泰國藝人口譯。" />
   <meta name="keywords" content="泰文教學, 泰文老師, 泰國旅遊, KOL, 泰文翻譯, 歌詞翻譯, 朱拉隆功大學, Win, 阿燈, 泰文課程" />
   <meta property="og:title" content="泰國紅綠燈 Win｜泰文口譯翻譯、泰文課程、KOL 合作" />
-  <meta property="og:description" content="Win（阿燈）— 專業泰文教學、泰國旅遊合作與影視歌詞翻譯。持有朱大泰文檢定證明。" />
+  <meta property="og:description" content="阿燈 Win：泰文口譯與翻譯、線上泰文課程、KOL 影片拍攝。曾為新北市美術館、朱拉隆功大學講座與 MILLI、SVRN、POTATO 等泰國藝人口譯。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/" />
   <link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/" />
-  <meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/social.jpg" />
-  <meta property="og:image:width" content="2848" />
-  <meta property="og:image:height" content="1504" />
+  <meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>" />
   <script type="application/ld+json">
   {
@@ -136,7 +136,7 @@
     .pic .blur { filter: blur(20px); transform: scale(1.3); } .pic .fit { object-fit: contain; }
     .pod { max-width: 720px; } .pod iframe { width: 100%; border: 0; display: block; }
     .facts-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-bottom: 40px; }
-    .facts { display: flex; flex-wrap: wrap; gap: 16px 56px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 16px 44px; }
     .proof { display: grid; grid-template-columns: 76px auto; gap: 16px; align-items: center; text-align: left; padding: 12px 22px 12px 12px; border: 1px solid #ecdcae; border-radius: 10px; background: #fff; color: var(--soft); font: 400 0.93rem/1.6 var(--font); cursor: zoom-in; }
     .proof img { width: 76px; height: 92px; object-fit: cover; object-position: top; border-radius: 4px; } .proof strong { display: block; color: var(--ink); font-size: 1.02rem; } .proof u { display: block; color: var(--ink); text-underline-offset: 4px; }
     .facts dt { color: var(--soft); } .facts dd { font-size: 1.9rem; font-weight: 700; line-height: 1.3; }
@@ -176,6 +176,10 @@
     dialog { margin: auto; padding: 16px; border: 0; border-radius: 12px; max-width: 94vw; max-height: 94vh; } dialog::backdrop { background: rgba(26, 34, 71, .75); }
     dialog img { max-height: calc(94vh - 92px); margin-top: 12px; } dialog button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1rem var(--font); cursor: pointer; }
 
+    /* 文字連結：外觀不變，點擊範圍加大 */
+    .path p a, .other a, .split2 p a, .foot a { display: inline-block; padding-block: 9px; margin-block: -9px; }
+    .float-ask { display: none; }
+
     @media (max-width: 1000px) {
       .hero .top { grid-template-columns: 1fr 280px; gap: 28px; } .signal { grid-template-columns: 1fr; gap: 18px; }
       .case { grid-template-columns: 3fr 4fr; } .case .txt { grid-column: 1 / -1; } .src { margin-top: 4px; }
@@ -192,12 +196,18 @@
       .jobs thead { display: none; } .jobs tr { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
       .jobs tbody th, .jobs td { padding: 0; border: 0; } .jobs tbody th { grid-area: 1 / 1; } .jobs td.when { grid-area: 1 / 2; width: auto; } .jobs td:nth-child(3), .jobs .kind { grid-column: 1 / -1; }
     }
+    @media (max-width: 800px) {
+      .float-ask { position: fixed; z-index: 15; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(26, 34, 71, .28); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+      .float-ask.on { visibility: visible; opacity: 1; }
+      .swipe { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -18px; padding: 0 18px 12px; scroll-padding-inline: 18px; }
+      .swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+    }
     @media (max-width: 600px) {
       .wrap { padding: 0 18px; }
       .hero { padding: 20px 0 44px; } .hero .top { grid-template-columns: 1fr; gap: 14px; } .art { order: -1; width: 230px; padding: 16px 20px 12px 16px; }
       .lamp { grid-template-columns: 72px 1fr; column-gap: 16px; } .light { width: 72px; height: 72px; } .light svg { width: 36px; height: 36px; }
       .case { grid-template-columns: 1fr; gap: 12px; } .case .vid { aspect-ratio: 16 / 9; }
-      .posts { grid-template-columns: 1fr; gap: 18px; } .post { display: grid; grid-template-columns: 124px 1fr; column-gap: 16px; align-content: start; grid-auto-rows: min-content; } .post .pic { grid-row: 1 / span 4; align-self: start; } .post strong { margin-top: 0; } .says { grid-template-columns: 1fr; } .facts { gap: 12px 32px; } .facts dd { font-size: 1.5rem; }
+      .posts { grid-template-columns: 1fr; gap: 18px; } .post { display: grid; grid-template-columns: 124px 1fr; column-gap: 16px; align-content: start; grid-auto-rows: min-content; } .post .pic { grid-row: 1 / span 4; align-self: start; } .post strong { margin-top: 0; } .says { grid-template-columns: 1fr; } .facts { gap: 12px 32px; } .facts-row .facts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .facts dd { font-size: 1.5rem; }
       .other div { flex-direction: column; gap: 0; } .other dt { flex: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -227,7 +237,7 @@
         <p>我的名字是阿燈，你也可以叫我的泰文小名 Win。曾為新北市美術館展覽、朱拉隆功大學講座，以及 MILLI、SVRN、POTATO 等泰國藝人口譯。現在正職教泰文，也經營 IG「泰國紅綠燈」。</p>
         <p class="cert">朱拉隆功大學泰文檢定 CUTFL 聽力 C1，語言班 CU-ITP Level 7 結業成績 97/100</p>
       </div>
-      <div class="art"><img src="images/mascot.png" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
+      <div class="art"><img src="images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
     </div>
     <div class="wrap">
       <h2 class="ask-h">你想找 Win 做什麼？</h2>
@@ -328,8 +338,8 @@
         <p>從零基礎到全泰文會話。以台灣人的視角教發音、文法與日常對話，搭配自製講義。</p></div>
         <a class="btn" href="#contact" data-subject="泰文課諮詢">諮詢泰文課</a>
       </div>
-      <div class="facts-row"><dl class="facts"><div><dt>累積授課</dt><dd>2000+ 小時</dd></div><div><dt>教過的學生</dt><dd>150+ 位</dd></div><div><dt>團體班人數</dt><dd>2–4 人</dd></div></dl>
-        <button type="button" class="proof" data-src="images/chula-score.jpg"><img src="images/chula-score.jpg" width="1072" height="1754" alt="朱拉隆功大學 CUTFL 泰文檢定成績單" loading="lazy"><span><strong>朱拉隆功大學泰文檢定</strong>聽力 C1、閱讀 B2+、寫作 B1+<u>看成績單</u></span></button></div>
+      <div class="facts-row"><dl class="facts"><div><dt>上課方式</dt><dd>線上授課</dd></div><div><dt>累積授課</dt><dd>2000+ 小時</dd></div><div><dt>教過的學生</dt><dd>150+ 位</dd></div><div><dt>團體班人數</dt><dd>2–4 人</dd></div></dl>
+        <button type="button" class="proof" data-src="images/chula-score.webp"><img src="images/chula-score-s.webp" width="1072" height="1754" alt="朱拉隆功大學 CUTFL 泰文檢定成績單" loading="lazy"><span><strong>朱拉隆功大學泰文檢定</strong>聽力 C1、閱讀 B2+、寫作 B1+<u>看成績單</u></span></button></div>
       <div class="plans">
           <article class="plan">
             <header><h4>精緻個人班（初階：一對一）</h4>
@@ -354,7 +364,7 @@
           </article>
       </div>
       <h3>學生怎麼說</h3>
-      <div class="says">
+      <div class="says swipe">
           <blockquote><p>雖然才上了三節課，但真的超超超滿意！５顆星給好給滿，教得很細又都很實用，所以就又果斷的續課啦嘿嘿，真的很謝謝你的自薦文當初有出現在我的脆。</p><footer>學生 A，學習 1 個月</footer></blockquote>
           <blockquote><p>針對台灣人發音跟學習弱點來教學，以及課外補充很實用。</p><footer>學生 C，學習 3 個月</footer></blockquote>
           <blockquote><p>在課堂上會不斷交叉運用之前有學習過的內容，就算不小心忘記，也可以藉這個機會慢慢熟悉。另外偶爾會穿插泰國文化的小介紹，讓課程內容很貼近日常，彷彿是在與朋友的聊天過程中，自然而然學習到這些知識。</p><footer>學生 E，學習 3 個月</footer></blockquote>
@@ -363,10 +373,10 @@
           <blockquote><p>超喜歡老師的課！沒有什麼壓力，又很有趣！互動跟回家作業都對我很有幫助！</p><footer>學生 F，學習 3 個月</footer></blockquote>
       </div>
       <h3>自製講義</h3>
-      <div class="three">
-          <figure><button type="button" class="zoom" data-src="assets/action.png"><img src="assets/action.png" alt="日常動詞與場所講義" loading="lazy"></button><figcaption><strong>日常動詞與場所</strong>透過句型反覆使用動詞與場所，以加深記憶。</figcaption></figure>
-          <figure><button type="button" class="zoom" data-src="assets/person.png"><img src="assets/person.png" alt="自我介紹與代稱講義" loading="lazy"></button><figcaption><strong>自我介紹與代稱</strong>簡單文法架構與造句練習，讓同學訓練從無到有的能力。</figcaption></figure>
-          <figure><button type="button" class="zoom" data-src="assets/letter.png"><img src="assets/letter.png" alt="字母聲調課講義" loading="lazy"></button><figcaption><strong>字母聲調課</strong>泰文字母筆順與發音對照教學，一筆一畫的打造基礎。</figcaption></figure>
+      <div class="three swipe">
+          <figure><button type="button" class="zoom" data-src="assets/action.webp"><img src="assets/action-s.webp" alt="日常動詞與場所講義" loading="lazy"></button><figcaption><strong>日常動詞與場所</strong>透過句型反覆使用動詞與場所，以加深記憶。</figcaption></figure>
+          <figure><button type="button" class="zoom" data-src="assets/person.webp"><img src="assets/person-s.webp" alt="自我介紹與代稱講義" loading="lazy"></button><figcaption><strong>自我介紹與代稱</strong>簡單文法架構與造句練習，讓同學訓練從無到有的能力。</figcaption></figure>
+          <figure><button type="button" class="zoom" data-src="assets/letter.webp"><img src="assets/letter-s.webp" alt="字母聲調課講義" loading="lazy"></button><figcaption><strong>字母聲調課</strong>泰文字母筆順與發音對照教學，一筆一畫的打造基礎。</figcaption></figure>
       </div>
       <h3>上課實錄</h3>
       <div class="three">
@@ -476,6 +486,8 @@
   </section>
   </main>
 
+  <a class="float-ask" id="floatAsk" href="#contact">聯絡 Win</a>
+
   <footer class="foot"><div class="wrap"><span>© 2026 泰國紅綠燈 Win</span><a href="#hero">回到最上面</a></div></footer>
 
   <dialog id="lightbox" aria-label="放大圖片"><button type="button" id="lightboxClose">關閉</button><img id="lightboxImg" src="data:," alt=""></dialog>
@@ -508,6 +520,15 @@
     }
     window.addEventListener('scroll', markNav, { passive: true });
     markNav();
+
+    // 手機版浮動聯絡按鈕：離開首屏才出現，看到聯絡區就收起
+    function floatAsk() {
+      var vh = window.innerHeight;
+      var show = $('hero').getBoundingClientRect().bottom < 0 && $('contact').getBoundingClientRect().top > vh * 0.85;
+      $('floatAsk').classList.toggle('on', show);
+    }
+    window.addEventListener('scroll', floatAsk, { passive: true });
+    floatAsk();
 
     // 點圖放大
     document.querySelectorAll('.zoom, .proof').forEach(function(b) {
