@@ -179,6 +179,9 @@
 
     /* 文字連結：外觀不變，點擊範圍加大 */
     .path p a, .other a, .split2 p a, .foot a { display: inline-block; padding-block: 9px; margin-block: -9px; }
+    .floats { position: fixed; z-index: 15; right: 28px; bottom: calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
+    .to-top { width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 4px 14px rgba(26, 34, 71, .18); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+    .to-top svg { width: 24px; height: 24px; } .to-top.on { visibility: visible; opacity: 1; pointer-events: auto; } .to-top:hover { background: var(--ink); color: #fff; }
     .float-ask { display: none; }
 
     @media (max-width: 1000px) {
@@ -198,8 +201,8 @@
       .jobs tbody th, .jobs td { padding: 0; border: 0; } .jobs tbody th { grid-area: 1 / 1; } .jobs td.when { grid-area: 1 / 2; width: auto; } .jobs td:nth-child(3), .jobs .kind { grid-column: 1 / -1; }
     }
     @media (max-width: 800px) {
-      .float-ask { position: fixed; z-index: 15; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(26, 34, 71, .28); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
-      .float-ask.on { visibility: visible; opacity: 1; }
+      .floats { right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+      .float-ask.on { display: flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(26, 34, 71, .28); pointer-events: auto; }
       .swipe { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -18px; padding: 0 18px 12px; scroll-padding-inline: 18px; }
       .swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
     }
@@ -487,9 +490,12 @@
   </section>
   </main>
 
-  <a class="float-ask" id="floatAsk" href="#contact">聯絡 Win</a>
+  <div class="floats">
+    <button type="button" class="to-top" id="toTop" aria-label="回到頁面最上面" title="回到最上面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+    <a class="float-ask" id="floatAsk" href="#contact">聯絡 Win</a>
+  </div>
 
-  <footer class="foot"><div class="wrap"><span>© 2026 泰國紅綠燈 Win</span><a href="#hero">回到最上面</a></div></footer>
+  <footer class="foot"><div class="wrap"><span>© 2026 泰國紅綠燈 Win</span></div></footer>
 
   <dialog id="lightbox" aria-label="放大圖片"><button type="button" id="lightboxClose">關閉</button><img id="lightboxImg" src="data:," alt=""></dialog>
 
@@ -522,14 +528,18 @@
     window.addEventListener('scroll', markNav, { passive: true });
     markNav();
 
-    // 手機版浮動聯絡按鈕：離開首屏才出現，看到聯絡區就收起
-    function floatAsk() {
-      var vh = window.innerHeight;
-      var show = $('hero').getBoundingClientRect().bottom < 0 && $('contact').getBoundingClientRect().top > vh * 0.85;
-      $('floatAsk').classList.toggle('on', show);
+    // 浮動按鈕：離開首屏才出現。「聯絡 Win」只在手機顯示，看到聯絡區就收起
+    function floats() {
+      var past = $('hero').getBoundingClientRect().bottom < 0;
+      $('toTop').classList.toggle('on', past);
+      $('floatAsk').classList.toggle('on', past && $('contact').getBoundingClientRect().top > window.innerHeight * 0.85);
     }
-    window.addEventListener('scroll', floatAsk, { passive: true });
-    floatAsk();
+    window.addEventListener('scroll', floats, { passive: true });
+    floats();
+    $('toTop').addEventListener('click', function() {
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
 
     // 點圖放大
     document.querySelectorAll('.zoom, .proof').forEach(function(b) {
