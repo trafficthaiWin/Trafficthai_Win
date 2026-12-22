@@ -141,11 +141,12 @@
     .proof img { width: 76px; height: 92px; object-fit: cover; object-position: top; border-radius: 4px; } .proof strong { display: block; color: var(--ink); font-size: 1.02rem; } .proof u { display: block; color: var(--ink); text-underline-offset: 4px; }
     .facts dt { color: var(--soft); } .facts dd { font-size: 1.9rem; font-weight: 700; line-height: 1.3; }
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .plan { display: flex; flex-direction: column; background: #fff; border: 1px solid #ecdcae; border-radius: 12px; overflow: hidden; }
-    .plan header { background: #ffd563; padding: 20px 26px 18px; } .plan:last-child header { background: var(--ink); color: #fff; }
+    .plan { --p: #ffd563; --pl: #f2b92e; } .plan:nth-child(2) { --p: #f6b993; --pl: #e8976a; } .plan:nth-child(3) { --p: #a8d3c2; --pl: #5fa98d; }
+    .plan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--pl); border-radius: 12px; overflow: hidden; }
+    .plan header { background: var(--p); padding: 20px 26px 18px; }
     .plan h4 { font-size: 1.12rem; } .price { font-size: 1.7rem; font-weight: 700; line-height: 1.4; } .price small { font-size: 1rem; font-weight: 400; }
-    .plan > p { padding: 22px 26px 0; } .plan ul { padding: 16px 26px 24px 46px; list-style: disc; } .plan li::marker { color: var(--c); } .plan .btn { margin: auto 26px 26px; }
-    .plan .btn.line { background: var(--btn); color: var(--ink); } .plan .btn.line:hover { background: var(--ink); color: #fff; }
+    .plan > p { padding: 22px 26px 0; } .plan ul { padding: 16px 26px 24px 46px; list-style: disc; } .plan li::marker { color: var(--pl); } .plan .btn { margin: auto 26px 26px; }
+    .plan .btn.line { background: var(--p); border-color: var(--p); color: var(--ink); } .plan .btn.line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
     .says { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
     .says blockquote { display: flex; flex-direction: column; border-top: 3px solid var(--c); padding-top: 14px; } .says footer { margin-top: auto; padding-top: 10px; color: var(--soft); font-size: 0.95rem; }
     .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
