@@ -169,6 +169,8 @@
     .split2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; } .split2 h2 { margin-bottom: 16px; } .split2 p { margin-bottom: 12px; overflow-wrap: anywhere; }
     form { display: grid; } label { font-weight: 600; margin-bottom: 6px; }
     input, select, textarea { width: 100%; min-height: 48px; margin-bottom: 18px; padding: 10px 14px; border: 1.5px solid #8d94a8; border-radius: 8px; background: #fff; color: var(--ink); font: 400 1rem/1.6 var(--font); } textarea { resize: vertical; }
+    label em { margin-left: 6px; font-size: 0.85rem; font-weight: 500; color: #b23a2e; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231a2247' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center; }
     .note { margin-top: 14px; min-height: 1.8em; font-weight: 500; }
     .foot { border-top: 1px solid var(--line); padding: 28px 0; color: var(--soft); font-size: 0.95rem; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
     dialog { margin: auto; padding: 16px; border: 0; border-radius: 12px; max-width: 94vw; max-height: 94vh; } dialog::backdrop { background: rgba(26, 34, 71, .75); }
@@ -256,7 +258,7 @@
       <div class="lead">
         <div><h2>口譯與翻譯經歷</h2>
         <p>展覽、講座與藝人行程的隨行口譯，粉絲見面會側台與媒體訪談口譯，以及歌詞、節目與影片字幕翻譯。</p></div>
-        <a class="btn" href="#contact" data-subject="泰文口譯委託">詢問口譯或翻譯</a>
+        <a class="btn" href="#contact" data-subject="泰文口/翻譯委託">詢問口譯或翻譯</a>
       </div>
       <div class="cases">
         <article class="case">
@@ -380,7 +382,7 @@
       <div class="lead">
         <div><h2>KOL 合作與內容創作</h2>
         <p>以泰文老師的角度介紹泰國：店家與小吃、旅遊行程、電影與演唱會推廣，也能用泰文或英文專訪藝人。</p></div>
-        <a class="btn" href="#contact" data-subject="泰文 KOL 合作">洽談合作</a>
+        <a class="btn" href="#contact" data-subject="KOL影片拍攝委託">洽談合作</a>
       </div>
       <dl class="facts"><div><dt>IG 粉絲</dt><dd>9000+</dd></div><div><dt>開始經營</dt><dd>2021 年</dd></div><div><dt>專訪語言</dt><dd>泰文、英文</dd></div></dl>
       
@@ -455,18 +457,18 @@
         <p><a href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener noreferrer">Instagram：trafficthai_win</a></p>
       </div>
       <form id="contactForm">
-        <label for="name">姓名</label><input type="text" id="name" name="name" autocomplete="name" required>
-        <label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required>
-        <label for="subject">想聊什麼</label>
+        <label for="name">姓名 <em>必填</em></label><input type="text" id="name" name="name" autocomplete="name" required>
+        <label for="email">Email <em>必填</em></label><input type="email" id="email" name="email" autocomplete="email" required>
+        <label for="otherContact">其他聯絡方式（LINE、IG、WhatsApp 等皆可）</label><input type="text" id="otherContact" name="otherContact">
+        <label for="subject">諮詢需求 <em>必填</em></label>
         <select id="subject" name="subject" required>
           <option value="" disabled selected>請選擇</option>
-          <option value="泰文口譯委託">泰文口譯委託</option>
-          <option value="泰文翻譯委託">泰文翻譯委託</option>
+          <option value="泰文口/翻譯委託">泰文口/翻譯委託</option>
           <option value="泰文課諮詢">泰文課諮詢</option>
-          <option value="泰文 KOL 合作">泰文 KOL 合作</option>
+          <option value="KOL影片拍攝委託">KOL影片拍攝委託</option>
           <option value="其他">其他</option>
         </select>
-        <label for="message">訊息內容</label><textarea id="message" name="message" rows="5" required></textarea>
+        <label for="message">訊息內容</label><textarea id="message" name="message" rows="5"></textarea>
         <button type="submit" class="btn" id="submitBtn">送出訊息</button>
         <p class="note" id="formNote" role="status"></p>
       </form>
@@ -532,8 +534,12 @@
       var form = this, btn = $('submitBtn'), note = $('formNote');
       if (PREVIEW) { note.textContent = '這是預覽版，訊息沒有送出。'; return; }
       var done = function() { note.textContent = '訊息已送出，我會在 1–2 個工作天內回覆。'; form.reset(); };
+      // 其他聯絡方式同時併進訊息內容，後端就算沒有這個欄位也不會漏掉
+      var data = new FormData(form);
+      var other = $('otherContact').value.trim(), text = $('message').value.trim() || '（未填寫）';
+      data.set('message', (other ? '其他聯絡方式：' + other + '\n\n' : '') + text);
       btn.disabled = true; btn.textContent = '送出中…'; note.textContent = '';
-      fetch('https://script.google.com/macros/s/AKfycbzg1QsGy-cH4ARYdBfvHOkhVxvDmN_AMD3ekQ2a6vUdISYbfYpp9mTt9RhYlOia96TW/exec', { method: 'POST', body: new FormData(form) })
+      fetch('https://script.google.com/macros/s/AKfycbzg1QsGy-cH4ARYdBfvHOkhVxvDmN_AMD3ekQ2a6vUdISYbfYpp9mTt9RhYlOia96TW/exec', { method: 'POST', body: data })
         .then(function(r) { return r.json(); })
         .then(function(d) { if (d.result === 'success') done(); else note.textContent = '沒有送出，請稍後再試，或直接用 Email、IG 聯絡我。'; })
         .catch(done)
