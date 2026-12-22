@@ -39,12 +39,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: light; --ink: #1a2247; --soft: #555c74; --line: #dde1ea; --pale: #f6f7fb;
+    :root { color-scheme: light; --ink: #1a2247; --soft: #555c74; --line: #dde1ea; --pale: #f6f7fb; --warm: #fbfaf7;
       --sig-red: #c9756b; --sig-amber: #dcae4a; --sig-green: #5f9c80;
       --font: 'Anuphan', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
-    .r { --c: #c9756b; --deep: #8f3f36; --tint: #fbf3f1; }
-    .y { --c: #dcae4a; --deep: #755409; --tint: #fdf9ee; }
-    .g { --c: #5f9c80; --deep: #276349; --tint: #f2f8f5; }
+    .r { --c: #cf5f54; --deep: #a53a30; --tint: #fcf6f4; --btn: #c5473b; --on: #fff; }
+    .y { --c: #f2b92e; --deep: #1a2247; --tint: #fffcf3; --btn: #ffc93f; --on: #1a2247; }
+    .g { --c: #3d9c74; --deep: #1f7352; --tint: #f4faf7; --btn: #23805b; --on: #fff; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; min-width: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body { font: 400 16px/1.8 var(--font); color: var(--ink); background: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
@@ -59,8 +59,8 @@
     .wrap { width: 100%; max-width: 1168px; margin: 0 auto; padding: 0 24px; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 30; background: #fff; padding: 8px 16px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; border: 1.5px solid var(--deep, var(--ink)); border-radius: 8px; background: var(--deep, var(--ink)); color: #fff; font: 600 1rem/1.4 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
-    .btn:hover { background: var(--ink); border-color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; border: 1.5px solid var(--btn, var(--ink)); border-radius: 8px; background: var(--btn, var(--ink)); color: var(--on, #fff); font: 600 1rem/1.4 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
     .btn.line { background: transparent; color: var(--deep, var(--ink)); }
     .btn.line:hover { background: var(--deep, var(--ink)); color: #fff; }
 
@@ -76,66 +76,78 @@
     #navToggle { display: none; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1rem var(--font); }
 
     /* 首屏 */
-    .hero { background: var(--pale); padding: 36px 0 64px; }
-    .hero .top { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.25; letter-spacing: -0.01em; }
-    .hero h1 + p { margin-top: 18px; max-width: 34em; font-size: 1.08rem; }
+    .hero { background: var(--warm); padding: 32px 0 56px; }
+    .hero .top { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.25; letter-spacing: -0.01em; }
+    .hero h1 small { display: block; margin-top: 10px; font-size: 0.46em; font-weight: 500; letter-spacing: 0; }
+    .hero h1 + p { margin-top: 22px; max-width: 35em; font-size: 1.08rem; }
     .cert { margin-top: 10px; max-width: 46em; color: var(--soft); }
-    .ask-h { font-size: 1.2rem; margin: 28px 0 14px; }
-    .signal { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1.5px solid var(--ink); border-radius: 80px; padding: 20px; }
-    .lamp { display: grid; grid-template-columns: 104px 1fr; column-gap: 18px; align-content: center; padding: 0 30px 0 0; text-decoration: none; border-radius: 60px; }
-    .light { grid-row: 1 / 3; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); border: 3px solid var(--c); color: var(--deep); font-size: 1.7rem; font-weight: 600; line-height: 1; transition: background .2s, color .2s; }
-    .lamp strong { align-self: end; font-size: 1.2rem; line-height: 1.4; }
-    .lamp > span:last-child { font-size: 0.92rem; line-height: 1.6; color: var(--soft); }
-    .lamp:hover .light, .lamp:focus-visible .light { background: var(--c); color: var(--ink); }
-    .lamp:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--c); }
+    .art { position: relative; isolation: isolate; padding: 28px 34px 20px 26px; }
+    .art::before { content: ''; position: absolute; z-index: -1; left: 0; bottom: 0; width: 88%; aspect-ratio: 1; border-radius: 50%; background: #fbe6b0; }
+    .art::after { content: ''; position: absolute; z-index: -2; right: 0; top: 0; width: 62%; height: 58%; background: radial-gradient(circle, #e2ab35 2.2px, transparent 2.6px) 0 0 / 18px 18px; }
+    .ask-h { font-size: 1.2rem; margin: 26px 0 18px; }
+    .signal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .lamp { display: grid; grid-template-columns: 92px 1fr; column-gap: 18px; align-content: center; text-decoration: none; border-radius: 48px; }
+    .light { grid-row: 1 / 3; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; transition: transform .2s; }
+    .light svg { width: 46px; height: 46px; }
+    .lamp strong { align-self: end; font-size: 1.25rem; line-height: 1.4; }
+    .lamp > span:last-child { font-size: 0.95rem; line-height: 1.6; color: var(--soft); }
+    .lamp:hover .light { transform: scale(1.06); }
+    .lamp:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--c); text-decoration-thickness: 3px; }
+
+    /* 濃縮學經歷 */
+    .path { padding: 52px 0 60px; }
+    .path-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; } .path h2 { font-size: 1.7rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--soft); font-size: 0.95rem; } .legend li { display: flex; align-items: center; gap: 8px; }
+    .legend i, .steps i, .tl i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .d-r { background: #cf5f54; } .d-y { background: #f2b92e; } .d-g { background: #3d9c74; } .d-n { background: var(--ink); }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); margin: 36px 0 24px; border-top: 2px solid #c9cfdd; }
+    .steps > li { position: relative; padding: 20px 18px 0 0; }
+    .steps > li::before { content: ''; position: absolute; top: -10px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+    .steps > li:last-child::before { background: #f2b92e; }
+    .steps strong { font-size: 1.12rem; } .steps ul { margin-top: 6px; display: grid; gap: 4px; }
+    .steps ul li, .tl ul li { display: flex; align-items: baseline; gap: 9px; line-height: 1.6; font-size: 0.97rem; }
+    .path p a { text-underline-offset: 5px; font-weight: 500; }
 
     /* 三個分區 */
     .zone { background: var(--tint); border-top: 8px solid var(--c); padding: 72px 0 96px; }
     .lead { display: flex; align-items: end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 36px; }
     .lead > div { flex: 1 1 480px; }
     .lead p { margin-top: 12px; max-width: 40em; font-size: 1.05rem; }
-    .case { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-    .case img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
-    .case .main { grid-column: 1 / 9; grid-row: 1 / 3; aspect-ratio: 4 / 3; }
-    .case .txt { grid-column: 9 / -1; padding: 4px 0 8px 12px; } .case h3 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
-    .case .film { grid-column: 9 / -1; grid-row: 2; position: relative; display: block; min-height: 220px; border-radius: 8px; overflow: hidden; background: var(--ink); color: #fff; text-decoration: none; }
-    .film img { position: absolute; inset: 0; object-position: 50% 58%; } .film span { position: absolute; inset: auto 0 0; padding: 10px 16px 12px; background: var(--ink); font-size: 0.93rem; line-height: 1.6; } .film b { display: block; font-size: 1.05rem; } .film:hover b { text-decoration: underline; text-underline-offset: 4px; }
-    .case > img:not(.main) { grid-column: span 6; aspect-ratio: 16 / 10; object-position: 50% 60%; } .case .main ~ .txt + img { object-position: 50% 12%; }
-    .stage { display: grid; grid-template-columns: 1fr 1fr 1.653fr; gap: 16px; margin-top: 40px; } .stage img { width: 100%; border-radius: 8px; }
-    .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .pick button { min-height: 44px; padding: 0 20px; border: 1.5px solid var(--c); border-radius: 22px; background: transparent; color: var(--ink); font: 500 1rem var(--font); cursor: pointer; }
-    .pick button[aria-pressed='true'] { background: var(--deep); border-color: var(--deep); color: #fff; }
-    [hidden] { display: none !important; }
-    .jobs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
-    .jobs li { border-bottom: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
-    .jobs .big { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 4fr 6.5em; gap: 4px 32px; align-items: baseline; padding: 16px 0; border-bottom-color: var(--c); }
-    .jobs .big strong { font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.3; }
-    .jobs .big em { text-align: right; } .jobs em { font-weight: 600; color: var(--deep); }
-    .jobs .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; }
-    .row strong { display: block; font-size: 1.08rem; line-height: 1.5; }
-    .row span { color: var(--soft); font-size: 0.95rem; }
-    .job { text-align: right; flex: none; max-width: 48%; font-size: 0.95rem; }
-    .job a { display: block; text-underline-offset: 4px; }
-    .posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; margin-top: 24px; }
-    h3 + .posts { margin-top: 0; }
+    .cases { display: grid; gap: 28px; }
+    .case { display: grid; grid-template-columns: 250px 3fr 4fr; gap: 20px; }
+    .case > img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+    .case .txt { display: flex; flex-direction: column; border-top: 3px solid var(--c); padding-top: 14px; }
+    .case h3 { margin: 0 0 8px; font-size: 1.4rem; } .when { color: var(--soft); } .src { margin-top: auto; font-size: 0.9rem; color: var(--soft); }
+    .film { position: relative; display: block; height: 100%; } .film img { width: 100%; height: 100%; object-fit: cover; }
+    .film span { position: absolute; left: 14px; bottom: 14px; padding: 6px 16px; border-radius: 20px; background: #fff; color: var(--ink); font-weight: 600; font-size: 0.95rem; } .film:hover span { background: var(--c); color: #fff; }
+    .jobs { width: 100%; border-collapse: collapse; } .jobs th, .jobs td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); vertical-align: baseline; }
+    .jobs thead th { font-size: 0.92rem; font-weight: 500; color: var(--soft); padding-block: 0 8px; border-bottom: 2px solid var(--c); }
+    .jobs tbody th { font-weight: 600; font-size: 1.06rem; } .jobs td.when { white-space: nowrap; width: 9em; } .jobs .kind { color: var(--deep); font-weight: 500; }
+    .other { margin-top: 32px; border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent); } .other div { display: flex; gap: 20px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); } .other dt { flex: 0 0 8em; font-weight: 600; } .other dd { margin: 0; } .other a { text-underline-offset: 4px; }
+    .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; }
     .post { display: flex; flex-direction: column; text-decoration: none; font-size: 0.93rem; line-height: 1.65; color: var(--soft); }
     .post strong { color: var(--ink); font-size: 1.05rem; margin-top: 12px; }
     .post:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+    .post .d { white-space: nowrap; }
     .song { color: var(--deep); font-weight: 500; }
-    .pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: var(--ink); }
-    .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pic { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--ink); }
+    .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
     .pic .blur { filter: blur(20px); transform: scale(1.3); } .pic .fit { object-fit: contain; }
     .pod { max-width: 720px; } .pod iframe { width: 100%; border: 0; display: block; }
-    .facts { display: flex; flex-wrap: wrap; gap: 16px 64px; margin-bottom: 40px; }
+    .facts-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-bottom: 40px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 16px 56px; }
+    .proof { display: grid; grid-template-columns: 76px auto; gap: 16px; align-items: center; text-align: left; padding: 12px 22px 12px 12px; border: 1px solid #ecdcae; border-radius: 10px; background: #fff; color: var(--soft); font: 400 0.93rem/1.6 var(--font); cursor: zoom-in; }
+    .proof img { width: 76px; height: 92px; object-fit: cover; object-position: top; border-radius: 4px; } .proof strong { display: block; color: var(--ink); font-size: 1.02rem; } .proof u { display: block; color: var(--ink); text-underline-offset: 4px; }
     .facts dt { color: var(--soft); } .facts dd { font-size: 1.9rem; font-weight: 700; line-height: 1.3; }
-    .plans { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1.5px solid var(--c); border-radius: 12px; }
-    .plan { display: flex; flex-direction: column; padding: 32px 28px; } .plan + .plan { border-left: 1.5px solid var(--c); }
-    .plan h4 { font-size: 1.15rem; }
-    .price { font-size: 1.6rem; font-weight: 700; line-height: 1.4; margin: 8px 0 12px; } .price small { font-size: 1rem; font-weight: 400; color: var(--soft); }
-    .plan ul { margin: 18px 0 28px; padding-left: 1.2em; list-style: disc; } .plan li::marker { color: var(--c); } .plan .btn { margin-top: auto; }
-    .says { columns: 3; column-gap: 40px; }
-    .says blockquote { break-inside: avoid; padding: 0 0 28px; } .says footer { color: var(--deep); font-weight: 500; font-size: 0.93rem; margin-top: 6px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .plan { display: flex; flex-direction: column; background: #fff; border: 1px solid #ecdcae; border-radius: 12px; overflow: hidden; }
+    .plan header { background: #ffd563; padding: 20px 26px 18px; } .plan:last-child header { background: var(--ink); color: #fff; }
+    .plan h4 { font-size: 1.12rem; } .price { font-size: 1.7rem; font-weight: 700; line-height: 1.4; } .price small { font-size: 1rem; font-weight: 400; }
+    .plan > p { padding: 22px 26px 0; } .plan ul { padding: 16px 26px 24px 46px; list-style: disc; } .plan li::marker { color: var(--c); } .plan .btn { margin: auto 26px 26px; }
+    .plan .btn.line { background: var(--btn); color: var(--ink); } .plan .btn.line:hover { background: var(--ink); color: #fff; }
+    .says { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+    .says blockquote { display: flex; flex-direction: column; border-top: 3px solid var(--c); padding-top: 14px; } .says footer { margin-top: auto; padding-top: 10px; color: var(--soft); font-size: 0.95rem; }
     .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
     figcaption { margin-top: 12px; color: var(--soft); font-size: 0.95rem; line-height: 1.7; } figcaption strong { display: block; color: var(--ink); font-size: 1.05rem; }
     .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; } .zoom img { width: 100%; }
@@ -145,18 +157,11 @@
 
     /* 關於 */
     .about { background: var(--pale); padding: 88px 0; }
-    .split { display: grid; grid-template-columns: 1fr 320px; gap: 64px; margin-top: 24px; align-items: start; }
-    .bio h3 { margin: 0 0 14px; } .bio p { margin-bottom: 14px; max-width: 42em; }
-    .score { position: sticky; top: 96px; }
-    .tl__head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin: 44px 0 26px; } .tl__head h3 { margin: 0; }
-    .tl__legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.93rem; color: var(--soft); } .tl__legend li { display: flex; align-items: center; gap: 7px; }
-    .tl__legend i, .tl__item i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-    .t-int { background: var(--sig-red); } .t-tra { background: var(--sig-amber); } .t-edu { background: var(--sig-green); } .t-own { background: var(--ink); }
-    .tl__list { position: relative; } .tl__list::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
-    .tl__period { position: relative; padding: 0 0 34px 40px; } .tl__period:last-child { padding-bottom: 0; }
-    .tl__period::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--pale); border: 3px solid var(--ink); } .tl__period--now::before { background: var(--sig-amber); }
-    .tl__year { font-weight: 600; } .tl__title { font-size: 1.12rem; margin: 2px 0 10px; }
-    .tl__items { display: grid; gap: 7px; } .tl__item { display: flex; align-items: baseline; gap: 11px; line-height: 1.7; }
+    .bio { margin-top: 24px; } .bio h3 { margin: 0 0 14px; } .bio p { margin-bottom: 14px; max-width: 46em; }
+    details { margin-top: 28px; border-block: 1px solid #c9cfdd; } summary { padding: 16px 0; min-height: 44px; font-weight: 600; font-size: 1.08rem; cursor: pointer; }
+    details .legend { margin: 8px 0 26px; } .tl { position: relative; padding-bottom: 28px; } .tl::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 40px; width: 2px; background: #c9cfdd; }
+    .tl__period { position: relative; padding: 0 0 32px 40px; } .tl__period::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--pale); border: 3px solid var(--ink); }
+    .tl__year { font-weight: 600; } .tl h4 { font-size: 1.12rem; margin: 2px 0 10px; } .tl ul { display: grid; gap: 7px; }
 
     /* 聯絡 */
     .contact { padding: 88px 0; }
@@ -169,26 +174,28 @@
     dialog img { max-height: calc(94vh - 92px); margin-top: 12px; } dialog button { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1rem var(--font); cursor: pointer; }
 
     @media (max-width: 1000px) {
-      .signal { grid-template-columns: 1fr; gap: 14px; border-radius: 68px; } .hero .top { grid-template-columns: 1fr 220px; gap: 28px; }
-      .posts { grid-template-columns: repeat(3, 1fr); } .says { columns: 2; }
-      .plans { grid-template-columns: 1fr; } .plan + .plan { border-left: 0; border-top: 1.5px solid var(--c); } .plan .btn { align-self: start; }
-      .split { grid-template-columns: 1fr; gap: 48px; } .score { position: static; max-width: 340px; }
+      .hero .top { grid-template-columns: 1fr 280px; gap: 28px; } .signal { grid-template-columns: 1fr; gap: 18px; }
+      .case { grid-template-columns: 3fr 4fr; } .case .txt { grid-column: 1 / -1; } .src { margin-top: 4px; }
+      .plans { grid-template-columns: 1fr; } .plan .btn { align-self: start; } .says { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; border-top: 0; margin: 26px 0 16px; position: relative; } .steps::before { content: ''; position: absolute; left: 8px; top: 12px; bottom: 30px; width: 2px; background: #c9cfdd; }
+      .steps > li { padding: 0 0 22px 36px; } .steps > li::before { top: 6px; }
     }
     @media (max-width: 800px) {
       #navToggle { display: block; }
       .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
       .nav nav.open { display: flex; } .nav nav a { min-height: 50px; }
-      .jobs, .split2 { grid-template-columns: 1fr; } .split2 { gap: 40px; }
-      .jobs .big { grid-template-columns: 1fr auto; } .jobs .big span { grid-column: 1 / -1; order: 1; color: var(--soft); }
-      .case .main, .case .txt, .case .film { grid-column: 1 / -1; grid-row: auto; } .case .txt { padding: 0; order: -1; } .case .film { aspect-ratio: 4 / 3; }
-      .stage { grid-template-columns: 1fr 1fr; } .stage figure:last-child { grid-column: 1 / -1; } .three { grid-template-columns: 1fr; }
+      .split2, .three { grid-template-columns: 1fr; } .split2 { gap: 40px; }
       .zone, .about, .contact { padding-block: 56px 64px; } h3 { margin-top: 56px; }
+      .jobs thead { display: none; } .jobs tr { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+      .jobs tbody th, .jobs td { padding: 0; border: 0; } .jobs tbody th { grid-area: 1 / 1; } .jobs td.when { grid-area: 1 / 2; width: auto; } .jobs td:nth-child(3), .jobs .kind { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
       .wrap { padding: 0 18px; }
-      .hero { padding: 24px 0 48px; } .hero .top { grid-template-columns: 1fr; gap: 12px; } .hero .top img { order: -1; width: 150px; }
-      .signal { padding: 12px; gap: 12px; border-radius: 56px; } .lamp { grid-template-columns: 84px 1fr; column-gap: 14px; padding-right: 10px; } .light { width: 84px; height: 84px; font-size: 1.4rem; } .lamp strong { font-size: 1.1rem; }
-      .posts { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .says { columns: 1; } .facts { gap: 12px 36px; } .facts dd { font-size: 1.5rem; }
+      .hero { padding: 20px 0 44px; } .hero .top { grid-template-columns: 1fr; gap: 14px; } .art { order: -1; width: 230px; padding: 16px 20px 12px 16px; }
+      .lamp { grid-template-columns: 72px 1fr; column-gap: 16px; } .light { width: 72px; height: 72px; } .light svg { width: 36px; height: 36px; }
+      .case { grid-template-columns: 1fr; gap: 12px; } .case .vid { aspect-ratio: 16 / 9; }
+      .posts { grid-template-columns: 1fr; gap: 18px; } .post { display: grid; grid-template-columns: 124px 1fr; column-gap: 16px; align-content: start; grid-auto-rows: min-content; } .post .pic { grid-row: 1 / span 4; align-self: start; } .post strong { margin-top: 0; } .says { grid-template-columns: 1fr; } .facts { gap: 12px 32px; } .facts dd { font-size: 1.5rem; }
+      .other div { flex-direction: column; gap: 0; } .other dt { flex: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
@@ -213,19 +220,33 @@
   <section class="hero" id="hero">
     <div class="wrap top">
       <div>
-        <h1>泰文口譯與翻譯，<br>也教泰文、拍泰國</h1>
-        <p>我是 Win（阿燈）。曾為新北市美術館展覽、朱拉隆功大學講座，以及 MILLI、SVRN、POTATO 等泰國藝人口譯。現在正職教泰文，也經營 IG「泰國紅綠燈」。</p>
+        <h1>專業泰文口譯與翻譯<small>泰文教學・泰國內容創作</small></h1>
+        <p>我的名字是阿燈，你也可以叫我的泰文小名 Win。曾為新北市美術館展覽、朱拉隆功大學講座，以及 MILLI、SVRN、POTATO 等泰國藝人口譯。現在正職教泰文，也經營 IG「泰國紅綠燈」。</p>
         <p class="cert">朱拉隆功大學泰文檢定 CUTFL 聽力 C1，語言班 CU-ITP Level 7 結業成績 97/100</p>
       </div>
-      <img src="images/mascot.png" width="670" height="686" alt="阿燈抱著紅綠燈的插畫">
+      <div class="art"><img src="images/mascot.png" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
     </div>
     <div class="wrap">
       <h2 class="ask-h">你想找 Win 做什麼？</h2>
       <div class="signal">
-        <a class="lamp r" href="#works"><span class="light" lang="th" aria-hidden="true">ล่าม</span><strong>找口譯、翻譯</strong><span>美術館、大學講座、藝人隨行、粉絲見面會與媒體訪談</span></a>
-        <a class="lamp y" href="#courses"><span class="light" lang="th" aria-hidden="true">เรียน</span><strong>找泰文老師</strong><span>授課 1000+ 小時，教過 100+ 位學生</span></a>
-        <a class="lamp g" href="#portfolio"><span class="light" lang="th" aria-hidden="true">ถ่าย</span><strong>找 KOL 拍片、合作</strong><span>IG 粉絲 9000+，電影、樂團與品牌合作經驗</span></a>
+        <a class="lamp r" href="#works"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(42 24 24)"><circle cx="24" cy="12" r="8.5"/><path d="M15.8 14.5h16.4M17.5 20.5h13l-1.2 5h-10.6zM19.4 25.5l1.8 17.5h5.6l1.8-17.5M24 30.5v3.5"/></g></svg></span><strong>口譯與翻譯</strong><span>藝人隨行、活動、訪談口譯，影視與文字翻譯</span></a>
+        <a class="lamp y" href="#courses"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg></span><strong>泰文課程</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
+        <a class="lamp g" href="#portfolio"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg></span><strong>KOL 合作</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="path" id="path" aria-labelledby="pathH">
+    <div class="wrap">
+      <div class="path-h"><h2 id="pathH">學經歷</h2><ul class="legend"><li><i class="d-r" title="口譯翻譯"></i>口譯翻譯</li><li><i class="d-y" title="教學"></i>教學</li><li><i class="d-g" title="創作"></i>創作</li><li><i class="d-n" title="學習"></i>學習</li></ul></div>
+      <ol class="steps">
+        <li><strong>2013–2017</strong><ul><li><i class="d-n" title="學習"></i><span>政大經濟系，修泰文學程</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人粉絲團翻譯</span></li></ul></li>
+        <li><strong>2018–2020</strong><ul><li><i class="d-n" title="學習"></i><span>台大財務金融研究所</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人粉絲團翻譯</span></li></ul></li>
+        <li><strong>2021–2024</strong><ul><li><i class="d-g" title="創作"></i><span>創立 IG 泰國紅綠燈</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人粉絲團、粉絲見面會翻譯</span></li><li><i class="d-n" title="學習"></i><span>赴曼谷進修泰文</span></li></ul></li>
+        <li><strong>2025</strong><ul><li><i class="d-n" title="學習"></i><span>朱拉隆功大學語言班 97/100</span></li><li><i class="d-n" title="學習"></i><span>泰文檢定 CUTFL 聽力 C1</span></li></ul></li>
+        <li><strong>2025–現在</strong><ul><li><i class="d-y" title="教學"></i><span>正職教學 2000+ 小時</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人、展覽、媒體口譯</span></li><li><i class="d-g" title="創作"></i><span>泰國旅遊 KOL</span></li></ul></li>
+      </ol>
+      <p><a href="#resume" id="openResume">看完整學經歷</a></p>
     </div>
   </section>
 
@@ -236,67 +257,64 @@
         <p>展覽、講座與藝人行程的隨行口譯，粉絲見面會側台與媒體訪談口譯，以及歌詞、節目與影片字幕翻譯。</p></div>
         <a class="btn" href="#contact" data-subject="泰文口譯委託">詢問口譯或翻譯</a>
       </div>
-      <article class="case">
-        <img class="main" src="images/work/ntcam-1.jpg" width="1339" height="1004" alt="Win 與藝術家 Boonserm Premthada、兩位僧侶站在葉片裝置作品中">
-        <div class="txt"><h3>Boonserm Premthada</h3><p>新北市美術館「建築的恐懼與療癒」展，為這位泰國藝術家擔任隨行口譯。</p></div>
-        <img src="images/work/ntcam-2.jpg" width="800" height="800" alt="口譯工作現場，Win 與拿著麥克風的藝術家">
-        <img src="images/work/ntcam-3.jpg" width="800" height="800" alt="Win 與兩位僧侶在裝置作品中">
-        <a class="film" href="https://www.instagram.com/reel/DSpJ8WiAoVJ/" target="_blank" rel="noopener noreferrer"><img src="images/work/ntcam-video.jpg" width="600" height="1067" alt=""><span><b>看成果影片</b>影片來源：新北市美術館</span></a>
-      </article>
-      <div class="stage">
-        <figure><img src="images/work/milli.jpg" width="900" height="1125" alt="Win 與 MILLI 合照" loading="lazy"><figcaption><strong>MILLI</strong>媒體訪談口譯</figcaption></figure>
-        <figure><img src="images/work/svrn.jpg" width="900" height="1125" alt="Win 與 SVRN 合照" loading="lazy"><figcaption><strong>SVRN</strong>媒體訪談口譯</figcaption></figure>
-        <figure><img src="images/work/potato.jpg" width="1300" height="983" alt="Win 與 POTATO 樂團合照" loading="lazy"><figcaption><strong>POTATO</strong>泰國樂團口譯，2026 年 9 月</figcaption></figure>
+      <div class="cases">
+        <article class="case">
+          <div class="txt"><h3>Boonserm Premthada</h3><p>新北市美術館「建築的恐懼與療癒」展，為這位泰國藝術家擔任隨行口譯</p><p class="when">2025 年 10 月</p><p class="src">影片來源：新北市美術館</p></div>
+          <img src="images/work/ntcam-1.jpg" width="1000" height="750" alt="Win 與藝術家 Boonserm Premthada、兩位僧侶站在葉片裝置作品中" loading="lazy">
+          <div class="vid"><a class="film" href="https://www.instagram.com/reel/DSpJ8WiAoVJ/" target="_blank" rel="noopener noreferrer" aria-label="新北市美術館成果影片（在 Instagram 開啟）"><img src="images/work/ntcam-video.jpg" alt="" loading="lazy"><span>看影片</span></a></div>
+        </article>
+        <article class="case">
+          <div class="txt"><h3>POTATO</h3><p>泰國樂團台灣演出，後台隨行與媒體採訪口譯</p><p class="when">2026 年 9 月</p><p class="src">影片來源：NAC 可以娛樂</p></div>
+          <img src="images/work/potato.jpg" width="1000" height="750" alt="Win 與 POTATO 樂團合照" loading="lazy">
+          <div class="vid"><a class="film" href="https://www.instagram.com/reel/DdBbDvxhkLV/" target="_blank" rel="noopener noreferrer" aria-label="POTATO 台灣演出影片（在 Instagram 開啟）"><img src="images/work/potato-video.jpg" alt="" loading="lazy"><span>看影片</span></a></div>
+        </article>
+        <article class="case">
+          <div class="txt"><h3>MILLI</h3><p>ETtoday 星光雲專訪，媒體訪談口譯</p><p class="when">2026 年 9 月</p><p class="src">影片來源：ETtoday 星光雲</p></div>
+          <img src="images/work/milli.jpg" width="1000" height="750" alt="Win 與 MILLI 合照" loading="lazy">
+          <div class="vid"><iframe src="https://www.youtube.com/embed/MQHkDktezwo" sandbox="allow-scripts allow-same-origin" title="MILLI 專訪影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </article>
+        <article class="case">
+          <div class="txt"><h3>SVRN（Porsche Sivakorn）</h3><p>TVBS 新聞專訪，媒體訪談口譯</p><p class="when">2026 年 6 月</p><p class="src">影片來源：TVBS NEWS</p></div>
+          <img src="images/work/svrn.jpg" width="1000" height="750" alt="Win 與 SVRN 合照" loading="lazy">
+          <div class="vid"><iframe src="https://www.youtube.com/embed/4Yw5bqXbeg8" sandbox="allow-scripts allow-same-origin" title="SVRN 專訪影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        </article>
       </div>
-      <h3>完整經歷</h3>
-      <div class="pick" id="jobPick" role="group" aria-label="篩選經歷">
-        <button type="button" data-k="all" aria-pressed="true">全部</button><button type="button" data-k="int" aria-pressed="false">口譯</button><button type="button" data-k="tra" aria-pressed="false">翻譯</button><button type="button" data-k="own" aria-pressed="false">專訪</button>
-      </div>
-      <ul class="jobs" id="jobs">
-          <li class="big" data-k="int"><strong>Boonserm Premthada</strong><span>新北市美術館「建築的恐懼與療癒」展，泰國藝術家</span><em>隨行口譯</em></li>
-          <li class="big" data-k="int"><strong>朱拉隆功大學工業設計系</strong><span>「中文字體運用」講座，講者謝捲子</span><em>隨行口譯</em></li>
-          <li class="big" data-k="int"><strong>Kao Supassara</strong><span>泰國藝人</span><em>隨行口譯</em></li>
-          <li class="big" data-k="int"><strong>MILLI</strong><span>媒體訪談</span><em>口譯</em></li>
-          <li class="big" data-k="int"><strong>SVRN（Porsche Sivakorn）</strong><span>媒體訪談</span><em>口譯</em></li>
-          <li class="big" data-k="int"><strong>POTATO</strong><span>泰國樂團，2026 年 9 月</span><em>口譯</em></li>
-          <li class="big" data-k="int"><strong>NamtanFilm、MilkLove、ViewMim</strong><span>Girl Rules 粉絲見面會</span><em>側台即時口譯</em></li>
-          <li class="row" data-k="tra"><div><strong>WilliamEst</strong><span>2026 台北粉絲見面會</span></div><div class="job"><em>應援影片、卡片翻譯</em><a href="https://www.instagram.com/reel/DdYO8gAz7Og/" target="_blank" rel="noopener noreferrer" aria-label="WilliamEst：看應援影片">看應援影片</a></div></li>
-          <li class="row" data-k="tra"><div><strong>BKPP（BillkinPP）</strong><span>2021 年起粉絲團翻譯，2023 台北粉絲見面會</span></div><div class="job"><em>應援影片、計劃書、卡片翻譯</em><a href="https://www.instagram.com/reel/CtJVgRON_ez/" target="_blank" rel="noopener noreferrer" aria-label="BKPP（BillkinPP）：看應援影片">看應援影片</a><a href="https://www.instagram.com/bkpp_taiwan_fc/" target="_blank" rel="noopener noreferrer" aria-label="BKPP（BillkinPP）：看粉絲團">看粉絲團</a></div></li>
-          <li class="row" data-k="tra"><div><strong>OffGun</strong><span>2023 粉絲見面會</span></div><div class="job"><em>應援影片、手幅翻譯</em><a href="https://www.instagram.com/reel/Cq8MFE-hhQh/" target="_blank" rel="noopener noreferrer" aria-label="OffGun：看應援影片">看應援影片</a></div></li>
-          <li class="row" data-k="tra"><div><strong>POTATO</strong><span>來台參加 JAM JAM ASIA</span></div><div class="job"><em>節目訪談翻譯</em><a href="https://www.instagram.com/reel/DSDCkK8j1Js/" target="_blank" rel="noopener noreferrer" aria-label="POTATO：看作品">看作品</a></div></li>
-          <li class="row" data-k="tra"><div><strong>YOURMOOD</strong><span>來台音樂祭演出前宣傳</span></div><div class="job"><em>訪談翻譯</em><a href="https://www.instagram.com/reel/DMDKyvpBJtE/" target="_blank" rel="noopener noreferrer" aria-label="YOURMOOD：看作品">看作品</a></div></li>
-          <li class="row" data-k="tra"><div><strong>GETSUNOVA</strong><span>台北首場演唱會</span></div><div class="job"><em>VLOG 翻譯</em><a href="https://www.instagram.com/reel/C0zCTAkBIzt/" target="_blank" rel="noopener noreferrer" aria-label="GETSUNOVA：看作品">看作品</a></div></li>
-          <li class="row" data-k="tra"><div><strong>ForceBook、逐月之月</strong><span>粉絲團</span></div><div class="job"><em>粉絲團翻譯</em></div></li>
-          <li class="row" data-k="own"><div><strong>WIM</strong><span>So Wonderful Festival</span></div><div class="job"><em>全泰文專訪</em><a href="https://www.instagram.com/p/C8e3FHoBXoZ/" target="_blank" rel="noopener noreferrer" aria-label="WIM：看作品">看作品</a></div></li>
-          <li class="row" data-k="own"><div><strong>Gabe Watkins</strong><span>新歌 Sunsets 宣傳</span></div><div class="job"><em>全英文專訪</em><a href="https://www.instagram.com/p/Cldz4KivMkv/" target="_blank" rel="noopener noreferrer" aria-label="Gabe Watkins：看作品">看作品</a></div></li>
-      </ul>
+      <h3>口譯經歷</h3>
+      <table class="jobs"><thead><tr><th scope="col">年月</th><th scope="col">對象</th><th scope="col">場合</th><th scope="col">口譯類型</th></tr></thead><tbody>
+          <tr><td class="when">2026 年 9 月</td><th scope="row">POTATO</th><td>台灣演出</td><td class="kind">後台隨行、媒體採訪</td></tr>
+          <tr><td class="when">2026 年 9 月</td><th scope="row">MILLI</th><td>ETtoday 星光雲專訪</td><td class="kind">媒體訪談</td></tr>
+          <tr><td class="when">2026 年 8 月</td><th scope="row">NamtanFilm、MilkLove、ViewMim</th><td>Girl Rules 粉絲見面會</td><td class="kind">側台即時口譯</td></tr>
+          <tr><td class="when">2026 年 6 月</td><th scope="row">SVRN（Porsche Sivakorn）</th><td>TVBS 新聞專訪</td><td class="kind">媒體訪談</td></tr>
+          <tr><td class="when">2026 年 6 月</td><th scope="row">Kao Supassara</th><td>泰國藝人行程</td><td class="kind">藝人隨行</td></tr>
+          <tr><td class="when">2025 年 10 月</td><th scope="row">Boonserm Premthada</th><td>新北市美術館「建築的恐懼與療癒」展</td><td class="kind">藝術家隨行</td></tr>
+          <tr><td class="when">2025 年 3 月</td><th scope="row">朱拉隆功大學工業設計系</th><td>「中文字體運用」講座，講者謝捲子</td><td class="kind">講者隨行</td></tr>
+      </tbody></table>
       <h3>翻譯作品</h3>
       <div class="posts">
           <a class="post" href="https://www.instagram.com/reel/DBtg4eYBRaN/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/DBtg4eYBRaN.jpg" alt="" loading="lazy"></span><strong>爆紅泰文歌曲翻譯</strong><span class="song" lang="th">Jeff Satur – ซ่อนไม่หา</span><span>中文字幕翻譯</span>
+            <span class="pic"><img src="images/ig/DBtg4eYBRaN.jpg" alt="" loading="lazy"></span><strong>爆紅泰文歌曲翻譯</strong><span class="song" lang="th">Jeff Satur – ซ่อนไม่หา</span><span>中文字幕翻譯<span class="d">（2024 年 10 月）</span></span>
           </a>
           <a class="post" href="https://www.instagram.com/reel/C-xQf6rBy2q/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/C-xQf6rBy2q.jpg" alt="" loading="lazy"></span><strong>當紅泰國樂團歌曲</strong><span class="song" lang="th">Tilly Birds – คิด(แต่ไม่)ถึง</span><span>讀懂歌詞背後的情感</span>
+            <span class="pic"><img src="images/ig/C-xQf6rBy2q.jpg" alt="" loading="lazy"></span><strong>當紅泰國樂團歌曲</strong><span class="song" lang="th">Tilly Birds – คิด(แต่ไม่)ถึง</span><span>讀懂歌詞背後的情感<span class="d">（2024 年 8 月）</span></span>
           </a>
           <a class="post" href="https://www.instagram.com/reel/DDwW43rhnIx/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/DDwW43rhnIx.jpg" alt="" loading="lazy"></span><strong>道地泰國情歌翻譯</strong><span class="song" lang="th">Joey Phuwasit – นะหน้าทอง</span><span>泰國當地火紅情歌</span>
-          </a>
-          <a class="post" href="https://www.instagram.com/reel/DMDKyvpBJtE/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/DMDKyvpBJtE.jpg" alt="" loading="lazy"></span><strong>YOURMOOD 藝人訪談</strong><span>來台音樂祭演出前的宣傳訪談</span>
+            <span class="pic"><img src="images/ig/DDwW43rhnIx.jpg" alt="" loading="lazy"></span><strong>道地泰國情歌翻譯</strong><span class="song" lang="th">Joey Phuwasit – นะหน้าทอง</span><span>泰國當地火紅情歌<span class="d">（2024 年 12 月）</span></span>
           </a>
           <a class="post" href="https://www.instagram.com/reel/DdYO8gAz7Og/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/work/williamest-video.jpg" alt="" loading="lazy"></span><strong>WilliamEst 應援影片</strong><span>2026 台北粉絲見面會。影片來源：@williamest_fmtp</span>
+            <span class="pic"><img src="images/work/williamest-video.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><strong>WilliamEst 應援影片</strong><span>台北粉絲見面會應援影片、卡片翻譯，影片來源 @williamest_fmtp<span class="d">（2026 年 9 月）</span></span>
           </a>
           <a class="post" href="https://www.instagram.com/reel/CtJVgRON_ez/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img class="blur" src="images/work/bkpp-video.jpg" alt="" loading="lazy"><img class=fit src="images/work/bkpp-video.jpg" alt="" loading="lazy"></span><strong>BKPP 應援影片</strong><span>2023 台北粉絲見面會。影片來源：@bkpp_taiwan_fc</span>
+            <span class="pic"><img src="images/work/bkpp-video.jpg" alt="" loading="lazy"></span><strong>BKPP 應援影片</strong><span>台北粉絲見面會應援影片、計劃書、卡片翻譯，影片來源 @bkpp_taiwan_fc<span class="d">（2023 年 6 月）</span></span>
           </a>
           <a class="post" href="https://www.instagram.com/reel/DSDCkK8j1Js/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/DSDCkK8j1Js.jpg" alt="" loading="lazy"></span><strong>POTATO 節目訪談</strong><span>分享來台參加 JAM JAM ASIA 的心得</span>
-          </a>
-          <a class="post" href="https://www.instagram.com/reel/C0zCTAkBIzt/" target="_blank" rel="noopener noreferrer">
-            <span class="pic"><img src="images/ig/C0zCTAkBIzt.jpg" alt="" loading="lazy"></span><strong>GETSUNOVA 演唱會 VLOG</strong><span>台北首場演唱會全程翻譯</span>
+            <span class="pic"><img src="images/ig/DSDCkK8j1Js.jpg" alt="" loading="lazy"></span><strong>POTATO 節目訪談</strong><span>分享來台參加 JAM JAM ASIA 的心得<span class="d">（2025 年 12 月）</span></span>
           </a>
       </div>
+      <dl class="other">
+        <div><dt>粉絲團翻譯</dt><dd><a href="https://www.instagram.com/bkpp_taiwan_fc/" target="_blank" rel="noopener noreferrer">BKPP（BillkinPP）</a> 自 2021 年起、ForceBook、逐月之月</dd></div>
+        <div><dt>粉絲見面會翻譯</dt><dd><a href="https://www.instagram.com/reel/Cq8MFE-hhQh/" target="_blank" rel="noopener noreferrer">OffGun</a> 應援影片、手幅（2023 年 4 月）</dd></div>
+        <div><dt>影片翻譯</dt><dd><a href="https://www.instagram.com/reel/C0zCTAkBIzt/" target="_blank" rel="noopener noreferrer">GETSUNOVA</a> 台北首場演唱會 VLOG（2023 年 12 月）</dd></div>
+      </dl>
       <h3>Podcast 訪談</h3>
       <div class="pod"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/4lw7a50Cqj1PTQrFMm4aik?utm_source=generator" sandbox="allow-scripts allow-same-origin" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
     </div>
@@ -309,25 +327,26 @@
         <p>從零基礎到全泰文會話。以台灣人的視角教發音、文法與日常對話，搭配自製講義。</p></div>
         <a class="btn" href="#contact" data-subject="泰文課諮詢">諮詢泰文課</a>
       </div>
-      <dl class="facts"><div><dt>累積授課</dt><dd>1000+ 小時</dd></div><div><dt>教過的學生</dt><dd>100+ 位</dd></div><div><dt>團體班人數</dt><dd>2–4 人</dd></div></dl>
+      <div class="facts-row"><dl class="facts"><div><dt>累積授課</dt><dd>2000+ 小時</dd></div><div><dt>教過的學生</dt><dd>150+ 位</dd></div><div><dt>團體班人數</dt><dd>2–4 人</dd></div></dl>
+        <button type="button" class="proof" data-src="images/chula-score.jpg"><img src="images/chula-score.jpg" width="1072" height="1754" alt="朱拉隆功大學 CUTFL 泰文檢定成績單" loading="lazy"><span><strong>朱拉隆功大學泰文檢定</strong>聽力 C1、閱讀 B2+、寫作 B1+<u>看成績單</u></span></button></div>
       <div class="plans">
           <article class="plan">
-            <h4>精緻個人班（初階: 一對一）</h4>
-            <p class="price">NT$ 800 <small>/ 小時</small></p>
+            <header><h4>精緻個人班（初階：一對一）</h4>
+            <p class="price">NT$ 800 <small>/ 小時</small></p></header>
             <p>適合需要高度客製化學習曲線的同學，透過最貼合同學需求的教材，以及老師一對一的指導，以台灣人的視角最有效率的克服學習泰文的難關。</p>
             <ul><li>彈性上課時間（自由決定）</li><li>一對一發音矯正與口說練習</li><li>固定教材、客製化學習歷程</li><li>學習效率極大化</li></ul>
             <a class="btn line" href="#contact" data-subject="泰文課諮詢">詢問這個班</a>
           </article>
           <article class="plan">
-            <h4>歡樂團體班（初階: 一對多）</h4>
-            <p class="price">NT$ 380–400 <small>/ 小時</small></p>
+            <header><h4>歡樂團體班（初階：一對多）</h4>
+            <p class="price">NT$ 380–400 <small>/ 小時</small></p></header>
             <p>適合希望有夥伴一同激勵向前的同學，透過同學間的互動獲得最真實的對話經驗，不僅要會說也要會聽，同時也是價格經濟實惠的選擇。</p>
             <ul><li>固定上課時間（不用約課）</li><li>口說情境模擬演練</li><li>固定教材、穩定學習進度</li><li>小班制（2–4 人）團體練習</li></ul>
             <a class="btn line" href="#contact" data-subject="泰文課諮詢">詢問這個班</a>
           </article>
           <article class="plan">
-            <h4>全泰文會話班（中高階: 一對一）</h4>
-            <p class="price">NT$ 850–1000 <small>/ 小時</small></p>
+            <header><h4>全泰文會話班（中高階：一對一）</h4>
+            <p class="price">NT$ 850–1000 <small>/ 小時</small></p></header>
             <p>想體驗完全以泰文上課的感覺嗎？全泰文的對話將提供你最紮實的訓練，一對一的練習帶你講出連泰國人都讚不絕口的道地泰文。</p>
             <ul><li>沉浸式泰文訓練（80+% 泰文）</li><li>提供口語咬字發音及口音上建議</li><li>客製化教材、進階日常對話主題</li><li>依程度報價，歡迎填表諮詢！</li></ul>
             <a class="btn line" href="#contact" data-subject="泰文課諮詢">詢問這個班</a>
@@ -336,10 +355,10 @@
       <h3>學生怎麼說</h3>
       <div class="says">
           <blockquote><p>雖然才上了三節課，但真的超超超滿意！５顆星給好給滿，教得很細又都很實用，所以就又果斷的續課啦嘿嘿，真的很謝謝你的自薦文當初有出現在我的脆。</p><footer>學生 A，學習 1 個月</footer></blockquote>
-          <blockquote><p>老師上課會額外補充在泰國生活真實面臨到的有趣事情，不是只有照著講義上教學，我覺得有自身體驗分享更重要，才能有畫面。</p><footer>學生 B，學習 3 個月</footer></blockquote>
           <blockquote><p>針對台灣人發音跟學習弱點來教學，以及課外補充很實用。</p><footer>學生 C，學習 3 個月</footer></blockquote>
-          <blockquote><p>可以互相練習開口說泰文很棒，阿燈很會給情緒價值，而且會分享有趣的事情，講義編排淺顯易懂又很漂亮。</p><footer>學生 D，學習 3 個月</footer></blockquote>
           <blockquote><p>在課堂上會不斷交叉運用之前有學習過的內容，就算不小心忘記，也可以藉這個機會慢慢熟悉。另外偶爾會穿插泰國文化的小介紹，讓課程內容很貼近日常，彷彿是在與朋友的聊天過程中，自然而然學習到這些知識。</p><footer>學生 E，學習 3 個月</footer></blockquote>
+          <blockquote><p>老師上課會額外補充在泰國生活真實面臨到的有趣事情，不是只有照著講義上教學，我覺得有自身體驗分享更重要，才能有畫面。</p><footer>學生 B，學習 3 個月</footer></blockquote>
+          <blockquote><p>可以互相練習開口說泰文很棒，阿燈很會給情緒價值，而且會分享有趣的事情，講義編排淺顯易懂又很漂亮。</p><footer>學生 D，學習 3 個月</footer></blockquote>
           <blockquote><p>超喜歡老師的課！沒有什麼壓力，又很有趣！互動跟回家作業都對我很有幫助！</p><footer>學生 F，學習 3 個月</footer></blockquote>
       </div>
       <h3>自製講義</h3>
@@ -365,33 +384,41 @@
         <a class="btn" href="#contact" data-subject="泰文 KOL 合作">洽談合作</a>
       </div>
       <dl class="facts"><div><dt>IG 粉絲</dt><dd>9000+</dd></div><div><dt>開始經營</dt><dd>2021 年</dd></div><div><dt>專訪語言</dt><dd>泰文、英文</dd></div></dl>
-      <div class="pick" id="kolPick" role="group" aria-label="篩選作品">
-        <button type="button" data-k="all" aria-pressed="true">全部</button><button type="button" data-k="collab" aria-pressed="false">品牌合作</button><button type="button" data-k="life" aria-pressed="false">泰國生活</button><button type="button" data-k="interview" aria-pressed="false">藝人專訪</button>
+      
+      <h3>品牌合作</h3>
+      <div class="posts">
+          <a class="post" href="https://www.instagram.com/p/C-7YgJQvqAr/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/C-7YgJQvqAr.jpg" alt="" loading="lazy"></span><strong>Tilly Birds 台北專場</strong><span>泰國樂團抵台專場演出，合作贈票推廣<span class="d">（2024 年 8 月）</span></span>
+          </a>
+          <a class="post" href="https://www.instagram.com/p/DIqlNCkvVo_/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DIqlNCkvVo_.jpg" alt="" loading="lazy"></span><strong>電影《冥婚鬧泰大》</strong><span>與金盞花大影業合作贈票，推廣泰國電影<span class="d">（2025 年 4 月）</span></span>
+          </a>
+          <a class="post" href="https://www.instagram.com/p/DKZSCESvKEj/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DKZSCESvKEj.jpg" alt="" loading="lazy"></span><strong>生活品牌推廣</strong><span>結合泰文單字介紹生活好物，ft. GEYAN<span class="d">（2025 年 6 月）</span></span>
+          </a>
       </div>
-      <div class="posts" id="portfolioGrid">
-          <a class="post" href="https://www.instagram.com/p/C-7YgJQvqAr/" target="_blank" rel="noopener noreferrer" data-category="collab">
-            <span class="pic"><img class="blur" src="images/ig/C-7YgJQvqAr.jpg" alt="" loading="lazy"><img class=fit src="images/ig/C-7YgJQvqAr.jpg" alt="" loading="lazy"></span><strong>Tilly Birds 台北專場</strong><span>泰國樂團抵台專場演出，合作贈票推廣。</span>
+      <h3>泰國生活推廣</h3>
+      <div class="posts">
+          <a class="post" href="https://www.instagram.com/reel/DVBnIL4D_HU/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DVBnIL4D_HU.jpg" alt="" loading="lazy" style="object-position:50% 35%"></span><strong>泰國隱藏美食</strong><span>普吉在地小吃，愛玉冰推薦<span class="d">（2026 年 2 月）</span></span>
           </a>
-          <a class="post" href="https://www.instagram.com/p/DIqlNCkvVo_/" target="_blank" rel="noopener noreferrer" data-category="collab">
-            <span class="pic"><img class="blur" src="images/ig/DIqlNCkvVo_.jpg" alt="" loading="lazy"><img class=fit src="images/ig/DIqlNCkvVo_.jpg" alt="" loading="lazy"></span><strong>電影《冥婚鬧泰大》</strong><span>與金盞花大影業合作贈票，推廣泰國電影。</span>
+          <a class="post" href="https://www.instagram.com/reel/DbSs0bqBFEl/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DbSs0bqBFEl.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span><strong>《以你的心詮釋我的愛》德的家</strong><span>普吉拍攝場景開放參觀，附預約方式<span class="d">（2026 年 7 月）</span></span>
           </a>
-          <a class="post" href="https://www.instagram.com/p/DKZSCESvKEj/" target="_blank" rel="noopener noreferrer" data-category="collab">
-            <span class="pic"><img class="blur" src="images/ig/DKZSCESvKEj.jpg" alt="" loading="lazy"><img class=fit src="images/ig/DKZSCESvKEj.jpg" alt="" loading="lazy"></span><strong>生活品牌推廣</strong><span>結合泰文單字介紹生活好物，ft. GEYAN。</span>
+          <a class="post" href="https://www.instagram.com/reel/DcLZKORBJdL/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DcLZKORBJdL.jpg" alt="" loading="lazy" style="object-position:50% 32%"></span><strong>文博會泰國攤位</strong><span>跟泰文老師一起逛台灣文博會<span class="d">（2026 年 8 月）</span></span>
           </a>
-          <a class="post" href="https://www.instagram.com/reel/DVBnIL4D_HU/" target="_blank" rel="noopener noreferrer" data-category="life">
-            <span class="pic"><img src="images/ig/DVBnIL4D_HU.jpg" alt="" loading="lazy"></span><strong>泰國隱藏美食</strong><span>普吉在地小吃，愛玉冰推薦。</span>
+      </div>
+      <h3>阿燈訪泰星</h3>
+      <div class="posts">
+          <a class="post" href="https://www.instagram.com/p/C8e3FHoBXoZ/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/C8e3FHoBXoZ.jpg" alt="" loading="lazy" style="object-position:50% 8%"></span><strong>WIM</strong><span>來台參加 So Wonderful Festival，全泰文專訪<span class="d">（2024 年 6 月）</span></span>
           </a>
-          <a class="post" href="https://www.instagram.com/reel/DWZEAnxAQdu/" target="_blank" rel="noopener noreferrer" data-category="life">
-            <span class="pic"><img src="images/ig/DWZEAnxAQdu.jpg" alt="" loading="lazy"></span><strong>泰國生活日常</strong><span>跟著泰文老師過一天，看見平凡卻有趣的泰國。</span>
+          <a class="post" href="https://www.instagram.com/p/Cldz4KivMkv/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/Cldz4KivMkv.jpg" alt="" loading="lazy"></span><strong>Gabe Watkins</strong><span>泰澳混血歌手宣傳新歌 Sunsets，全英文專訪<span class="d">（2022 年 11 月）</span></span>
           </a>
-          <a class="post" href="https://www.instagram.com/reel/DV5RCBoD1rl/" target="_blank" rel="noopener noreferrer" data-category="life">
-            <span class="pic"><img src="images/ig/DV5RCBoD1rl.jpg" alt="" loading="lazy"></span><strong>泰國音樂文化體驗</strong><span>泰文老師追星實錄，到曼谷看樂團 Three Man Down 的全記錄。</span>
-          </a>
-          <a class="post" href="https://www.instagram.com/p/C8e3FHoBXoZ/" target="_blank" rel="noopener noreferrer" data-category="interview">
-            <span class="pic"><img src="images/ig/C8e3FHoBXoZ.jpg" alt="" loading="lazy"></span><strong>阿燈訪泰星 WIM</strong><span>WIM 來台參加 So Wonderful Festival，全泰文專訪。</span>
-          </a>
-          <a class="post" href="https://www.instagram.com/p/Cldz4KivMkv/" target="_blank" rel="noopener noreferrer" data-category="interview">
-            <span class="pic"><img class="blur" src="images/ig/Cldz4KivMkv.jpg" alt="" loading="lazy"><img class=fit src="images/ig/Cldz4KivMkv.jpg" alt="" loading="lazy"></span><strong>阿燈訪泰星 Gabe Watkins</strong><span>泰澳混血歌手宣傳新歌 Sunsets，全英文專訪。</span>
+          <a class="post" href="https://www.instagram.com/reel/DMDKyvpBJtE/" target="_blank" rel="noopener noreferrer">
+            <span class="pic"><img src="images/ig/DMDKyvpBJtE.jpg" alt="" loading="lazy" style="object-position:50% 55%"></span><strong>YOURMOOD</strong><span>阿燈TV 專訪，來台音樂祭演出前宣傳<span class="d">（2025 年 7 月）</span></span>
           </a>
       </div>
       <p class="more"><a class="btn line" href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener noreferrer">到 IG 看更多 @trafficthai_win</a></p>
@@ -401,37 +428,20 @@
   <section class="about" id="about">
     <div class="wrap">
       <h2>關於 Win</h2>
-      <div class="split">
-        <div>
-          <div class="bio"><h3>語言是一座橋——我是造橋的人</h3>
+      <div class="bio"><h3>語言是一座橋——我是造橋的人</h3>
           <p>我是 Win，大家也叫我阿燈，經營IG粉絲團泰國紅綠燈 Trafficthai_win 從2021年至今。第一次接觸泰文為2015年，一路從大學東南亞語言學程學到朱拉隆功大學語言班(CU-ITP)，10多年間對泰文的熱情從沒消退，反而愈學愈感興趣，待在泰國的日子除了讓我學到各個老師的教學方法論，也為我累積相當豐富的實戰經驗。</p>
           <p>在翻譯的實戰場域中，我曾翻譯過多首線上當紅樂團的歌曲，也當過藝人粉絲團的翻譯及活動的口譯人員。同時，我也以泰國旅遊 KOL 的身份，創作各種探索泰國的內容，包含日常生活分享、店面介紹、小吃推廣、旅遊行程等。讓台灣人透過泰文老師的角度，認識不一樣的泰國面貌。</p>
           <p>無論你想學泰文、需要專業翻譯、或尋找泰國在地的合作夥伴，我都期待與你的交集。</p></div>
-          <div class="tl__head"><h3>學經歷</h3><ul class="tl__legend"><li><i class="t-int"></i>口譯</li><li><i class="t-tra"></i>翻譯</li><li><i class="t-edu"></i>學習</li><li><i class="t-own"></i>教學與創作</li></ul></div>
-          <ol class="tl__list">
-              <li class="tl__period tl__period--now">
-                <div class="tl__year">2025 – 至今</div><h4 class="tl__title">泰文教學 / 翻譯口譯 / 泰國旅遊 KOL</h4>
-                <ul class="tl__items"><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>正職泰文教學，授課 <b>1000+ 小時</b>、學生<b>破百人</b></span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span><b>新北市美術館</b>「建築的恐懼與療癒」展　泰國藝術家 Boonserm Premthada 隨行口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span><b>朱拉隆功大學工業設計系</b>「中文字體運用」講者 謝捲子 隨行口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span>藝人 <b>Kao Supassara</b> 隨行口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span>藝人 <b>SVRN</b>（Porsche Sivakorn）、<b>MILLI</b> 媒體訪談口譯</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span>樂團 <b>POTATO</b> 口譯（2026 年 9 月）</span></li><li class="tl__item"><i class="t-int" title="口譯"></i><span>粉絲見面會 <b>Girl Rules</b>（NamtanFilm、MilkLove、ViewMim）側台即時口譯</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 WilliamEst 2026 台北粉絲見面會應援影片、卡片翻譯</span></li></ul>
-              </li>
-              <li class="tl__period">
-                <div class="tl__year">2025</div><h4 class="tl__title">朱拉隆功大學語言班（CU-ITP）Level 7</h4>
-                <ul class="tl__items"><li class="tl__item"><i class="t-edu" title="學習"></i><span>結業成績 <b>97 / 100</b></span></li><li class="tl__item"><i class="t-edu" title="學習"></i><span>朱拉泰文檢定 CUTFL：<b>聽力 C1</b>・閱讀 B2+・寫作 B1+</span></li></ul>
-              </li>
-              <li class="tl__period">
-                <div class="tl__year">2021 – 2024</div><h4 class="tl__title">實務累積，赴泰進修</h4>
-                <ul class="tl__items"><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>創立 IG「泰國紅綠燈 Trafficthai_win」，粉絲 <b>9000+</b></span></li><li class="tl__item"><i class="t-own" title="教學與創作"></i><span>以<b>全泰文</b>專訪藝人 WIM、以<b>全英文</b>專訪藝人 Gabe Watkins</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 ForceBook 粉絲團翻譯；OffGun 2023 粉絲見面會應援影片、手幅翻譯</span></li><li class="tl__item"><i class="t-edu" title="學習"></i><span>曼谷 Duke Language School 進修</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人 BKPP（BillkinPP）粉絲團翻譯，2023 台北粉絲見面會應援影片、計劃書、卡片翻譯</span></li></ul>
-              </li>
-              <li class="tl__period">
-                <div class="tl__year">2018 – 2020</div><h4 class="tl__title">國立臺灣大學 財務金融研究所</h4>
-              </li>
-              <li class="tl__period">
-                <div class="tl__year">2013 – 2017</div><h4 class="tl__title">國立政治大學 經濟學系</h4>
-                <ul class="tl__items"><li class="tl__item"><i class="t-edu" title="學習"></i><span>修習東南亞語言學程（泰文）</span></li><li class="tl__item"><i class="t-tra" title="翻譯"></i><span>藝人逐月之月 粉絲團翻譯</span></li></ul>
-              </li>
-            </ol>
-        </div>
-        <figure class="score"><button type="button" class="zoom" data-src="images/chula-score.jpg"><img src="images/chula-score.jpg" alt="朱拉隆功大學 CUTFL 泰文檢定成績單" loading="lazy"></button><figcaption><strong>朱拉隆功大學泰文檢定</strong>CUTFL 聽力 C1、閱讀 B2+、寫作 B1+。點圖可放大。</figcaption></figure>
-      </div>
+      <details id="resume"><summary>看完整學經歷</summary>
+        <ul class="legend"><li><i class="d-r" title="口譯翻譯"></i>口譯翻譯</li><li><i class="d-y" title="教學"></i>教學</li><li><i class="d-g" title="創作"></i>創作</li><li><i class="d-n" title="學習"></i>學習</li></ul>
+        <ol class="tl">
+            <li class="tl__period"><div class="tl__year">2025 – 至今</div><h4>泰文教學 / 翻譯口譯 / 泰國旅遊 KOL</h4><ul><li><i class="d-y" title="教學"></i><span>正職泰文教學，授課 <b>2000+ 小時</b>、學生 <b>150+ 位</b></span></li><li><i class="d-r" title="口譯翻譯"></i><span>樂團 <b>POTATO</b> 台灣演出後台隨行、媒體採訪口譯（2026 年 9 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 <b>MILLI</b> 媒體訪談口譯（2026 年 9 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span><b>Girl Rules</b> 粉絲見面會（NamtanFilm、MilkLove、ViewMim）側台即時口譯（2026 年 8 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 <b>SVRN</b>（Porsche Sivakorn）媒體訪談口譯（2026 年 6 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 <b>Kao Supassara</b> 隨行口譯（2026 年 6 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span><b>新北市美術館</b>「建築的恐懼與療癒」展，藝術家 Boonserm Premthada 隨行口譯（2025 年 10 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span><b>朱拉隆功大學工業設計系</b>「中文字體運用」講座，講者謝捲子隨行口譯（2025 年 3 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 WilliamEst 台北粉絲見面會應援影片、卡片翻譯（2026 年 9 月）</span></li></ul></li>
+            <li class="tl__period"><div class="tl__year">2025</div><h4>朱拉隆功大學語言班（CU-ITP）Level 7</h4><ul><li><i class="d-n" title="學習"></i><span>結業成績 <b>97 / 100</b></span></li><li><i class="d-n" title="學習"></i><span>朱拉泰文檢定 CUTFL：<b>聽力 C1</b>・閱讀 B2+・寫作 B1+</span></li></ul></li>
+            <li class="tl__period"><div class="tl__year">2021 – 2024</div><h4>實務累積，赴泰進修</h4><ul><li><i class="d-g" title="創作"></i><span>創立 IG「泰國紅綠燈 Trafficthai_win」，粉絲 <b>9000+</b></span></li><li><i class="d-g" title="創作"></i><span>以<b>全泰文</b>專訪藝人 WIM、以<b>全英文</b>專訪藝人 Gabe Watkins</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 BKPP（BillkinPP）粉絲團翻譯，台北粉絲見面會應援影片、計劃書、卡片翻譯（2023 年 6 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 OffGun 粉絲見面會應援影片、手幅翻譯（2023 年 4 月）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人 ForceBook 粉絲團翻譯</span></li><li><i class="d-n" title="學習"></i><span>曼谷 Duke Language School 進修</span></li></ul></li>
+            <li class="tl__period"><div class="tl__year">2018 – 2020</div><h4>國立臺灣大學 財務金融研究所</h4><ul><li><i class="d-r" title="口譯翻譯"></i><span>藝人粉絲團翻譯</span></li></ul></li>
+            <li class="tl__period"><div class="tl__year">2013 – 2017</div><h4>國立政治大學 經濟學系</h4><ul><li><i class="d-n" title="學習"></i><span>修習東南亞語言學程（泰文）</span></li><li><i class="d-r" title="口譯翻譯"></i><span>藝人逐月之月 粉絲團翻譯</span></li></ul></li>
+        </ol>
+      </details>
     </div>
   </section>
 
@@ -476,20 +486,8 @@
       a.addEventListener('click', function() { $('subject').value = a.dataset.subject; });
     });
 
-    // 篩選按鈕
-    function filter(pickId, listSelector, key) {
-      var buttons = $(pickId).querySelectorAll('button');
-      buttons.forEach(function(b) {
-        b.addEventListener('click', function() {
-          buttons.forEach(function(x) { x.setAttribute('aria-pressed', x === b); });
-          document.querySelectorAll(listSelector).forEach(function(item) {
-            item.hidden = b.dataset.k !== 'all' && item.dataset[key] !== b.dataset.k;
-          });
-        });
-      });
-    }
-    filter('jobPick', '#jobs li', 'k');
-    filter('kolPick', '#portfolioGrid .post', 'category');
+    // 從上方時間線打開完整學經歷
+    $('openResume').addEventListener('click', function() { $('resume').open = true; });
 
     // 手機選單
     $('navToggle').addEventListener('click', function() {
@@ -509,7 +507,7 @@
     markNav();
 
     // 點圖放大
-    document.querySelectorAll('.zoom').forEach(function(b) {
+    document.querySelectorAll('.zoom, .proof').forEach(function(b) {
       b.addEventListener('click', function() {
         $('lightboxImg').src = b.dataset.src;
         $('lightboxImg').alt = b.querySelector('img').alt;
