@@ -97,6 +97,10 @@
     .lamp:hover .light { transform: scale(1.06); }
     .lamp:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--c); text-decoration-thickness: 3px; }
 
+    .tool { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; margin-top: 36px; padding: 16px 24px; border: 1.5px solid #ecdcae; border-radius: 12px; background: #fff; text-decoration: none; }
+    .tool strong { font-size: 1.15rem; } .tool span { flex: 1 1 300px; color: var(--soft); } .tool em { font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #f2b92e; text-decoration-thickness: 3px; }
+    .tool:hover { border-color: var(--ink); }
+
     /* 濃縮學經歷 */
     .path { padding: 52px 0 60px; }
     .path-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; } .path h2 { font-size: 1.7rem; }
@@ -230,6 +234,7 @@
         <a href="#works" class="r">口譯翻譯</a>
         <a href="#courses" class="y">泰文課程</a>
         <a href="#portfolio" class="g">KOL 合作</a>
+        <a href="dict/">泰文字典</a>
         <a href="#about">關於 Win</a>
         <a href="#contact" class="ask">聯絡</a>
       </nav>
@@ -253,6 +258,7 @@
         <a class="lamp y" href="#courses"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg></span><strong>泰文課程</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
         <a class="lamp g" href="#portfolio"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg></span><strong>KOL 合作</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
       </div>
+      <a class="tool" href="dict/"><strong>阿燈泰文字典</strong><span>輸入泰文，查拼音、發音、中文意思和例句，免費使用</span><em>開始查</em></a>
     </div>
   </section>
 

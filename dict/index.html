@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿燈泰文字典</title>
+<meta name="description" content="免費的泰中字典：輸入泰文單字或句子，查阿燈泰文拼音、發音、聲調、中文意思和例句。">
+<link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/dict/">
+<meta property="og:title" content="阿燈泰文字典">
+<meta property="og:description" content="輸入泰文，查拼音、發音和意思。免費使用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/dict/">
+<meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://adeng-dict.trafficthai.workers.dev; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* 風格取自阿燈泰文單字卡：紅色標題帶、淡粉底、白色圓角卡片、紅色拼音、虛線分隔。
+   中文與拼音 Huninn（粉圓），泰文 Noto Sans Thai Looped（有頭體，SIL OFL 1.1，只含泰文字元） */
+@font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fdeceA,#241a1b);--card:light-dark(#fff,#322627);--ink:light-dark(#332f2e,#f6eceb);--mute:light-dark(#6b6461,#c3b3b1);--line:light-dark(#dcd4d1,#54423f);--band:light-dark(#e63946,#b32a36);--py:light-dark(#c42836,#ff9aa2);
+--t1:light-dark(#1f5fd6,#8fb4ff);--t2:light-dark(#a86200,#f5b954);--t3:light-dark(#c42836,#ff8d95);--t4:light-dark(#7535c9,#cbaaff);--t5:light-dark(#0f7d5f,#5fd9b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Thai Looped","Huninn","PingFang TC","Noto Sans TC",sans-serif;font-synthesis:none;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+.in{max-width:1000px;margin:0 auto;padding-inline:16px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header .in{display:flex;align-items:center;gap:16px;padding-block:12px}
+header img{width:clamp(88px,20vw,124px);height:auto;flex:none;margin-block:-2px -22px;position:relative;z-index:1}
+header small{display:block;font-size:15px}
+header a{margin-inline-start:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-underline-offset:4px}
+@media(max-width:560px){header a{display:none}}
+h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
+</style>
+<header><div class="in">
+  <img src="logo.webp" width="260" height="266" alt="">
+  <div><h1>阿燈泰文字典</h1><small>輸入泰文，查拼音、發音和意思</small></div>
+  <a href="../">Win 的網站</a>
+</div></header>
+
+<style>
+main{padding-block:32px 40px;display:grid;gap:18px}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.ask{position:relative}
+.ask textarea{display:block;width:100%;min-height:70px;resize:none;overflow:hidden;padding:14px 64px 14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:24px;line-height:1.6}
+.ask textarea:focus{outline:none;border-color:var(--band)}
+.ask textarea::placeholder{color:var(--mute);font-size:18px}
+#clear{position:absolute;top:31px;right:30px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font-size:22px;line-height:1;cursor:pointer}
+</style>
+<main class="in">
+  <div class="box ask">
+    <textarea id="src" lang="th" rows="1" aria-label="輸入泰文單字或句子" placeholder="輸入泰文單字或句子" maxlength="200" enterkeyhint="search" spellcheck="false" autocapitalize="off"></textarea>
+    <button id="clear" aria-label="清空" title="清空">×</button>
+  </div>
+
+<style>
+.line+.line{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.words{display:flex;flex-wrap:wrap;gap:6px 4px}
+.w{display:grid;justify-items:start;align-content:start;padding:6px 10px;border:2px solid transparent;border-radius:10px;background:none;text-align:start;cursor:pointer}
+button.w:hover{background:var(--bg)}
+.w b{font-weight:600;font-size:26px;line-height:1.55}
+.w span{font-size:17px;line-height:1.4}
+.w small{font-size:15px;line-height:1.4;color:var(--mute);max-width:9em}
+.w.flag{border:2px dashed var(--t2)}
+.w.other{cursor:default}
+.w.on{background:var(--bg)}
+.s1{color:var(--t1)}.s2{color:var(--t2)}.s3{color:var(--t3)}.s4{color:var(--t4)}.s5{color:var(--t5)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--band);color:#fff;font-size:17px;cursor:pointer}
+.play.on{background:var(--ink);color:var(--card)}
+.tones{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;font-size:15px}
+.msg{margin:0;font-size:15px}
+.tip{border:2px solid var(--t2);border-radius:12px;padding:10px 14px;margin:0;background:var(--card)}
+.tip:empty{display:none}
+</style>
+  <p class="box" id="state" role="status" hidden></p>
+  <section class="box" id="res" aria-label="拼音" hidden></section>
+  <p class="tip" id="tip" role="status"></p>
+
+<style>
+h2{margin:8px 0 0;font-size:24px;font-weight:400;line-height:1.3}
+.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards>.c:first-child:nth-last-child(-n+2):has(+.tones){grid-column:1/-1}}
+.c{background:var(--card);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.top b{font-weight:600;font-size:28px;line-height:1.5;overflow-wrap:anywhere}
+.top i,.ex i{font-style:normal;display:block}
+.top i{font-size:18px;line-height:1.4}
+.zh{margin:8px 0 0;font-size:19px;line-height:1.5}
+.ic{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--bg);color:var(--py);cursor:pointer;flex:none}
+.ic.on{background:var(--band);color:#fff}
+.ex{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ex p{margin:0;font-size:16px}
+.ex .t{font-size:20px;line-height:1.6}
+.ex .t b{font-weight:600;color:var(--py)}
+.ex i{color:var(--mute);line-height:1.45}
+details{margin-top:8px}
+summary .unit{margin:0 0 0 auto;padding:0;text-align:end}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--py);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary::before{transform:rotate(225deg) translate(-2px,-2px)}
+details .ex{margin-top:0}
+.unit{margin:auto 0 0;padding-top:12px;font-size:14px;color:var(--mute)}
+.none{color:var(--mute)}
+.ask-t{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:12px;padding:0 18px;border:2px solid var(--py);border-radius:999px;color:var(--py);text-decoration:none}
+.ask-t:hover{background:var(--bg)}
+.c .err{margin:-4px 0 -12px}
+.err{display:inline-flex;align-items:center;align-self:flex-end;min-height:44px;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.err:hover{color:var(--py)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+footer{padding-block:0 36px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:20px;color:var(--py);font-size:16px;text-underline-offset:4px}
+#cards.wait,#res.wait{opacity:.5}
+#state{margin:0}#state button{min-height:44px;margin-inline-start:10px;padding:0 18px;border:2px solid var(--py);border-radius:999px;background:none;color:var(--py);cursor:pointer}
+</style>
+  <h2 id="dh" hidden>單字</h2>
+  <section class="cards" id="cards" aria-labelledby="dh"></section>
+</main>
+<footer class="in">
+  <p><a href="../#courses">想學泰文？看阿燈的泰文課程</a><a href="../#contact">聯絡我</a><a href="../">Win 的網站</a></p>
+  <p>你輸入的內容會送到字典後台查詢，不會留存。每人每天有查詢上限，一般使用不會碰到。</p>
+  <p>發音由你的手機或電腦內建的語音念出，每台裝置的聲音會不同；有些瀏覽器會把句子傳到它的語音服務。</p>
+  <p>© 2026 阿燈泰文 Trafficthai　單字、拼音與例句版權所有，未經授權請勿轉載或大量擷取</p>
+</footer>
+<noscript><p class="in">請開啟瀏覽器的 JavaScript 才能使用字典。</p></noscript>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+// 發音：用裝置內建的泰文語音，優先選女聲
+const ICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const synth=window.speechSynthesis;
+let voices=[],speaking=null;
+const loadVoices=()=>{try{voices=synth.getVoices()||[];}catch{voices=[];}};
+if(synth){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices);}
+const score=v=>(/premwadee|achara|kanya|narisa/i.test(v.name)?4:0)+(/enhanced|premium|natural/i.test(v.name)?1:0)-(/niwat|pattara/i.test(v.name)?2:0);
+const thaiVoice=()=>voices.filter(v=>/^th([-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0];
+const HELP={
+  none:'這個 App 或瀏覽器不能播放發音。如果是從 LINE 或 IG 打開，請改用 Chrome 或 Safari 開啟這個頁面。',
+  voice:'這台裝置還沒有泰文語音。iPhone、iPad、Mac：到「設定」的「輔助使用」找朗讀內容，在聲音裡下載泰文。Android：到「文字轉語音」設定下載泰文。下載後重新打開頁面。',
+  silent:'沒有聽到聲音嗎？請確認音量和靜音鍵；還是沒有的話，換一個瀏覽器試試（Mac 請用 Safari，Windows 請用 Edge）。'
+};
+const tell=k=>{const t=$('#tip');t.textContent=k?HELP[k]:'';if(k)t.scrollIntoView({block:'nearest'});};
+function chunks(t){ // 太長的句子在空格處切開，避免念到一半中斷
+  const out=[];
+  for(const w of t.split(/\s+/)){const l=out[out.length-1];if(l&&(l+' '+w).length<=80)out[out.length-1]=l+' '+w;else out.push(w);}
+  return out;
+}
+function mark(s,on){s.btn.classList.toggle('on',on);const l=s.btn.querySelector('[data-label]');if(l)l.textContent=on?'停止':s.label;}
+function ttsStop(){
+  const s=speaking;if(!s)return;speaking=null;clearTimeout(s.timer);mark(s,false);
+  try{synth.cancel();}catch{}
+}
+function say(text,btn){
+  const again=speaking&&speaking.btn===btn;ttsStop();tell('');
+  text=text.replace(/[…/]/g,' ').trim();
+  if(again||!text)return;
+  if(!synth||!window.SpeechSynthesisUtterance)return tell('none');
+  const s=speaking={btn,label:btn.querySelector('[data-label]')?.textContent,timer:0,us:[]};mark(s,true);
+  const fail=k=>{if(speaking===s){ttsStop();tell(k);}};
+  const parts=chunks(text);
+  const play=n=>{ // n＝第幾次嘗試
+    if(speaking!==s)return;
+    loadVoices();const v=thaiVoice();
+    if(voices.length&&!v)return fail('voice');
+    let started=false,over=false;const t0=Date.now();
+    const retry=()=>{
+      if(over||speaking!==s)return;over=true;clearTimeout(s.timer);
+      if(n>=3)return fail(voices.length?'silent':'voice');
+      try{synth.cancel();}catch{}
+      s.timer=setTimeout(()=>play(n+1),250);
+    };
+    s.us=parts.map((p,i)=>{
+      const u=new SpeechSynthesisUtterance(p);u.lang='th-TH';if(v)u.voice=v;u.rate=.9;
+      u.onstart=()=>{if(over)return;started=true;clearTimeout(s.timer);};
+      u.onerror=e=>{if(over||speaking!==s)return;const c=e.error||'';if(/not-allowed/.test(c))return fail('silent');if(!started)retry();else if(!/interrupted|canceled/.test(c))fail('silent');};
+      if(i===parts.length-1)u.onend=()=>{if(over||speaking!==s)return;if(Date.now()-t0<150)retry();else{over=true;ttsStop();}};
+      return u;
+    });
+    s.timer=setTimeout(()=>{if(!started)retry();},2500);
+    try{synth.resume();}catch{}
+    s.us.forEach(u=>synth.speak(u));
+  };
+  // 剛打開頁面時語音清單可能還沒載入：最多等 1.5 秒
+  const t1=Date.now();
+  const ready=()=>{if(speaking!==s)return;loadVoices();if(voices.length||Date.now()-t1>1500)play(1);else s.timer=setTimeout(ready,100);};
+  ready();
+}
+
+// 畫面
+const TONE={'\u0304':1,'\u030c':2,'\u0300':3,'\u0303':4,'\u0301':5};
+const toneOf=s=>{for(const c of s.normalize('NFD'))if(TONE[c])return TONE[c];return 0;};
+const pyHtml=py=>py.split(' ').map(s=>'<span class="s'+toneOf(s)+'">'+esc(s)+'</span>').join(' ');
+const LEGEND='<p class="tones" aria-label="聲調顏色"><span class="s1">ā 一聲</span><span class="s2">ǎ 二聲</span><span class="s3">à 三聲</span><span class="s4">ã 四聲</span><span class="s5">á 五聲</span></p>';
+const sayBtn=(t,label)=>'<button class="ic" data-say="'+esc(t)+'" aria-label="'+esc(label)+'" title="聽發音">'+ICON+'</button>';
+const example=(c,key)=>{
+  let t='',s=c[0]; // 標出這個字；句型的前後兩部分都標
+  for(const k of key.split('…').filter(Boolean)){const i=s.indexOf(k);if(i<0)continue;t+=esc(s.slice(0,i))+'<b>'+esc(k)+'</b>';s=s.slice(i+k.length);}
+  t+=esc(s);
+  return '<div class="ex"><div><p class="t" lang="th">'+t+'</p><p><i>'+esc(c[1])+'</i>'+esc(c[2])+'</p></div>'+sayBtn(c[0],'聽例句發音')+'</div>';
+};
+// 還沒收錄的字可以送到老師的 Google 表單，字會先填好
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfeqFXW95pyGwSkFFrSNsk59G5v8qOfg9Hs4_snonsZfncNIQ/viewform?usp=pp_url&entry.1924441017=';
+const askTeacher=th=>'<a class="ask-t" target="_blank" rel="noopener" href="'+FORM+encodeURIComponent(th)+'">請老師收錄</a>';
+// 發現錯誤：連到老師的 Google 表單，字或句子會先填好
+const ERR='https://docs.google.com/forms/d/e/1FAIpQLScNA13srAwYKn34cf56bNDKhWLYQ5z3KQy5__vpHuOFL-tptw/viewform?usp=pp_url&entry.2089337459=';
+const report=th=>'<a class="err" target="_blank" rel="noopener" href="'+ERR+encodeURIComponent(th.slice(0,300))+'">發現錯誤</a>';
+function card(c,open){
+  const top='<div class="top"><div><b lang="th">'+esc(c.th)+'</b><i>'+pyHtml(c.py)+'</i></div>'+sayBtn(c.th,'聽單字發音')+'</div>';
+  const exs=(c.ex||[]).map(x=>example(x,c.key||c.th)).join('');
+  if(c.none)return '<article class="c">'+top+'<p class="zh none">還沒收錄這個字的意思'+(exs?'，可以參考例句':'')+'</p>'+askTeacher(c.th)+exs+'</article>';
+  const us=c.units,unit=us.length?'<span class="unit">'+(us.length>1?us.slice(0,3).map(u=>esc(u[0])).join('、')+(us.length>3?'…':''):esc(us[0][0]+'　'+us[0][1]))+'</span>':'';
+  return '<article class="c">'+top+'<p class="zh">'+esc(c.zh)+'</p>'+(open?exs+unit:'<details data-ex="'+esc(c.key)+'"><summary>例句'+unit+'</summary><div class="exs"></div></details>')+report(c.th)+'</article>';
+}
+// 查詢：資料都在後台，每次只拿回查到的字；同一次開啟頁面查過的不重複查
+const API='https://adeng-dict.trafficthai.workers.dev';
+const cache=new Map();
+async function ask(path,text,signal){
+  const key=path+text;if(cache.has(key))return cache.get(key);
+  let r,j;
+  try{r=await fetch(API+path,{method:'POST',body:text,signal,credentials:'omit',referrerPolicy:'no-referrer'});j=await r.json();}
+  catch(e){if(e.name==='AbortError')throw e;throw new Error(navigator.onLine===false?'現在沒有網路，連上後再試一次。':'連不上字典，請稍後再試。');}
+  if(!r.ok)throw new Error(j.error||'字典暫時無法使用，請稍後再試。');
+  cache.set(key,j);return j;
+}
+function state(msg,retry){const s=$('#state');s.hidden=!msg;s.textContent=msg||'';if(retry){const b=document.createElement('button');b.textContent='再試一次';b.onclick=()=>run();s.append(b);}}
+let lines=[],last='',ctl=null;
+const show=on=>{$('#res').hidden=!on;$('#dh').hidden=!on;$('#cards').hidden=!on;};
+const wait=on=>{$('#res').classList.toggle('wait',on);$('#cards').classList.toggle('wait',on);$('#cards').setAttribute('aria-busy',on);};
+async function run(){
+  ttsStop();tell('');ctl?.abort();
+  const t=src.value.trim();store.set('ttstu-draft',src.value);
+  $('#clear').hidden=!src.value;
+  if(!t){show(false);state('');return;}
+  if(!/[ก-ฮ]/.test(t)){show(false);state('目前只能用泰文查，請輸入泰文單字或句子。');return;}
+  if(t.length>200){show(false);state('一次最多查 200 個字，請分段查。');return;}
+  const c=ctl=new AbortController(),slow=setTimeout(()=>{if(ctl===c)state('查詢中…');},400);
+  wait(true);
+  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');draw(d);}}
+  catch(e){if(e.name!=='AbortError'&&ctl===c){show(false);state(e.message,true);}}
+  finally{clearTimeout(slow);if(ctl===c)wait(false);}
+}
+function draw(d){
+  show(true);
+  lines=d.lines.map(l=>l.raw);
+  let flag=false,pairs=false;const ws=d.cards,n=d.lines.reduce((a,l)=>a+l.w.length,0);
+  $('#res').innerHTML=d.lines.map((l,li)=>{const many=l.w.filter(w=>!w.o).length>1;return '<div class="line"><div class="words">'+l.w.map(w=>{
+    if(w.o)return '<span class="w other"><b>'+esc(w.th)+'</b></span>';
+    if(w.flag)flag=true;
+    const g=many&&!w.r?w.g||'':'';if(g)pairs=true;
+    return '<button class="w'+(w.flag?' flag':'')+'" data-say="'+esc(w.say||w.th)+'" title="聽發音"><b lang="th">'+esc(w.th)+'</b><span>'+pyHtml(w.py)+'</span>'+(g?'<small>'+esc(g)+'</small>':'')+'</button>';
+  }).join('')+'</div><div class="foot">'+(/[ก-ฮ]/.test(l.raw)?'<div class="acts"><button class="play" data-line="'+li+'">'+ICON+'<span data-label>聽發音</span></button>'+report(l.raw)+'</div>':'')+(li===d.lines.length-1?LEGEND:'')+'</div></div>';}).join('')+
+    (pairs?'<p class="msg" style="margin-top:12px">中文是逐字對照（每個字列一個意思），不是整句翻譯。</p>':'')+
+    (flag?'<p class="msg" style="margin-top:12px">虛線框的拼音是推算的，不一定正確。</p>':'');
+  // 只查一個字時，字卡本身就有全部資訊，不重複顯示
+  const one=n===1;
+  $('#res').hidden=one;$('#dh').hidden=one;
+  $('#cards').innerHTML=ws.map(w=>card(w,!!w.ex)).join('')+(one?LEGEND+(flag?'<p class="msg">這個字的拼音是推算的，不一定正確。</p>':''):'');
+}
+// 打開「例句」時才去拿例句
+document.addEventListener('toggle',async e=>{
+  const d=e.target;if(!d.matches?.('details[data-ex]')||!d.open||d.dataset.done)return;
+  const box=d.querySelector('.exs'),key=d.dataset.ex;d.dataset.done=1;box.textContent='讀取中…';
+  try{const r=await ask('/e',key);box.innerHTML=r.ex.map(x=>example(x,key)).join('');}
+  catch(err){box.textContent=err.message;delete d.dataset.done;}
+},true);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say],[data-line]');if(!b)return;
+  say(b.dataset.line?lines[+b.dataset.line]:b.dataset.say,b);
+});
+const src=$('#src');
+const fit=()=>{src.style.height='auto';src.style.height=src.scrollHeight+4+'px';};
+let timer;src.addEventListener('input',()=>{fit();clearTimeout(timer);timer=setTimeout(run,600);});
+src.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(timer);run();}});
+$('#clear').addEventListener('click',()=>{clearTimeout(timer);src.value='';fit();run();src.focus();});
+src.value=store.get('ttstu-draft')||'ตลาดกลางคืนคนเยอะมาก';
+fit();run();document.fonts?.ready.then(fit);
+}
+</script>
+</body>
+</html>
