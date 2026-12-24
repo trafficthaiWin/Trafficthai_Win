@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>阿燈泰文字典</title>
-<meta name="description" content="免費的泰中字典：輸入泰文單字或句子，查阿燈泰文拼音、發音、聲調、中文意思和例句。">
+<meta name="description" content="免費的泰中字典：輸入泰文或中文，查阿燈泰文拼音、發音、聲調、中文意思和例句。">
 <link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/dict/">
 <meta property="og:title" content="阿燈泰文字典">
-<meta property="og:description" content="輸入泰文，查拼音、發音和意思。免費使用。">
+<meta property="og:description" content="輸入泰文或中文，查拼音、發音和意思。免費使用。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/dict/">
 <meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg">
@@ -46,7 +46,7 @@ h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
 </style>
 <header><div class="in">
   <img src="logo.webp" width="260" height="266" alt="">
-  <div><h1>阿燈泰文字典</h1><small>輸入泰文，查拼音、發音和意思</small></div>
+  <div><h1>阿燈泰文字典</h1><small>輸入泰文或中文都能查</small></div>
   <a href="../">Win 的網站</a>
 </div></header>
 
@@ -61,7 +61,7 @@ main{padding-block:32px 40px;display:grid;gap:18px}
 </style>
 <main class="in">
   <div class="box ask">
-    <textarea id="src" lang="th" rows="1" aria-label="輸入泰文單字或句子" placeholder="輸入泰文單字或句子" maxlength="200" enterkeyhint="search" spellcheck="false" autocapitalize="off"></textarea>
+    <textarea id="src" rows="1" aria-label="輸入泰文或中文" placeholder="輸入泰文或中文" maxlength="200" enterkeyhint="search" spellcheck="false" autocapitalize="off"></textarea>
     <button id="clear" aria-label="清空" title="清空">×</button>
   </div>
 
@@ -75,7 +75,12 @@ button.w:hover{background:var(--bg)}
 .w small{font-size:15px;line-height:1.4;color:var(--mute);max-width:9em}
 .w.flag{border:2px dashed var(--t2)}
 .w.other{cursor:default}
-.w.on{background:var(--bg)}
+.w.on,.w[aria-expanded=true]{background:var(--bg)}
+.w[aria-expanded=true]{border-color:var(--py);border-style:solid}
+.pats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.pats button,.all{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:none;color:var(--py);cursor:pointer}
+.pats button[aria-expanded=true]{border-color:var(--py);background:var(--bg)}
+.hint{margin:0 0 6px;font-size:15px;color:var(--mute)}
 .s1{color:var(--t1)}.s2{color:var(--t2)}.s3{color:var(--t3)}.s4{color:var(--t4)}.s5{color:var(--t5)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
 .play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--band);color:#fff;font-size:17px;cursor:pointer}
@@ -112,12 +117,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;c
 summary::-webkit-details-marker{display:none}
 summary::before{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
 details[open] summary::before{transform:rotate(225deg) translate(-2px,-2px)}
-details .ex{margin-top:0}
+details .ex{margin-top:0}details .ex+.ex{margin-top:14px}
 .unit{margin:auto 0 0;padding-top:12px;font-size:14px;color:var(--mute)}
 .none{color:var(--mute)}
 .ask-t{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:12px;padding:0 18px;border:2px solid var(--py);border-radius:999px;color:var(--py);text-decoration:none}
 .ask-t:hover{background:var(--bg)}
 .c .err{margin:-4px 0 -12px}
+.cards.one{grid-template-columns:minmax(0,1fr)}
+.low{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mute)}
+.low .err{margin:0;margin-inline-start:auto}
+details{margin-bottom:-8px}
 .err{display:inline-flex;align-items:center;align-self:flex-end;min-height:44px;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .err:hover{color:var(--py)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
@@ -226,8 +235,9 @@ function card(c,open){
   const top='<div class="top"><div><b lang="th">'+esc(c.th)+'</b><i>'+pyHtml(c.py)+'</i></div>'+sayBtn(c.th,'聽單字發音')+'</div>';
   const exs=(c.ex||[]).map(x=>example(x,c.key||c.th)).join('');
   if(c.none)return '<article class="c">'+top+'<p class="zh none">還沒收錄這個字的意思'+(exs?'，可以參考例句':'')+'</p>'+askTeacher(c.th)+exs+'</article>';
-  const us=c.units,unit=us.length?'<span class="unit">'+(us.length>1?us.slice(0,3).map(u=>esc(u[0])).join('、')+(us.length>3?'…':''):esc(us[0][0]+'　'+us[0][1]))+'</span>':'';
-  return '<article class="c">'+top+'<p class="zh">'+esc(c.zh)+'</p>'+(open?exs+unit:'<details data-ex="'+esc(c.key)+'"><summary>例句'+unit+'</summary><div class="exs"></div></details>')+report(c.th)+'</article>';
+  const us=c.units,unit=!us.length?'':us.length>1?us.slice(0,3).map(u=>esc(u[0])).join('、')+(us.length>3?'…':''):esc((us[0][0]+'　'+us[0][1]).trim());
+  const low='<div class="low"><span>'+unit+'</span>'+report(c.th)+'</div>';
+  return '<article class="c">'+top+'<p class="zh">'+esc(c.zh)+'</p>'+(open?exs+low:'<details data-ex="'+esc(c.key)+'"><summary>例句</summary><div class="exs"></div>'+low+'</details>')+'</article>';
 }
 // 查詢：資料都在後台，每次只拿回查到的字；同一次開啟頁面查過的不重複查
 const API='https://adeng-dict.trafficthai.workers.dev';
@@ -241,53 +251,81 @@ async function ask(path,text,signal){
   cache.set(key,j);return j;
 }
 function state(msg,retry){const s=$('#state');s.hidden=!msg;s.textContent=msg||'';if(retry){const b=document.createElement('button');b.textContent='再試一次';b.onclick=()=>run();s.append(b);}}
-let lines=[],last='',ctl=null;
+let lines=[],cards=[],ctl=null;
 const show=on=>{$('#res').hidden=!on;$('#dh').hidden=!on;$('#cards').hidden=!on;};
 const wait=on=>{$('#res').classList.toggle('wait',on);$('#cards').classList.toggle('wait',on);$('#cards').setAttribute('aria-busy',on);};
 async function run(){
   ttsStop();tell('');ctl?.abort();
   const t=src.value.trim();store.set('ttstu-draft',src.value);
   $('#clear').hidden=!src.value;
-  if(!t){show(false);state('');return;}
-  if(!/[ก-ฮ]/.test(t)){show(false);state('目前只能用泰文查，請輸入泰文單字或句子。');return;}
+  if(!t||/^[\u3105-\u312fˊˇˋ˙\s]+$/.test(t)){show(false);state('');return;} // 空白，或注音還沒選字
+  if(!/[ก-ฮ]|\p{Script=Han}/u.test(t)){show(false);state('請輸入泰文或中文，例如 อร่อย 或 好吃。');return;}
   if(t.length>200){show(false);state('一次最多查 200 個字，請分段查。');return;}
   const c=ctl=new AbortController(),slow=setTimeout(()=>{if(ctl===c)state('查詢中…');},400);
   wait(true);
-  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');draw(d);}}
+  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');(d.zh?drawZh:draw)(d);}}
   catch(e){if(e.name!=='AbortError'&&ctl===c){show(false);state(e.message,true);}}
   finally{clearTimeout(slow);if(ctl===c)wait(false);}
 }
+// 用中文查：列出意思相符的泰文字
+function drawZh(d){
+  show(true);$('#res').hidden=true;$('#cards').className='cards';
+  const q='「'+esc(d.q.replace(/\s+/g,' '))+'」';
+  $('#dh').innerHTML=!d.cards.length?'還沒收錄'+q:d.parts?'找不到'+q+'，先看看裡面的詞':q+'的泰文';
+  $('#cards').innerHTML=d.cards.map(c=>card(c)).join('')+(d.cards.length&&!d.parts?'':'<article class="c"><p class="zh none">想知道'+q+'的泰文怎麼說嗎？</p>'+askTeacher(d.q.slice(0,40))+'</article>')+(d.cards.length?LEGEND:'');
+}
 function draw(d){
-  show(true);
-  lines=d.lines.map(l=>l.raw);
-  let flag=false,pairs=false;const ws=d.cards,n=d.lines.reduce((a,l)=>a+l.w.length,0);
-  $('#res').innerHTML=d.lines.map((l,li)=>{const many=l.w.filter(w=>!w.o).length>1;return '<div class="line"><div class="words">'+l.w.map(w=>{
+  show(true);$('#dh').textContent='單字';
+  lines=d.lines.map(l=>l.raw);cards=d.cards;
+  let flag=false,pairs=false;const n=d.lines.reduce((a,l)=>a+l.w.length,0);
+  const many=!cards.some(c=>c.ex); // 字多的句子：點哪個字才展開哪張字卡
+  const at=new Map(cards.map((c,i)=>[c.key||c.th,i]));
+  const pats=many?cards.map((c,i)=>[c,i]).filter(([c])=>c.th.includes('…')&&!d.lines.some(l=>l.w.some(w=>w.th===c.key))):[];
+  $('#res').innerHTML=(many?'<p class="hint">點一個字，看意思和例句</p>':'')+d.lines.map((l,li)=>{const multi=l.w.filter(w=>!w.o).length>1;return '<div class="line"><div class="words">'+l.w.map(w=>{
     if(w.o)return '<span class="w other"><b>'+esc(w.th)+'</b></span>';
     if(w.flag)flag=true;
-    const g=many&&!w.r?w.g||'':'';if(g)pairs=true;
-    return '<button class="w'+(w.flag?' flag':'')+'" data-say="'+esc(w.say||w.th)+'" title="聽發音"><b lang="th">'+esc(w.th)+'</b><span>'+pyHtml(w.py)+'</span>'+(g?'<small>'+esc(g)+'</small>':'')+'</button>';
-  }).join('')+'</div><div class="foot">'+(/[ก-ฮ]/.test(l.raw)?'<div class="acts"><button class="play" data-line="'+li+'">'+ICON+'<span data-label>聽發音</span></button>'+report(l.raw)+'</div>':'')+(li===d.lines.length-1?LEGEND:'')+'</div></div>';}).join('')+
+    const g=multi&&!w.r?w.g||'':'';if(g)pairs=true;
+    const act=many&&at.has(w.th)?'data-pick="'+at.get(w.th)+'" aria-expanded="false" title="看意思和例句"':'data-say="'+esc(w.say||w.th)+'" title="聽發音"';
+    return '<button class="w'+(w.flag?' flag':'')+'" '+act+'><b lang="th">'+esc(w.th)+'</b><span>'+pyHtml(w.py)+'</span>'+(g?'<small>'+esc(g)+'</small>':'')+'</button>';
+  }).join('')+'</div>'+(li===d.lines.length-1&&pats.length?'<div class="pats">句型'+pats.map(([c,i])=>'<button lang="th" data-pick="'+i+'" aria-expanded="false">'+esc(c.th)+'</button>').join('')+'</div>':'')+
+    '<div class="foot">'+(/[ก-ฮ]/.test(l.raw)?'<div class="acts"><button class="play" data-line="'+li+'">'+ICON+'<span data-label>聽發音</span></button>'+(many&&li===d.lines.length-1?'<button class="all" aria-expanded="false">看全部字卡</button>':'')+report(l.raw)+'</div>':'')+(li===d.lines.length-1?LEGEND:'')+'</div></div>';}).join('')+
     (pairs?'<p class="msg" style="margin-top:12px">中文是逐字對照（每個字列一個意思），不是整句翻譯。</p>':'')+
     (flag?'<p class="msg" style="margin-top:12px">虛線框的拼音是推算的，不一定正確。</p>':'');
   // 只查一個字時，字卡本身就有全部資訊，不重複顯示
   const one=n===1;
-  $('#res').hidden=one;$('#dh').hidden=one;
-  $('#cards').innerHTML=ws.map(w=>card(w,!!w.ex)).join('')+(one?LEGEND+(flag?'<p class="msg">這個字的拼音是推算的，不一定正確。</p>':''):'');
+  $('#res').hidden=one;$('#dh').hidden=one||many;$('#cards').className='cards';
+  $('#cards').innerHTML=many?'':cards.map(w=>card(w,!!w.ex)).join('')+(one?LEGEND+(flag?'<p class="msg">這個字的拼音是推算的，不一定正確。</p>':''):'');
+}
+function pick(btn){ // 點字展開字卡，再點一次收起來
+  ttsStop();
+  const open=btn.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('#res [aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  const all=btn.matches('.all'),a=$('#res .all');a.textContent=all&&!open?'收起字卡':'看全部字卡';
+  $('#dh').hidden=open||!all;
+  $('#cards').className=all?'cards':'cards one';
+  if(open){$('#cards').innerHTML='';return;}
+  btn.setAttribute('aria-expanded','true');
+  $('#cards').innerHTML=(all?cards:[cards[+btn.dataset.pick]]).map(c=>card(c)).join('');
+  if(!all){const d=$('#cards details');if(d)d.open=true;$('#cards .c').scrollIntoView({block:'nearest'});}
 }
 // 打開「例句」時才去拿例句
 document.addEventListener('toggle',async e=>{
   const d=e.target;if(!d.matches?.('details[data-ex]')||!d.open||d.dataset.done)return;
   const box=d.querySelector('.exs'),key=d.dataset.ex;d.dataset.done=1;box.textContent='讀取中…';
-  try{const r=await ask('/e',key);box.innerHTML=r.ex.map(x=>example(x,key)).join('');}
+  try{const r=await ask('/e',key);box.innerHTML=r.ex.map(x=>example(x,key)).join('');if($('#cards').matches('.one'))d.scrollIntoView({block:'nearest'});}
   catch(err){box.textContent=err.message;delete d.dataset.done;}
 },true);
 document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick],.all');if(p)return pick(p);
   const b=e.target.closest('[data-say],[data-line]');if(!b)return;
   say(b.dataset.line?lines[+b.dataset.line]:b.dataset.say,b);
 });
 const src=$('#src');
 const fit=()=>{src.style.height='auto';src.style.height=src.scrollHeight+4+'px';};
-let timer;src.addEventListener('input',()=>{fit();clearTimeout(timer);timer=setTimeout(run,600);});
+let timer;
+const later=()=>{fit();clearTimeout(timer);timer=setTimeout(run,600);};
+src.addEventListener('input',e=>{if(e.isComposing){fit();clearTimeout(timer);}else later();}); // 注音選字中先不查
+src.addEventListener('compositionend',later);
 src.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(timer);run();}});
 $('#clear').addEventListener('click',()=>{clearTimeout(timer);src.value='';fit();run();src.focus();});
 src.value=store.get('ttstu-draft')||'ตลาดกลางคืนคนเยอะมาก';
