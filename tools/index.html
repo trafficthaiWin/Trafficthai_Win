@@ -63,29 +63,16 @@ p{text-wrap:pretty}
 .hero .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
 h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.25;letter-spacing:-.01em}
 h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-spacing:0}
-.find{display:flex;gap:10px;margin-top:28px;max-width:620px}
-.find input{flex:1;min-height:60px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:400 1.2rem/1.5 "Thai Looped",var(--font)}
-.find input::placeholder{color:#6d7389;opacity:1}
-.find button{min-height:60px;padding:0 28px;border:0;border-radius:8px;background:#ffc93f;font-weight:700;font-size:1.08rem;cursor:pointer;white-space:nowrap}
-.find button:hover{background:var(--ink);color:#fff}
-.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;color:var(--soft)}
-.try button{min-height:44px;padding:0 18px;border:1.5px solid #ecdcae;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
-.try button:hover{border-color:var(--ink)}
 .art{position:relative;isolation:isolate}
 .art div{position:relative;width:88%;aspect-ratio:1;margin-top:34px;border-radius:50%;background:#f0a579}
 .art img{position:absolute;left:6%;top:-4%;width:92%;max-width:none}
 .art::after{content:'';position:absolute;z-index:-2;right:0;top:0;width:216px;height:180px;background:radial-gradient(circle,#e08d57 2.2px,transparent 2.6px) 0 0/18px 18px}
 @media(max-width:1000px){.hero .wrap{grid-template-columns:1fr 250px;gap:28px}}
-@media(max-width:700px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:12px}.art{order:-1;width:150px}.art div{margin-top:16px}.art::after{width:108px;height:90px}.find{gap:8px;margin-top:20px}.find input{padding-inline:14px;font-size:1.08rem}.find button{padding:0 20px}}
+@media(max-width:700px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:12px}.art{order:-1;width:150px}.art div{margin-top:16px}.art::after{width:108px;height:90px}}
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1>阿燈泰文工具箱<small>查單字、看泰劇學台詞，全部免費</small></h1>
-    <form class="find" id="find" role="search">
-      <input id="q" type="search" aria-label="輸入泰文或中文" placeholder="輸入泰文或中文" maxlength="200" enterkeyhint="search" autocapitalize="off" spellcheck="false">
-      <button>查字典</button>
-    </form>
-    <p class="try">試試看 <button type="button" data-q="คิดถึง" lang="th">คิดถึง</button><button type="button" data-q="好吃">好吃</button><button type="button" data-q="ไม่เป็นไร" lang="th">ไม่เป็นไร</button></p>
   </div>
   <div class="art"><div><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div></div>
 </div></section>
@@ -119,6 +106,7 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 .word h3 i{font-style:normal;font-weight:400;font-size:1.05rem}
 .word .ex{margin-top:10px;font-size:1.25rem;line-height:1.7}
 .word .ex+p{color:var(--soft)}
+.use{margin-top:12px;padding:8px 14px;border-radius:8px;background:#fcf0ee;font-size:.97rem}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acts button,.acts a,.turn button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}
 .acts :hover,.turn button:hover{background:var(--ink);color:#fff}
@@ -195,7 +183,7 @@ a.tool:hover{border-color:var(--ink)}
 
 <script>
 {
-// 一句台詞一筆。video＝YouTube 影片 ID，from／to＝秒數。words：[泰文, 拼音, 中文, 例句, 例句拼音, 例句中文]
+// 一句台詞一筆。video＝YouTube 影片 ID，from／to＝秒數。words：[泰文, 拼音, 中文, 例句, 例句拼音, 例句中文, 用法提醒（可省略）]
 const CARDS=[
 ];
 const RAINBOW=['#c5473b','#b85a00','#8a6a00','#23805b','#1f6fc0','#3d4aa8','#7d3fb0']; // 紅橙黃綠藍靛紫，壓深到看得清楚
@@ -203,9 +191,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
-// 查字典：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典
-const lookup=t=>{t=t.trim();if(!t)return $('q').focus();try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
-$('find').addEventListener('submit',e=>{e.preventDefault();lookup($('q').value);});
+// 單字卡的「在字典裡查」：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典
+const lookup=t=>{try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
 
 // 今日一句：照日期輪流
@@ -213,7 +200,7 @@ let at=Math.floor((Date.now()+288e5)/864e5)%CARDS.length,pick=0;
 function word(){
   const w=CARDS[at].words[pick];
   document.querySelectorAll('#cut button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));
-  $('word').innerHTML='<h3><span lang="th">'+esc(w[0])+'</span><i>'+esc(w[1])+'</i><span>'+esc(w[2])+'</span></h3><p class="ex" lang="th">'+esc(w[3])+'</p><p>'+esc(w[4])+'<br>'+esc(w[5])+'</p><div class="acts"><button type="button" data-say="'+esc(w[0])+'">聽單字</button><button type="button" data-say="'+esc(w[3])+'">聽例句</button><a href="../dict/" data-q="'+esc(w[0])+'">在字典裡查</a></div><p class="tip" id="tip" role="status"></p>';
+  $('word').innerHTML='<h3><span lang="th">'+esc(w[0])+'</span><i>'+esc(w[1])+'</i><span>'+esc(w[2])+'</span></h3><p class="ex" lang="th">'+esc(w[3])+'</p><p>'+esc(w[4])+'<br>'+esc(w[5])+'</p>'+(w[6]?'<p class="use">'+esc(w[6])+'</p>':'')+'<div class="acts"><button type="button" data-say="'+esc(w[0])+'">聽單字</button><button type="button" data-say="'+esc(w[3])+'">聽例句</button><a href="../dict/" data-q="'+esc(w[0])+'">在字典裡查</a></div><p class="tip" id="tip" role="status"></p>';
 }
 function draw(){
   const c=CARDS[at];pick=0;
