@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿燈泰文工具箱｜免費泰文字典、泰劇台詞單字卡</title>
+<meta name="description" content="免費的泰文學習工具：泰中字典查拼音、發音和例句，還有從泰劇台詞拆出來的單字卡。不用註冊，打開就能用。">
+<link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
+<meta property="og:title" content="阿燈泰文工具箱">
+<meta property="og:description" content="免費泰文字典、泰劇台詞單字卡，不用註冊，打開就能用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
+<meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube.com;">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 顏色、字體、按鈕和三盞燈都沿用個人專頁（../index.html）；泰文教學內容用字典的有頭體 */
+@font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1a2247;--soft:#555c74;--line:#dde1ea;--pale:#f6f7fb;--warm:#fbfaf7;--font:'Anuphan','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+.r{--c:#cf5f54}.y{--c:#f2b92e}.g{--c:#3d9c74}
+*,*::before,*::after{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 16px/1.8 var(--font);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}button,input{font:inherit;color:inherit}
+ul{list-style:none;padding:0}
+h1,h2,h3{line-height:1.35;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem)}
+p{text-wrap:pretty}
+[lang=th]{font-family:"Thai Looped",var(--font)}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1168px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:#fff;padding:8px 16px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-weight:700;font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:28px}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:.97rem;border-block:3px solid transparent;white-space:nowrap}
+.nav nav a:hover{border-bottom-color:var(--ink)}
+@media(max-width:700px){.nav nav a:not(.keep){display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">阿燈泰文工具箱</a>
+  <nav aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">台詞單字卡</a><a href="#all">所有工具</a><a class="keep" href="../">關於 Win</a></nav>
+</div></header>
+
+<main id="main">
+<style>
+.hero{background:var(--warm);padding:32px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.25;letter-spacing:-.01em}
+h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-spacing:0}
+.find{display:flex;gap:10px;margin-top:28px;max-width:620px}
+.find input{flex:1;min-height:60px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:400 1.2rem/1.5 "Thai Looped",var(--font)}
+.find input::placeholder{color:#6d7389;opacity:1}
+.find button{min-height:60px;padding:0 28px;border:0;border-radius:8px;background:#ffc93f;font-weight:700;font-size:1.08rem;cursor:pointer;white-space:nowrap}
+.find button:hover{background:var(--ink);color:#fff}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;color:var(--soft)}
+.try button{min-height:44px;padding:0 18px;border:1.5px solid #ecdcae;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
+.try button:hover{border-color:var(--ink)}
+.art{position:relative;isolation:isolate}
+.art div{position:relative;width:88%;aspect-ratio:1;margin-top:34px;border-radius:50%;background:#f0a579}
+.art img{position:absolute;left:6%;top:-4%;width:92%;max-width:none}
+.art::after{content:'';position:absolute;z-index:-2;right:0;top:0;width:216px;height:180px;background:radial-gradient(circle,#e08d57 2.2px,transparent 2.6px) 0 0/18px 18px}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:1fr 250px;gap:28px}}
+@media(max-width:700px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:12px}.art{order:-1;width:150px}.art div{margin-top:16px}.art::after{width:108px;height:90px}.find{gap:8px;margin-top:20px}.find input{padding-inline:14px;font-size:1.08rem}.find button{padding:0 20px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>阿燈泰文工具箱<small>查單字、看泰劇學台詞，全部免費</small></h1>
+    <form class="find" id="find" role="search">
+      <input id="q" type="search" aria-label="輸入泰文或中文" placeholder="輸入泰文或中文" maxlength="200" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+      <button>查字典</button>
+    </form>
+    <p class="try">試試看 <button type="button" data-q="คิดถึง" lang="th">คิดถึง</button><button type="button" data-q="好吃">好吃</button><button type="button" data-q="ไม่เป็นไร" lang="th">ไม่เป็นไร</button></p>
+  </div>
+  <div class="art"><div><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div></div>
+</div></section>
+
+<style>
+.line{background:#fffcf3;border-top:8px solid #f2b92e;padding:64px 0 80px}
+.line .in{margin-top:10px;max-width:40em;font-size:1.05rem}
+.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-top:24px;border:1px solid #f2b92e;border-radius:12px;overflow:hidden;background:#fff}
+.film{display:flex;flex-direction:column;background:var(--ink);color:#fff}
+.film .v{flex:1;display:grid;place-items:center;aspect-ratio:16/9;min-height:220px}
+.film iframe{width:100%;height:100%;min-height:220px;border:0;display:block}
+.film .v button{display:grid;justify-items:center;gap:10px;padding:20px;border:0;background:none;color:#fff;font-weight:600;cursor:pointer}
+.film .v svg{width:64px;height:64px}
+.film .v button:hover svg{transform:scale(1.06)}
+.film .v p{padding:20px;text-align:center}
+.credit{padding:14px 20px 16px;border-top:1px solid #48507a;font-size:.95rem;line-height:1.65}
+.credit strong{display:block;font-size:1.05rem}
+.credit a{display:inline-block;padding-block:8px;margin-block:-4px;text-underline-offset:4px}
+.say{padding:26px 28px 24px}
+/* 拆解卡：跟 Reels 一樣，中文在上、泰文加彩色底線、拼音在下 */
+.cut{display:flex;flex-wrap:wrap;gap:6px 4px;margin-inline:-8px}
+.cut button{display:grid;justify-items:center;padding:6px 8px 8px;border:0;border-radius:10px;background:none;cursor:pointer}
+.cut button:hover{background:var(--pale)}
+.cut button[aria-pressed=true]{background:#fff3cd}
+.cut small{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--w)}
+.cut b{font-size:clamp(1.6rem,3.2vw,2.05rem);font-weight:600;line-height:1.65;border-bottom:4px solid var(--w)}
+.cut span{margin-top:6px;font-size:1rem;line-height:1.4}
+.mean{margin-top:14px;font-size:1.2rem;font-weight:600}
+.word{margin-top:18px;padding-top:18px;border-top:1px dashed #cfc39c}
+.word h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:1.5rem}
+.word h3 i{font-style:normal;font-weight:400;font-size:1.05rem}
+.word .ex{margin-top:10px;font-size:1.25rem;line-height:1.7}
+.word .ex+p{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts button,.acts a,.turn button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.acts :hover,.turn button:hover{background:var(--ink);color:#fff}
+.tip{margin-top:10px;font-size:.95rem}.tip:empty{display:none}
+.turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+@media(max-width:900px){.sheet{grid-template-columns:1fr}.say{padding:20px 18px}}
+@media(max-width:700px){.line{padding:48px 0 60px}}
+</style>
+<section class="line" id="line"><div class="wrap">
+  <h2>今日一句台詞</h2>
+  <p class="in" id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
+  <p class="in" id="how" hidden>點一個字，看它的意思和用法。</p>
+  <div class="sheet" id="sheet" hidden>
+    <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
+    <div class="say"><div class="cut" id="cut"></div><p class="mean" id="mean"></p><div class="word" id="word" aria-live="polite"></div></div>
+  </div>
+  <div class="turn" id="turn" hidden><button type="button" id="prev">上一句</button><span id="pos"></span><button type="button" id="next">下一句</button></div>
+</div></section>
+
+<style>
+.all{padding:72px 0 80px}
+.tools{display:grid;gap:14px;margin-top:28px}
+.tool{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding:22px 26px;border:1.5px solid #ecdcae;border-radius:12px;background:#fff;text-decoration:none}
+.tool strong{flex:0 0 9em;font-size:1.25rem}.tool span{flex:1 1 300px;color:var(--soft)}
+.tool em{font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#f2b92e;text-decoration-thickness:3px}
+a.tool:hover{border-color:var(--ink)}
+.tool.soon{border-style:dashed;border-color:#c9cfdd;background:var(--pale)}.tool.soon em{text-decoration:none;color:var(--soft)}
+@media(max-width:700px){.all{padding:52px 0 56px}.tool{padding:18px}.tool strong{flex-basis:100%}}
+</style>
+<section class="all" id="all"><div class="wrap">
+  <h2>所有工具</h2>
+  <div class="tools">
+    <a class="tool" href="../dict/"><strong>阿燈泰文字典</strong><span>輸入泰文或中文，查拼音、發音、意思和例句。每天都有新字。</span><em>開始查</em></a>
+    <a class="tool" id="cardOn" hidden href="#line"><strong>台詞單字卡</strong><span>一句泰劇台詞，拆成一個一個單字，附影片出處和秒數。</span><em>看今天這句</em></a>
+    <div class="tool soon" id="cardSoon"><strong>台詞單字卡</strong><span>一句泰劇台詞，拆成一個一個單字，附影片出處和秒數。</span><em>準備中</em></div>
+    <div class="tool soon"><strong>主題單字卡</strong><span>旅遊、點餐、追星，照主題整理的單字卡。</span><em>準備中</em></div>
+  </div>
+</div></section>
+
+<!-- 產品包：有產品時拿掉 hidden -->
+<section class="all" id="packs" hidden><div class="wrap"><h2>想學得更完整</h2><div class="tools"></div></div></section>
+
+<style>
+.help{background:var(--warm);padding:72px 0 84px}
+.help h2+p{margin-top:10px;max-width:38em;font-size:1.05rem}
+.signal{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.lamp{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-content:center;text-decoration:none}
+.light{grid-row:1/3;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;transition:transform .2s}
+.light svg{width:46px;height:46px}
+.lamp strong{align-self:end;font-size:1.25rem;line-height:1.4}
+.lamp>span:last-child{font-size:.95rem;line-height:1.6;color:var(--soft)}
+.lamp:hover .light{transform:scale(1.06)}
+.lamp:hover strong{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--c);text-decoration-thickness:3px}
+@media(max-width:1000px){.signal{grid-template-columns:1fr;gap:18px}}
+@media(max-width:600px){.help{padding:52px 0 60px}.lamp{grid-template-columns:72px 1fr;column-gap:16px}.light{width:72px;height:72px}.light svg{width:36px;height:36px}}
+.foot{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--soft);font-size:.95rem}
+.foot p+p{margin-top:8px}.foot a{display:inline-block;padding-block:9px;margin-block:-9px;text-underline-offset:4px}
+</style>
+<section class="help" id="help"><div class="wrap">
+  <h2>需要真人幫忙？</h2>
+  <p>我是阿燈 Win，正職泰文老師，也做口譯和影片。工具解決不了的，直接找我。</p>
+  <div class="signal">
+    <a class="lamp y" href="../#courses"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg></span><strong>想學泰文</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
+    <a class="lamp g" href="../#portfolio"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg></span><strong>想拍影片</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
+    <a class="lamp r" href="../#works"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(42 24 24)"><circle cx="24" cy="12" r="8.5"/><path d="M15.8 14.5h16.4M17.5 20.5h13l-1.2 5h-10.6zM19.4 25.5l1.8 17.5h5.6l1.8-17.5M24 30.5v3.5"/></g></svg></span><strong>需要口譯或翻譯</strong><span>藝人隨行、活動、訪談口譯，影視與文字翻譯</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>台詞單字卡的影片由 YouTube 播放，影片與台詞的權利屬於原權利人，每張卡都標明出處。權利人如需調整或下架，請<a href="../#contact">聯絡我</a>。</p>
+  <p>© 2026 阿燈泰文 Trafficthai　拼音、翻譯、例句與插畫未經同意請勿轉載　<a href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener">IG @trafficthai_win</a></p>
+</div></footer>
+
+<script>
+{
+// 一句台詞一筆。video＝YouTube 影片 ID，from／to＝秒數。words：[泰文, 拼音, 中文, 例句, 例句拼音, 例句中文]
+const CARDS=[
+];
+const RAINBOW=['#c5473b','#b85a00','#8a6a00','#23805b','#1f6fc0','#3d4aa8','#7d3fb0']; // 紅橙黃綠藍靛紫，壓深到看得清楚
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+// 查字典：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典
+const lookup=t=>{t=t.trim();if(!t)return $('q').focus();try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
+$('find').addEventListener('submit',e=>{e.preventDefault();lookup($('q').value);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
+
+// 今日一句：照日期輪流
+let at=Math.floor((Date.now()+288e5)/864e5)%CARDS.length,pick=0;
+function word(){
+  const w=CARDS[at].words[pick];
+  document.querySelectorAll('#cut button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));
+  $('word').innerHTML='<h3><span lang="th">'+esc(w[0])+'</span><i>'+esc(w[1])+'</i><span>'+esc(w[2])+'</span></h3><p class="ex" lang="th">'+esc(w[3])+'</p><p>'+esc(w[4])+'<br>'+esc(w[5])+'</p><div class="acts"><button type="button" data-say="'+esc(w[0])+'">聽單字</button><button type="button" data-say="'+esc(w[3])+'">聽例句</button><a href="../dict/" data-q="'+esc(w[0])+'">在字典裡查</a></div><p class="tip" id="tip" role="status"></p>';
+}
+function draw(){
+  const c=CARDS[at];pick=0;
+  $('v').innerHTML=c.video?'<button type="button" id="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93f"/><path d="M26 20l20 12-20 12z" fill="#1a2247"/></svg>從 '+mmss(c.from)+' 播放這句</button>':'<p>影片會嵌在這裡<br>按下就從台詞那一秒開始播</p>';
+  $('credit').innerHTML='<strong>《'+esc(c.drama)+'》'+esc(c.ep)+'</strong>影片來源：'+esc(c.channel)+'｜'+mmss(c.from)+'–'+mmss(c.to)+(c.video?'<br><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.video+'&t='+c.from+'s">到 YouTube 看原片</a>':'');
+  $('cut').innerHTML=c.words.map((w,i)=>'<button type="button" style="--w:'+RAINBOW[i%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></button>').join('');
+  $('mean').textContent=c.zh;
+  $('turn').hidden=CARDS.length<2;$('pos').textContent=(at+1)+' / '+CARDS.length;
+  word();
+}
+$('cut').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=[...$('cut').children].indexOf(b);word();}});
+$('v').addEventListener('click',e=>{if(!e.target.closest('#play'))return;const c=CARDS[at];
+  $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
+const go=d=>{at=(at+d+CARDS.length)%CARDS.length;draw();};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+
+// 發音：裝置內建的泰文語音
+const synth=window.speechSynthesis;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]');if(!b)return;
+  const tip=$('tip');tip.textContent='';
+  if(!synth||!window.SpeechSynthesisUtterance){tip.textContent='這個 App 不能播放發音，請改用 Chrome 或 Safari 開啟。';return;}
+  const vs=synth.getVoices(),v=vs.find(x=>/^th/i.test(x.lang));
+  if(vs.length&&!v){tip.textContent='這台裝置還沒有泰文語音，可以到系統設定下載。';return;}
+  synth.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='th-TH';u.rate=.9;if(v)u.voice=v;synth.speak(u);
+});
+// 還沒有台詞時顯示「準備中」；CARDS 有資料後會自動換成單字卡
+const ready=CARDS.length>0;
+$('soon').hidden=ready;$('how').hidden=$('sheet').hidden=!ready;$('cardOn').hidden=!ready;$('cardSoon').hidden=ready;
+if(ready)draw();
+}
+</script>
+</body>
+</html>
