@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>阿燈泰文工具箱｜免費泰文字典、泰劇台詞單字卡</title>
-<meta name="description" content="免費的泰文學習工具：泰中字典查拼音、發音和例句，還有從泰劇台詞拆出來的單字卡。不用註冊，打開就能用。">
+<meta name="description" content="免費的泰文學習工具：泰中字典查拼音、發音和例句，還有泰劇台詞單字卡和每天一張的街景題。不用註冊，打開就能用。">
 <link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
 <meta property="og:title" content="阿燈泰文工具箱">
 <meta property="og:description" content="免費泰文字典、泰劇台詞單字卡，不用註冊，打開就能用。">
@@ -54,7 +54,7 @@ p{text-wrap:pretty}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top">阿燈泰文工具箱</a>
-  <nav aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">台詞單字卡</a><a href="#all">所有工具</a><a class="keep" href="../">關於 Win</a></nav>
+  <nav aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">台詞單字卡</a><a href="#street">街景題</a><a href="#all">所有工具</a><a class="keep" href="../">關於 Win</a></nav>
 </div></header>
 
 <main id="main">
@@ -72,7 +72,7 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
-    <h1>阿燈泰文工具箱<small>查單字、看泰劇學台詞，全部免費</small></h1>
+    <h1>阿燈泰文工具箱<small>查單字、看泰劇學台詞、猜街景，全部免費</small></h1>
   </div>
   <div class="art"><div><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div></div>
 </div></section>
@@ -127,6 +127,37 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 </div></section>
 
 <style>
+.street{background:#f3faf6;border-top:8px solid #3d9c74;padding:64px 0 80px}
+.street .in{margin-top:10px;font-size:1.05rem}
+.street .sheet{border-color:#3d9c74}
+.shot{display:flex;flex-direction:column;background:var(--ink);color:#fff}
+.shot .hold{flex:1;display:grid;place-items:center;padding:20px}
+.pic{position:relative;overflow:hidden;border-radius:6px}
+.pic img{width:100%;height:100%;object-fit:cover}
+/* 刮刮樂：點一下，蓋住的那塊會斜斜地刮開 */
+.scratch{position:absolute;display:grid;place-items:center;padding:8px;border:0;border-radius:6px;color:#fff;font-weight:600;text-align:center;line-height:1.5;cursor:pointer;background:repeating-linear-gradient(-45deg,#2b7a58 0 12px,#328463 12px 24px);clip-path:polygon(0 0,200% 0,0 200%,0 200%);transition:clip-path .55s ease-in}
+.scratch span{padding:4px 14px;border-radius:99px;background:#1f5f44}
+.scratch:hover span{background:var(--ink)}
+.scratch:focus-visible{outline-color:#fff;outline-offset:-7px}
+.scratch.off{clip-path:polygon(200% 0,200% 0,0 200%,0 200%);pointer-events:none}
+.ask{font-size:1.15rem;font-weight:600;line-height:1.75}
+.ans{position:relative;margin-top:18px;padding:18px 20px 20px;border:1.5px dashed #9ccbb6;border-radius:10px}
+.ans>.scratch{inset:0;width:100%;font-size:1.1rem}
+.ans .cut{margin-inline:-8px}.ans .cut div{display:grid;justify-items:center;padding:0 8px 4px}
+.ans .use{background:#eef7f2}
+@media(max-width:700px){.street{padding:48px 0 60px}.shot .hold{padding:14px}.ans{padding:14px 16px 18px}}
+</style>
+<section class="street" id="street"><div class="wrap">
+  <h2 id="streetTitle">今日街景題</h2>
+  <p class="in">真的在泰國拍到的泰文。先猜猜看，再把答案刮開。</p>
+  <div class="sheet">
+    <div class="shot"><div class="hold"><div class="pic" id="pic"></div></div><p class="credit" id="photoBy"></p></div>
+    <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
+  </div>
+  <div class="turn" id="streetTurn" hidden><button type="button" id="streetSwap">看昨天的街景題</button></div>
+</div></section>
+
+<style>
 .all{padding:72px 0 80px}
 .tools{display:grid;gap:14px;margin-top:28px}
 .tool{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding:22px 26px;border:1.5px solid #ecdcae;border-radius:12px;background:#fff;text-decoration:none}
@@ -142,6 +173,7 @@ a.tool:hover{border-color:var(--ink)}
     <a class="tool" href="../dict/"><strong>阿燈泰文字典</strong><span>輸入泰文或中文，查拼音、發音、意思和例句。每天都有新字。</span><em>開始查</em></a>
     <a class="tool" id="cardOn" hidden href="#line"><strong>台詞單字卡</strong><span>一句泰劇台詞，拆成一個一個單字，附影片出處和秒數。</span><em>看今天這句</em></a>
     <div class="tool soon" id="cardSoon"><strong>台詞單字卡</strong><span>一句泰劇台詞，拆成一個一個單字，附影片出處和秒數。</span><em>準備中</em></div>
+    <a class="tool" href="#street"><strong>今日街景題</strong><span>一天一張泰國街景照，猜猜上面的泰文在說什麼。</span><em>猜今天這題</em></a>
     <div class="tool soon"><strong>主題單字卡</strong><span>旅遊、點餐、追星，照主題整理的單字卡。</span><em>準備中</em></div>
   </div>
 </div></section>
@@ -177,7 +209,7 @@ a.tool:hover{border-color:var(--ink)}
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p>台詞單字卡的影片由 YouTube 播放，影片與台詞的權利屬於原權利人，每張卡都標明出處。權利人如需調整或下架，請<a href="../#contact">聯絡我</a>。</p>
+  <p>台詞單字卡的影片由 YouTube 播放，影片與台詞的權利屬於原權利人，每張卡都標明出處。街景題的照片都是開放授權，只縮小尺寸，每張都標明作者、來源和授權。權利人如需調整或下架，請<a href="../#contact">聯絡我</a>。</p>
   <p>© 2026 阿燈泰文 Trafficthai　拼音、翻譯、例句與插畫未經同意請勿轉載　<a href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener">IG @trafficthai_win</a></p>
 </div></footer>
 
@@ -274,11 +306,39 @@ $('v').addEventListener('click',e=>{if(!e.target.closest('#play'))return;const c
   $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
 $('swap').addEventListener('click',()=>{back=back?0:1;at=nth(DAY-back);draw();});
 
+// 今日街景題：一天一張，只開放今天和昨天。hide＝照片上要先蓋住的外語 [左,上,寬,高]（%）。新題目加在 STREET 最後面
+// 照片只用開放授權（CC0／CC BY／CC BY-SA／公眾領域），by、src、lic 一定要填
+const STREET=[
+  {img:'photos/bubble-tea.webp',w:900,h:1313,hide:[[2,26.9,95,67.5]],
+   ask:'這塊牌子掛在泰國的飲料店，同一種飲料寫了六種語言，其他五種先幫你蓋起來。只看泰文，猜得出是什麼嗎？提示：拆開來看，裡面有一顆「蛋」。',
+   th:'ชาไข่มุก',zh:'珍珠奶茶',words:[['ชา','chaā','茶'],['ไข่มุก','khaǐ mũk','珍珠']],
+   note:'「珍珠」拆開是 ไข่ khaǐ（蛋）＋ มุก mũk（珍珠）。想點一杯，可以說 ขอชาไข่มุกหนึ่งแก้ว khór: chaā khaǐ mũk neǔng kaè:w（請給我一杯珍珠奶茶）。',
+   by:'Hippietrail',src:'Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Bubble_tea_six_languages.jpg',lic:'CC0 1.0',licUrl:'https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant'}
+];
+const SDAY=Math.floor((Date.now()+288e5)/864e5)-20812; // 2026-12-25 是第一題
+let sback=0;
+const thai=t=>esc(t).replace(/[\u0E00-\u0E7F]+/g,'<span lang="th">$&</span>');
+function street(){
+  const d=SDAY-sback,q=STREET[((d%STREET.length)+STREET.length)%STREET.length];
+  $('streetTitle').textContent=sback?'昨日街景題':'今日街景題';$('streetSwap').textContent=sback?'回到今天的街景題':'看昨天的街景題';
+  $('streetTurn').hidden=STREET.length<2||SDAY<1;
+  const p=$('pic');p.style.cssText='aspect-ratio:'+q.w+'/'+q.h+';width:min(100%,'+Math.round(Math.min(q.w,560*q.w/q.h))+'px)';
+  p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>'<button type="button" class="scratch" style="left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%">'+(i?'':'<span>外語提示，點一下刮開</span>')+'</button>').join('');
+  $('photoBy').innerHTML='照片：'+esc(q.by)+'｜'+esc(q.src)+'｜<a target="_blank" rel="noopener license" href="'+q.licUrl+'">'+esc(q.lic)+'</a><br><a target="_blank" rel="noopener" href="'+q.url+'">看照片來源</a>';
+  $('ask').textContent=q.ask;
+  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="use">'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div><button type="button" class="scratch"><span>猜好了，點一下刮開答案</span></button>';
+}
+$('street').addEventListener('click',e=>{const b=e.target.closest('.scratch');if(!b)return;
+  b.classList.add('off');b.disabled=true;setTimeout(()=>b.remove(),600);
+  const a=b.parentElement.querySelector('[inert]');if(a){a.inert=false;a.tabIndex=-1;a.focus({preventScroll:true});}});
+$('streetSwap').addEventListener('click',()=>{sback=sback?0:1;street();});
+street();
+
 // 發音：裝置內建的泰文語音
 const synth=window.speechSynthesis;
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-say]');if(!b)return;
-  const tip=$('tip');tip.textContent='';
+  const tip=b.closest('.say').querySelector('.tip');tip.textContent='';
   if(!synth||!window.SpeechSynthesisUtterance){tip.textContent='這個 App 不能播放發音，請改用 Chrome 或 Safari 開啟。';return;}
   const vs=synth.getVoices(),v=vs.find(x=>/^th/i.test(x.lang));
   if(vs.length&&!v){tip.textContent='這台裝置還沒有泰文語音，可以到系統設定下載。';return;}
