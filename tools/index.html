@@ -135,20 +135,19 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 .scene .say{padding-left:26px}
 .pic{position:relative;margin-inline:auto;outline:1px solid var(--ink)}
 .pic img{width:100%;height:100%;object-fit:cover}
-/* 便條紙：先貼住，右下角微微翹起；點一下從那個角掀起來撕走 */
-.note{--tilt:-1deg;position:absolute;z-index:2;color:var(--ink);transform:rotate(var(--tilt))}
-.note button{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:6px;border:0;border-radius:2px;background:#ffefb0;box-shadow:0 5px 14px rgba(29,28,31,.28);font-weight:700;line-height:1.5;cursor:pointer}
-.note button::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(240,165,121,.88);transform:rotate(2deg)}
-.note span{padding:2px 4px;border-bottom:3px solid #f2b92e;font-size:1.05rem}
-.note button::after{content:'';position:absolute;inset:-9px}
-.pic .note{container-type:size}
-@container (max-height:70px){.note button{padding:0}.note button::before{display:none}.note span{padding:0;border:0;font-size:.8rem;line-height:1.2}}
-@container (max-height:26px){.note span{font-size:.7rem}}
-.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(-3px -2px 5px rgba(29,28,31,.24))}
-.note button:focus-visible{outline-offset:-7px}
+/* 舊報紙：先蓋住，點一下從上面撕成兩半 */
+.note{--tilt:-.5deg;position:absolute;z-index:2;transform:rotate(var(--tilt));filter:drop-shadow(0 2px 4px rgba(29,28,31,.45));container-type:size}
+.note button,.note .half{position:absolute;inset:calc(var(--a,5px)*-1);display:grid;place-items:center;padding:0;border:0;background:#f7f5ef;overflow:hidden;cursor:pointer}
+.note u{position:absolute;inset:14px 16px;columns:110px;column-gap:15px;column-rule:1px solid #aaa69f;font:500 9.5px/1.55 var(--font);color:#77736c;text-decoration:none;text-align:justify;overflow:hidden}
+.note span{position:relative;padding:10px 18px;border-block:3px double var(--ink);background:#f7f5ef;font-weight:900;font-size:1.3rem;line-height:1.5}
+.note button:hover span{background:var(--ink);color:#fff}
+.note .half{pointer-events:none}.note .half svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:7}
+.note button:focus-visible{outline-offset:-9px}
+@container (max-height:90px){.note u{inset:5px 8px;font-size:7px}.note span{padding:1px 8px;border-width:1px;border-style:solid;font-size:.95rem}}
+@container (max-height:32px){.note span{padding:0 6px;border:0;font-size:.78rem;line-height:1.3}}
 .ask{font-size:1.18rem;font-weight:700;line-height:1.85;text-align:justify}
 .ans{position:relative;margin-top:20px;padding:16px 20px 20px;border:1px solid var(--ink)}
-.ans>.note{inset:-2px;--tilt:.5deg}
+.ans>.note{inset:-2px;--tilt:.4deg}
 .ans .cut b{font-size:clamp(1.6rem,3vw,2.1rem)}
 .ans .mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
 @media(max-width:900px){.scene{grid-template-columns:1fr;padding-top:18px}.shot{padding:0;border:0}.scene .say{padding:18px 0 0}.ans{padding:12px 14px 16px}}
@@ -205,7 +204,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 
 <section class="street" id="street" aria-labelledby="streetTitle">
   <h2 id="streetTitle">今日街景題</h2>
-  <p>真的在泰國拍到的泰文。先猜猜看，再撕掉便條紙看答案。</p>
+  <p>真的在泰國拍到的泰文。先猜猜看，再把報紙撕開看答案。</p>
   <div class="scene">
     <div class="shot"><div class="pic" id="pic"></div><p class="credit" id="photoBy"></p></div>
     <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
@@ -333,7 +332,7 @@ $('v').addEventListener('click',e=>{if(!e.target.closest('#play'))return;const c
   $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
 $('swap').addEventListener('click',()=>{back=back?0:1;at=nth(DAY-back);draw();});
 
-// 今日街景題：一天一張，只開放今天和昨天。hide＝照片上要先貼住的外語或圖案 [左,上,寬,高（%）,便條紙上的字,傾斜度]，cut＝照片有裁切。新題目加在 STREET 最後面
+// 今日街景題：一天一張，只開放今天和昨天。hide＝照片上要先蓋住的外語或圖案 [左,上,寬,高（%）,報紙上的字,傾斜度]，cut＝照片有裁切。新題目加在 STREET 最後面
 // 照片只用開放授權（CC0／CC BY／CC BY-SA／公眾領域），by、src、lic 一定要填
 const STREET=[
   {img:'photos/bubble-tea.webp',w:900,h:1313,hide:[[2,26.9,95,67.5]],
@@ -343,44 +342,47 @@ const STREET=[
    by:'Hippietrail',src:'Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Bubble_tea_six_languages.jpg',lic:'CC0 1.0',licUrl:'https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant'},
   {"img": "photos/train.webp", "w": 1000, "h": 382, "cut": 0, "hide": [], "ask": "這塊紅字大牌子立在泰國的路邊，字大到想裝沒看到都難，還有人偷貼小廣告。它叫大家小心什麼？提示：後面那個詞拆開是「車＋火」。", "th": "ระวังรถไฟ", "zh": "小心火車", "words": [["ระวัง", "rã wāng", "小心"], ["รถไฟ", "rõd faī", "火車"]], "note": "「火車」拆開是 รถ rõd（車）＋ ไฟ faī（火）。ระวัง rã wāng 後面接名詞就是「小心…」，例如 ระวังสุนัข rã wāng sǔ nãk（小心狗）。", "by": "Hippietrail", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
   {"img": "photos/heaven.webp", "w": 900, "h": 1018, "cut": 1, "hide": [], "ask": "泰國清萊的一間寺廟旁邊，樹上綁了兩塊牌子，箭頭都往右。下面那塊，急的時候一定要認得。那上面黃色那塊說，往右走會到哪裡？", "th": "ทางไปสวรรค์", "zh": "往天堂的路（下面那塊是廁所）", "words": [["ทาง", "thaāng", "路"], ["ไป", "paī", "去"], ["สวรรค์", "sǎ wán", "天堂"], ["สุขา", "sǔ khaá", "廁所"]], "note": "「往…的路」就是 ทางไป thaāng paī 加上地點。สุขา sǔ khaá 是牌子上的寫法，平常聊天說 ห้องน้ำ hòr:ng nãm。", "by": "Iudexvivorum", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Way_to_heaven_sign_-_Wat_Hiranyawat_-_Chiang_Rai_-_2017-01-02_-_001.jpg", "lic": "CC0 1.0", "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant"},
-  {"img": "photos/durian.webp", "w": 832, "h": 958, "cut": 1, "hide": [[12, 17, 73, 54, "圖案提示，點一下撕掉"]], "ask": "泰國的電梯口貼了這塊牌子，圖案先幫你蓋起來。猜猜看，什麼東西不能帶進去？提示：是一種味道很重的水果。", "th": "ห้ามนำทุเรียนเข้า", "zh": "禁止攜帶榴槤進入", "words": [["ห้าม", "haàm", "禁止"], ["นำ", "nām", "帶"], ["ทุเรียน", "thũ riā:n", "榴槤"], ["เข้า", "khaò", "進入"]], "note": "把中間的東西換掉就能認出更多牌子，例如 ห้ามนำสัตว์เลี้ยงเข้า haàm nām sǎd liã:ng khaò（禁止攜帶寵物進入）。", "by": "Badagnani", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Nodurian2.jpg", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"},
+  {"img": "photos/durian.webp", "w": 832, "h": 958, "cut": 1, "hide": [[12, 17, 73, 54, "撕開看圖案"]], "ask": "泰國的電梯口貼了這塊牌子，圖案先幫你蓋起來。猜猜看，什麼東西不能帶進去？提示：是一種味道很重的水果。", "th": "ห้ามนำทุเรียนเข้า", "zh": "禁止攜帶榴槤進入", "words": [["ห้าม", "haàm", "禁止"], ["นำ", "nām", "帶"], ["ทุเรียน", "thũ riā:n", "榴槤"], ["เข้า", "khaò", "進入"]], "note": "把中間的東西換掉就能認出更多牌子，例如 ห้ามนำสัตว์เลี้ยงเข้า haàm nām sǎd liã:ng khaò（禁止攜帶寵物進入）。", "by": "Badagnani", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Nodurian2.jpg", "lic": "CC BY-SA 3.0", "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"},
   {"img": "photos/ticket.webp", "w": 1000, "h": 779, "cut": 1, "hide": [], "ask": "這是泰國一間古蹟博物館的牌子，上面沒有我們熟悉的數字，因為全部寫成泰文數字了。看得出泰國人和外國人的門票各是多少錢嗎？", "th": "ชาวไทย ท่านละ สามสิบบาท ชาวต่างชาติ ท่านละ หนึ่งร้อยห้าสิบบาท", "zh": "泰國人每位 30 銖，外國人每位 150 銖", "words": [["ชาวไทย", "chaāw thaī", "泰國人"], ["ท่านละ", "thaàn lã", "每位"], ["๓๐ บาท", "saám sǐb baǎd", "30 銖"], ["ชาวต่างชาติ", "chaāw taǎng chaàd", "外國人"], ["๑๕๐ บาท", "neǔng rõr:y haà sǐb baǎd", "150 銖"]], "note": "牌子上的泰文數字：๑ 是 1、๓ 是 3、๕ 是 5、๘ 是 8、๐ 是 0。所以開放時間 ๐๘.๓๐–๑๘.๐๐ 就是 08:30–18:00。票價是拍照當時的，出發前記得再查。", "by": "Mattes", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Small_sign_at_Wat_Pho_Si_Nai.JPG", "lic": "公眾領域", "licUrl": "https://commons.wikimedia.org/wiki/File:Small_sign_at_Wat_Pho_Si_Nai.JPG"},
   {"img": "photos/shower.webp", "w": 793, "h": 547, "cut": 1, "hide": [], "ask": "有人手寫了這張告示，塗掉幾個字，最後還加了驚嘆號，感覺忍很久了。猜猜看，是誰做了什麼事？", "th": "ห้ามอาบน้ำในห้องส้วม", "zh": "禁止在廁所裡洗澡！", "words": [["ห้าม", "haàm", "禁止"], ["อาบน้ำ", "aǎb nãm", "洗澡"], ["ใน", "naī", "在…裡面"], ["ห้องส้วม", "hòr:ng suà:m", "廁所"]], "note": "ห้องส้วม hòr:ng suà:m 說得比較直白，平常說 ห้องน้ำ hòr:ng nãm 就好。", "by": "Ayakln", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%AD%E0%B8%B2%E0%B8%9A%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%83%E0%B8%99_%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B9%89%E0%B8%A7%E0%B8%A1.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
-  {"img": "photos/selfie.webp", "w": 1000, "h": 967, "cut": 1, "hide": [[30, 28, 28, 22, "點一下撕掉"], [11, 63.6, 71, 8.4, "", 16]], "ask": "曼谷一座寺廟的告示牌上，又被貼了一張紙。圖案和英文先蓋起來，只看中間那行泰文，猜得出不能用什麼嗎？提示：出國玩的人應該都很熟。", "th": "กรุณาห้ามใช้ไม้เซลฟี่", "zh": "請勿使用自拍棒", "words": [["กรุณา", "kǎ rũ naā", "請"], ["ห้าม", "haàm", "禁止"], ["ใช้", "chaĩ", "使用"], ["ไม้เซลฟี่", "maĩ seēn fiì", "自拍棒"]], "note": "「自拍棒」拆開是 ไม้ maĩ（棍子）＋ เซลฟี่ seēn fiì（自拍，從英文 selfie 來的）。", "by": "Pierre5018", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Please_do_not_use_selfie_stick.JPG", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
-  {"img": "photos/station.webp", "w": 1000, "h": 810, "cut": 1, "hide": [[28, 28.6, 49, 9.4, "點一下撕掉"]], "ask": "這是泰國南部一個火車站的站牌，下面還種了一棵很有個性的仙人掌。最前面的 ชุมทาง 是一種車站，猜猜看是哪一種？", "th": "ชุมทางเขาชุมทอง", "zh": "考春通交會站", "words": [["ชุมทาง", "chūm thaāng", "鐵路交會站"], ["เขาชุมทอง", "khaó chūm thōr:ng", "考春通（地名）"]], "note": "ชุม chūm 是聚集，ทาง thaāng 是路，路聚在一起的地方，就是好幾條鐵路交會的大站。", "by": "คุณเบียร์2541", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
-  {"img": "photos/hours.webp", "w": 900, "h": 1071, "cut": 1, "hide": [[17.5, 33.4, 63, 9.4, "點一下撕掉"], [53.6, 60.2, 27.5, 7.4], [48.2, 76.2, 22.5, 12]], "ask": "曼谷一間博物館的門口掛著這塊牌子，英文先幫你蓋起來。想去的話，哪一天千萬不要白跑一趟？", "th": "จันทร์ ปิดทำการ", "zh": "星期一休館", "words": [["จันทร์", "jān", "星期一"], ["ปิด", "pǐd", "關閉"], ["ทำการ", "thām kaān", "營業"]], "note": "最上面的 เวลาทำการ weē laā thām kaān 是營業時間。อังคาร āng khaān 星期二、อาทิตย์ aā thĩd 星期日，所以星期二到星期日 10:00–18:00 有開。時間是拍照當時的，出發前記得再查。", "by": "Iudexvivorum", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Museum_Siam_-_2017-01-19_-_003.jpg", "lic": "CC0 1.0", "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant"},
+  {"img": "photos/selfie.webp", "w": 1000, "h": 967, "cut": 1, "hide": [[30, 28, 29, 23.5, "撕開"], [11, 63.6, 71, 8.4, "", 16]], "ask": "曼谷一座寺廟的告示牌上，又被貼了一張紙。圖案和英文先蓋起來，只看中間那行泰文，猜得出不能用什麼嗎？提示：出國玩的人應該都很熟。", "th": "กรุณาห้ามใช้ไม้เซลฟี่", "zh": "請勿使用自拍棒", "words": [["กรุณา", "kǎ rũ naā", "請"], ["ห้าม", "haàm", "禁止"], ["ใช้", "chaĩ", "使用"], ["ไม้เซลฟี่", "maĩ seēn fiì", "自拍棒"]], "note": "「自拍棒」拆開是 ไม้ maĩ（棍子）＋ เซลฟี่ seēn fiì（自拍，從英文 selfie 來的）。", "by": "Pierre5018", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Please_do_not_use_selfie_stick.JPG", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
+  {"img": "photos/station.webp", "w": 1000, "h": 810, "cut": 1, "hide": [[28, 28.6, 49, 9.4, "撕開"]], "ask": "這是泰國南部一個火車站的站牌，下面還種了一棵很有個性的仙人掌。最前面的 ชุมทาง 是一種車站，猜猜看是哪一種？", "th": "ชุมทางเขาชุมทอง", "zh": "考春通交會站", "words": [["ชุมทาง", "chūm thaāng", "鐵路交會站"], ["เขาชุมทอง", "khaó chūm thōr:ng", "考春通（地名）"]], "note": "ชุม chūm 是聚集，ทาง thaāng 是路，路聚在一起的地方，就是好幾條鐵路交會的大站。", "by": "คุณเบียร์2541", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B8%A3%E0%B8%96%E0%B9%84%E0%B8%9F.jpg", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"},
+  {"img": "photos/hours.webp", "w": 900, "h": 1071, "cut": 1, "hide": [[17.5, 33.4, 63, 9.4, "撕開"], [53.6, 60.2, 27.5, 7.4], [48.2, 76.2, 22.5, 12]], "ask": "曼谷一間博物館的門口掛著這塊牌子，英文先幫你蓋起來。想去的話，哪一天千萬不要白跑一趟？", "th": "จันทร์ ปิดทำการ", "zh": "星期一休館", "words": [["จันทร์", "jān", "星期一"], ["ปิด", "pǐd", "關閉"], ["ทำการ", "thām kaān", "營業"]], "note": "最上面的 เวลาทำการ weē laā thām kaān 是營業時間。อังคาร āng khaān 星期二、อาทิตย์ aā thĩd 星期日，所以星期二到星期日 10:00–18:00 有開。時間是拍照當時的，出發前記得再查。", "by": "Iudexvivorum", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Museum_Siam_-_2017-01-19_-_003.jpg", "lic": "CC0 1.0", "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant"},
   {"img": "photos/sanctuary.webp", "w": 900, "h": 1424, "cut": 1, "hide": [], "ask": "泰國清萊的一間寺廟，草地上立了這塊牌子。圖案一看就懂，下面字最大的兩行都是「禁止」開頭。猜猜看，是禁止哪兩件事？", "th": "ห้ามทิ้งขยะ ห้ามฆ่าสัตว์", "zh": "禁止亂丟垃圾、禁止殺生", "words": [["ห้าม", "haàm", "禁止"], ["ทิ้ง", "thĩng", "丟"], ["ขยะ", "khǎ yǎ", "垃圾"], ["ห้าม", "haàm", "禁止"], ["ฆ่า", "khaà", "殺"], ["สัตว์", "sǎd", "動物"]], "note": "最上面的 เขตอภัยทาน kheěd ǎ phāy yã thaān 是護生區，在這裡不能傷害動物。最下面那行寫著，違規要罰 2,000 銖。", "by": "Iudexvivorum", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Sanctuary_warning_-_Wat_Hiranyawat_-_Chiang_Rai_-_2017-01-02_-_001.jpg", "lic": "CC0 1.0", "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hant"},
   {"img": "photos/toilet.webp", "w": 1000, "h": 468, "cut": 1, "hide": [[76.6, 64.5, 15.4, 31.5, "撕開"]], "ask": "泰國火車站裡的藍色牌子，箭頭往左，右邊的圖案先幫你蓋起來。前面那個詞拆開是「房間＋水」，後面呢？這是給誰用的？", "th": "ห้องน้ำผู้พิการ", "zh": "無障礙廁所（身障者廁所）", "words": [["ห้องน้ำ", "hòr:ng nãm", "廁所"], ["ผู้พิการ", "phuù phĩ kaān", "身障者"]], "note": "ผู้ phuù 是「…的人」，牌子上很常見。男廁是 ห้องน้ำชาย hòr:ng nãm chaāy，女廁是 ห้องน้ำหญิง hòr:ng nãm yíng。", "by": "Ian Gratton", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Disabled_facilities_!!_(8288384607)_(2).jpg", "lic": "CC BY 2.0", "licUrl": "https://creativecommons.org/licenses/by/2.0/deed.zh-hant"},
-  {"img": "photos/nosit.webp", "w": 1000, "h": 642, "cut": 1, "hide": [[22, 59.4, 57, 10.4, "點一下撕掉"]], "ask": "曼谷一間購物中心的樓梯上貼了這塊牌子。英文先蓋起來，因為泰文寫得更仔細。猜猜看，在這裡不能做哪些事？", "th": "ห้ามนั่ง ห้ามบ้วนน้ำลาย หรือเสมหะลงบนพื้น", "zh": "禁止坐下，禁止把口水或痰吐在地上", "words": [["ห้าม", "haàm", "禁止"], ["นั่ง", "nàng", "坐"], ["ห้าม", "haàm", "禁止"], ["บ้วน", "buà:n", "吐"], ["น้ำลาย", "nãm laāy", "口水"], ["หรือ", "reú:", "或"], ["เสมหะ", "seém hǎ", "痰"], ["ลงบนพื้น", "lōng bōn pheũ:n", "到地上"]], "note": "น้ำลาย nãm laāy 是口水，裡面也有一個 น้ำ nãm（水）。看到 ห้าม haàm 開頭的牌子，先停下來就對了。", "by": "Rev Stan", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Nositting.jpg", "lic": "CC BY 2.0", "licUrl": "https://creativecommons.org/licenses/by/2.0/deed.zh-hant"},
+  {"img": "photos/nosit.webp", "w": 1000, "h": 642, "cut": 1, "hide": [[22, 59.4, 57, 10.4, "撕開"]], "ask": "曼谷一間購物中心的樓梯上貼了這塊牌子。英文先蓋起來，因為泰文寫得更仔細。猜猜看，在這裡不能做哪些事？", "th": "ห้ามนั่ง ห้ามบ้วนน้ำลาย หรือเสมหะลงบนพื้น", "zh": "禁止坐下，禁止把口水或痰吐在地上", "words": [["ห้าม", "haàm", "禁止"], ["นั่ง", "nàng", "坐"], ["ห้าม", "haàm", "禁止"], ["บ้วน", "buà:n", "吐"], ["น้ำลาย", "nãm laāy", "口水"], ["หรือ", "reú:", "或"], ["เสมหะ", "seém hǎ", "痰"], ["ลงบนพื้น", "lōng bōn pheũ:n", "到地上"]], "note": "น้ำลาย nãm laāy 是口水，裡面也有一個 น้ำ nãm（水）。看到 ห้าม haàm 開頭的牌子，先停下來就對了。", "by": "Rev Stan", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Nositting.jpg", "lic": "CC BY 2.0", "licUrl": "https://creativecommons.org/licenses/by/2.0/deed.zh-hant"},
   {"img": "photos/ghost.webp", "w": 1000, "h": 964, "cut": 1, "hide": [], "ask": "曼谷市中心有一棟蓋到一半就停工的大樓，大家都叫它「鬼塔」。樓下掛了這塊白布，最上面兩行紅字在警告什麼？", "th": "ประกาศเตือน อาคารร้าง อันตราย", "zh": "警告：廢棄大樓，危險！", "words": [["ประกาศ", "prǎ kaǎd", "公告"], ["เตือน", "teuā:n", "警告"], ["อาคาร", "aā khaān", "大樓"], ["ร้าง", "raãng", "廢棄"], ["อันตราย", "ān tǎ raāy", "危險"]], "note": "ร้าง raãng 加在建築後面就是廢棄的，例如 บ้านร้าง baàn raãng（廢屋）。下面的黑字說，外人嚴禁進入，擅闖會依法處理。", "by": "Alexander Blecher", "src": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Sign_at_the_Sathorn_Unique_Tower.JPG", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"}
 ];
 const SDAY=Math.floor((Date.now()+288e5)/864e5)-20812; // 2026-12-25 是第一題
 let sback=0;
-const note=(text,style)=>'<div class="note" style="'+(style||'')+'"><button type="button">'+(text?'<span>'+text+'</span>':'<span hidden></span>')+'</button><svg aria-hidden="true"><defs><linearGradient gradientUnits="userSpaceOnUse"><stop stop-color="#e3cb8a"/><stop offset=".35" stop-color="#fbeec4"/><stop offset="1" stop-color="#f3e0a6"/></linearGradient></defs><polygon/></svg></div>';
-// 把右下角沿著 u 方向往左上摺 h px：正面用 clip-path 剪掉，背面畫成鏡射的多邊形
-const UX=-.5,UY=-.866;
-function fold(n,h){
-  const W=n.offsetWidth,H=n.offsetHeight,d=p=>(p[0]-W)*UX+(p[1]-H)*UY-h;
-  const cut=(P,k)=>P.flatMap((a,i)=>{const b=P[(i+1)%P.length],x=d(a)*k,y=d(b)*k,o=x>=0?[a]:[];if(x*y<0){const t=x/(x-y);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}return o;});
-  const f=cut([[-30,-30],[W+30,-30],[W+30,H+30],[-30,H+30]],1),q=cut([[0,0],[W,0],[W,H],[0,H]],-1).map(p=>{const s=-2*d(p);return[p[0]+UX*s,p[1]+UY*s];});
-  n.firstChild.style.clipPath=f.length?'polygon('+f.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()+')':'inset(100%)';
-  const g=n.querySelector('linearGradient'),x=W+UX*h,y=H+UY*h,e=Math.max(h,1);
-  g.setAttribute('x1',x);g.setAttribute('y1',y);g.setAttribute('x2',x+UX*e);g.setAttribute('y2',y+UY*e);
-  n.querySelector('polygon').setAttribute('points',q.map(p=>p.map(v=>v.toFixed(1)).join()).join(' '));
+const NEWS='每天讀一點點泰文，今天認得一個字，明天就多看懂一塊招牌。先看泰文，再猜意思，猜錯也沒關係。路邊的牌子、車站的站名、飲料店的菜單，都是最好的課本。看不懂的時候先別急，把字拆開來看，常常會發現認識的那一塊。今天先讀到這裡，明天再來看下一張。'.repeat(16);
+const note=(text,style)=>'<div class="note" style="'+(style||'')+'"><button type="button"'+(text?'':' aria-label="撕開"')+'><u aria-hidden="true">'+NEWS+'</u>'+(text?'<span>'+text+'</span>':'')+'</button></div>';
+// 毛邊：沿著四邊走，每隔幾 px 往內縮一點；seed 固定，畫面大小改變時不會亂跳
+const rand=r=>()=>(r=r*16807%2147483647)/2147483647;
+function ragged(n){
+  const a=Math.min(7,Math.max(2,n.offsetHeight*.05)),R=rand(+n.dataset.seed),P=[];n.style.setProperty('--a',a+'px');
+  const W=n.offsetWidth+2*a,H=n.offsetHeight+2*a,side=(L,f)=>{let v=a/2;for(let t=0;t<L;t+=2+R()*7){v=Math.max(0,Math.min(a,v+(R()-.5)*a*.8));P.push(f(t,v));}};
+  side(W,(t,v)=>[t,v]);side(H,(t,v)=>[W-v,t]);side(W,(t,v)=>[W-t,H-v]);side(H,(t,v)=>[v,H-t]);
+  n.firstChild.style.clipPath='polygon('+P.map(q=>q.map(v=>v.toFixed(1)+'px').join(' ')).join()+')';
+  return{W,H,R};
 }
-let nid=0;
-const curl=n=>Math.min(20,n.offsetHeight*.22);
-const paper=new ResizeObserver(es=>es.forEach(e=>{if(!e.target.dataset.go)fold(e.target,curl(e.target));}));
-function stick(){document.querySelectorAll('#street .note').forEach(n=>{const g=n.querySelector('linearGradient');g.id='nt'+(++nid);n.querySelector('polygon').setAttribute('fill','url(#'+g.id+')');paper.observe(n);});}
+const paper=new ResizeObserver(es=>es.forEach(e=>{if(!e.target.dataset.go)ragged(e.target);}));
+function stick(){document.querySelectorAll('#street .note').forEach((n,i)=>{n.dataset.seed=99+i*577;paper.observe(n);});}
+// 從上往下撕成兩半：先以底部為軸裂開，再往兩邊掉下去
 function peel(n){
-  n.dataset.go=1;paper.unobserve(n);n.firstChild.disabled=true;
+  n.dataset.go=1;paper.unobserve(n);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.remove();return;}
-  const W=n.offsetWidth,H=n.offsetHeight,far=.5*W+.866*H,c=curl(n),t0=performance.now(),ms=1000;
-  const tilt=parseFloat(getComputedStyle(n).getPropertyValue('--tilt'))||0;
+  const{W,H,R}=ragged(n),b=n.firstChild,jag=[];let x=W*(.44+R()*.12);
+  for(let y=-4;y<H+8;y+=4+R()*9){jag.push([x,y]);x=Math.max(W*.36,Math.min(W*.64,x+(R()-.5)*Math.min(22,W*.09)));}
+  const pts=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),px=a=>a.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(),end=jag[jag.length-1][0];
+  const half=k=>{const o=document.createElement('div'),h=document.createElement('div');h.className='half';h.innerHTML=b.innerHTML+'<svg><polyline points="'+pts(jag)+'"/></svg>';h.style.inset='0';h.style.clipPath=b.style.clipPath;
+    o.setAttribute('aria-hidden','true');o.style.cssText='position:absolute;inset:calc(var(--a)*-1);pointer-events:none;transform-origin:'+end+'px '+H+'px;clip-path:polygon('+px([...jag,[k<0?-40:W+40,H+20],[k<0?-40:W+40,-20]])+')';o.append(h);n.append(o);return o;};
+  const L=half(-1),Q=half(1);b.remove();
+  const t0=performance.now(),open=Math.min(9,Math.atan(70/H)*57.3);
   requestAnimationFrame(function go(now){
-    const t=Math.min(1,Math.max(0,(now-t0)/ms)),a=Math.min(1,t/.8),e=a<.5?2*a*a:1-2*(1-a)*(1-a),f=Math.max(0,(t-.5)/.5);
-    fold(n,c+(far*.78-c)*e);
-    n.style.transform='translate('+(f*f*W*.12)+'px,'+(-f*f*Math.min(H*.5,190))+'px) rotate('+(tilt+f*f*9)+'deg)';n.style.opacity=1-f*f*f;
+    const t=Math.min(1,Math.max(0,(now-t0)/1050)),e=Math.min(1,t/.55),c=e*e*(3-2*e)*open,f=Math.max(0,(t-.5)/.5),d=f*f;
+    [[L,-1],[Q,1]].forEach(([o,k])=>{o.style.transform='translate('+k*d*Math.min(W*.35,150)+'px,'+d*Math.min(H*.4+30,170)+'px) rotate('+k*(c+d*12)+'deg)';});
+    n.style.opacity=1-f*f*f;
     t<1?requestAnimationFrame(go):n.remove();
   });
 }
@@ -390,10 +392,10 @@ function street(){
   $('streetTitle').textContent=sback?'昨日街景題':'今日街景題';$('streetSwap').textContent=sback?'回到今天的街景題':'看昨天的街景題';
   $('streetTurn').hidden=STREET.length<2||SDAY<1;
   const p=$('pic');p.style.cssText='aspect-ratio:'+q.w+'/'+q.h+';width:min(100%,'+Math.round(Math.min(q.w,560*q.w/q.h))+'px)';
-  p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>note(h[4]!=null?h[4]:i?'':'外語提示，點一下撕掉','left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'+(h[5]!=null?';--tilt:'+h[5]+'deg':''))).join('');
+  p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>note(h[4]!=null?h[4]:i?'':'撕開看外語提示','left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'+(h[5]!=null?';--tilt:'+h[5]+'deg':''))).join('');
   $('photoBy').innerHTML='照片：'+esc(q.by)+'｜'+esc(q.src)+'｜<a target="_blank" rel="noopener license" href="'+q.licUrl+'">'+esc(q.lic)+'</a>'+(q.cut?'（有裁切）':'')+'<br><a target="_blank" rel="noopener" href="'+q.url+'">看照片來源</a>';
   $('ask').textContent=q.ask;
-  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="use">'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div>'+note('猜好了，撕掉看答案');
+  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="use">'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div>'+note('撕開看答案');
   stick();
 }
 $('street').addEventListener('click',e=>{const b=e.target.closest('.note button');if(!b)return;
