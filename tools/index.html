@@ -71,7 +71,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 @media(max-width:600px){.go{gap:10px}.go a{padding:10px 12px}.go svg,.go i{display:none}.go b{font-size:1.2rem}.go small{font-size:.86rem}}
 
 /* 頭條：今日一句台詞 */
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) auto;grid-template-areas:"cut cut head" "word film head";padding:24px 0 26px}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"film cut head" "film word head";padding:24px 0 26px}
 .head{grid-area:head;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px;margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
 .head>*{writing-mode:vertical-rl}
 .head h2{padding:14px 7px;background:var(--ink);color:#fff;font-size:1.3rem;font-weight:700;letter-spacing:.12em}
@@ -79,8 +79,8 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 .head .mean.big{font-size:4.5rem}
 .top{grid-area:cut;padding-bottom:20px}
 .how{color:var(--soft)}
-.film{grid-area:film;padding-top:20px;border-top:1px solid var(--line)}
-.word{grid-area:word;padding:18px 24px 0 0;border-top:1px solid var(--line)}
+.film{grid-area:film;margin-right:24px;padding-right:24px;border-right:1px solid var(--line)}
+.word{grid-area:word;padding-top:18px;border-top:1px solid var(--line)}
 .film .v{display:grid;place-items:center;aspect-ratio:16/9;color:#fff;background:radial-gradient(circle,#4a484d 1.1px,transparent 1.5px) 0 0/6px 6px,var(--ink)}
 .film iframe{width:100%;height:100%;border:0;display:block}
 .film .v button{display:grid;justify-items:center;gap:8px;width:100%;height:100%;align-content:center;border:0;background:none;font-weight:700;cursor:pointer}
@@ -112,17 +112,17 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 .tip{margin-top:10px;font-size:.95rem}.tip:empty{display:none}
 .turn{padding-bottom:26px;text-align:center}
 @media(max-width:900px){
-  .lead{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cut head" "film film" "word word";padding:18px 0 22px}
+  .lead{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"film film" "cut head" "word word";padding:18px 0 22px}
+  .film{margin:0 0 14px;padding:0 0 12px;border:0;border-bottom:1px solid var(--line)}
   .head{margin-left:12px;padding-left:12px;gap:8px}
   .head h2{padding:10px 4px;font-size:1.05rem}
   .head .mean,.head .mean.big{max-height:330px;font-size:2.15rem}.head .mean.big{font-size:2.6rem}
   .cut b{font-size:clamp(1.7rem,7vw,2.6rem)}
-  .word{padding-right:0;border:0}
 }
 
 @media(min-width:901px){
-  .top .cut{gap:10px 14px}.top .cut b{font-size:3.5rem;line-height:1.5}.top .cut small{font-size:1.15rem}.top .cut span{font-size:1.15rem}
-  .top .cut.long b{font-size:2.7rem}
+  .top .cut b{font-size:2.9rem;line-height:1.5}.top .cut small,.top .cut span{font-size:1.08rem}
+  .top .cut.long b{font-size:2.3rem}
   .word h3{font-size:2rem}.word h3 i{font-size:1.25rem}.word .ex{font-size:1.5rem}.word .ex+p{font-size:1.08rem}
 }
 
@@ -195,8 +195,8 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
   <p id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
   <div class="lead say" id="sheet" hidden>
     <div class="head"><h2 id="lineTitle">今日一句台詞</h2><p class="mean" id="mean"></p></div>
-    <div class="top"><div class="cut" id="cut"></div><div class="whole"><button type="button" id="whole" data-say="">聽整句</button><p class="how" id="how" hidden>點一個字，看它的意思和用法。</p></div></div>
     <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
+    <div class="top"><div class="cut" id="cut"></div><div class="whole"><button type="button" id="whole" data-say="">聽整句</button><p class="how" id="how" hidden>點一個字，看它的意思和用法。</p></div></div>
     <div class="word" id="word" aria-live="polite"></div>
   </div>
   <div class="turn" id="turn" hidden><button type="button" id="swap">看昨天的台詞</button></div>
