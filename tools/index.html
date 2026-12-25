@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
 <meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none';">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,7 +345,7 @@ function draw(){
 }
 $('cut').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=[...$('cut').children].indexOf(b);word();}});
 $('v').addEventListener('click',e=>{if(!e.target.closest('#play'))return;const c=CARDS[at];
-  $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
+  $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube-nocookie.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
 $('swap').addEventListener('click',()=>{back=back?0:1;at=nth(DAY-back);draw();});
 
 // 今日街景題：一天一張，只開放今天和昨天。hide＝照片上要先蓋住的外語或圖案 [左,上,寬,高（%）,報紙上的字,傾斜度]，cut＝照片有裁切。新題目加在 STREET 最後面
