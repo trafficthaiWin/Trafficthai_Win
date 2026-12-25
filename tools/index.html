@@ -15,213 +15,220 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* 顏色、字體、按鈕和三盞燈都沿用個人專頁（../index.html）；泰文教學內容用字典的有頭體 */
+/* 報紙版面：新聞紙底色、黑色油墨、文武線、直排標題。泰文教學內容用字典的有頭體 */
 @font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-600.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#1a2247;--soft:#555c74;--line:#dde1ea;--pale:#f6f7fb;--warm:#fbfaf7;--font:'Anuphan','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
-.r{--c:#cf5f54}.y{--c:#f2b92e}.g{--c:#3d9c74}
+:root{color-scheme:light;--ink:#1d1c1f;--soft:#4b4a4c;--line:#8f8c86;--news:#ebe9e3;--desk:#c9c6bf;--font:'Thai Looped','Noto Serif','Noto Serif TC','Songti TC','PMingLiU',serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font:400 16px/1.8 var(--font);color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{font:500 16px/1.8 var(--font);color:var(--ink);background:var(--desk);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-a{color:inherit}button,input{font:inherit;color:inherit}
-ul{list-style:none;padding:0}
-h1,h2,h3{line-height:1.35;font-weight:700;text-wrap:balance}
-h2{font-size:clamp(1.75rem,3.6vw,2.5rem)}
+a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.3;font-weight:900}
 p{text-wrap:pretty}
-[lang=th]{font-family:"Thai Looped",var(--font)}
 [hidden]{display:none!important}
-.wrap{width:100%;max-width:1168px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:30;background:#fff;padding:8px 16px}
-@media(max-width:600px){.wrap{padding:0 18px}}
+/* 一張攤開的報紙 */
+.paper{position:relative;max-width:1180px;margin:28px auto;padding:14px 44px 36px;background:var(--news) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .17 0 0 0 .5 -.17'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");box-shadow:0 1px 0 #fff inset,5px 5px 0 -1px #dedbd4,6px 6px 0 -1px #a9a69f,10px 10px 0 -2px #d6d3cc,11px 11px 0 -2px #a19e97}
+/* 文武線：一粗一細 */
+.rule{height:8px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
+@media(max-width:1200px){.paper{margin:0;padding-inline:28px;box-shadow:none}}
+@media(max-width:600px){.paper{padding:6px 16px 28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 報頭 */
+.index{display:flex;justify-content:center;gap:0;border-bottom:1px solid var(--ink)}
+.index a{display:flex;align-items:center;min-height:44px;padding:0 26px;text-decoration:none;white-space:nowrap}
+.index a+a{border-left:1px solid var(--line)}
+.index a:hover{text-decoration:underline;text-underline-offset:5px}
+.mast{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:26px;align-items:center;padding:18px 0 16px}
+.title{text-align:center}
+h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;white-space:nowrap}
+.motto{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 18px;margin-top:6px;font-size:1.08rem}
+.motto b{font-weight:600;font-size:1.3rem}
+.ear{height:150px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-5px;display:grid;place-items:center;align-content:center;text-align:center}
+.pet{overflow:hidden}
+.pet img{width:122px;mix-blend-mode:multiply}
+.week small{font-size:.9rem;line-height:1.5}
+.week p{display:grid;line-height:1.55;font-weight:700}
+.week b{font-size:1.65rem;font-weight:600;line-height:1.6}
+.week p span{font-weight:500;padding-inline:10px;line-height:1.35}
+.dateline{display:flex;justify-content:space-between;gap:4px 20px;padding:5px 2px;border-block:1px solid var(--ink)}
+@media(max-width:900px){.mast{grid-template-columns:1fr 1fr;gap:14px}.title{grid-column:1/-1;grid-row:1}.ear{height:132px}.pet img{width:106px}h1{font-size:min(11.6vw,5.55rem)}}
+@media(max-width:600px){.index{justify-content:space-between}.index a{flex:1;justify-content:center;padding:0 4px;font-size:.94rem}.mast{padding:12px 0 12px;gap:12px}.motto{font-size:.95rem}.motto b{font-size:1.15rem}.dateline{font-size:.88rem}}
+
+/* 報頭下廣告：字典和單字卡 */
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
+.go a{display:flex;align-items:center;gap:16px;padding:12px 20px;border:2px solid var(--ink);text-decoration:none;line-height:1.45}
+.go a:first-child{background:var(--ink);color:#fff}
+.go svg{flex:none;width:32px;fill:none;stroke:currentColor;stroke-width:1.8}
+.go span{flex:1}.go b{display:block;font-weight:900;font-size:1.4rem}.go small{display:block;font-size:.95rem}
+.go i{font-style:normal;font-size:1.2rem}
+@media(hover:hover){.go a:hover{background:#fff;color:var(--ink)}.go a+a:hover{background:var(--ink);color:#fff}}
+@media(max-width:600px){.go{gap:10px}.go a{padding:10px 12px}.go svg,.go i{display:none}.go b{font-size:1.2rem}.go small{font-size:.86rem}}
+
+/* 頭條：今日一句台詞 */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) auto;grid-template-areas:"cut cut head" "word film head";padding:24px 0 26px}
+.head{grid-area:head;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px;margin-left:24px;padding-left:24px;border-left:1px solid var(--line)}
+.head>*{writing-mode:vertical-rl}
+.head h2{padding:14px 7px;background:var(--ink);color:#fff;font-size:1.3rem;font-weight:700;letter-spacing:.12em}
+.head .mean{max-height:560px;font-size:3.5rem;font-weight:900;line-height:1.2;letter-spacing:.02em}
+.head .mean.big{font-size:4.5rem}
+.top{grid-area:cut;padding-bottom:20px}
+.how{color:var(--soft)}
+.film{grid-area:film;padding-top:20px;border-top:1px solid var(--line)}
+.word{grid-area:word;padding:18px 24px 0 0;border-top:1px solid var(--line)}
+.film .v{display:grid;place-items:center;aspect-ratio:16/9;color:#fff;background:radial-gradient(circle,#4a484d 1.1px,transparent 1.5px) 0 0/6px 6px,var(--ink)}
+.film iframe{width:100%;height:100%;border:0;display:block}
+.film .v button{display:grid;justify-items:center;gap:8px;width:100%;height:100%;align-content:center;border:0;background:none;font-weight:700;cursor:pointer}
+.film .v button{text-shadow:0 0 6px #000,0 0 6px #000}
+.film .v svg{width:64px;height:64px}
+.film .v p{padding:20px;text-align:center}
+.credit{padding-top:8px;font-size:.92rem;line-height:1.65;color:var(--soft)}
+.credit strong{display:block;color:var(--ink)}
+.credit a{display:inline-block;padding-block:8px;margin-block:-4px;text-underline-offset:4px}
+/* 拆解：中文在上、泰文加彩色底線、拼音在下 */
+.cut{display:flex;flex-wrap:wrap;gap:8px 6px;margin-inline:-8px}
+.cut button,.cut div{display:grid;justify-items:center;align-content:start;padding:4px 8px 8px;border:0;background:none}
+.cut button{cursor:pointer}
+.cut button:hover{background:#dfdcd4}
+.cut button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.cut small{font-size:.98rem;line-height:1.5;font-weight:700;color:var(--t,var(--w))}
+.cut b{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:600;line-height:1.6;border-bottom:4px solid var(--w)}
+.cut span{margin-top:5px;font-size:1rem;line-height:1.4}
+.whole{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
+.word h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:1.5rem;font-weight:700}
+.word h3 [lang=th]{font-weight:600}
+.word h3 i{font-style:normal;font-weight:500;font-size:1.05rem}
+.word .ex{margin-top:8px;font-size:1.25rem;line-height:1.7}
+.word .ex+p{color:var(--soft)}
+.use{margin-top:12px;padding-left:12px;border-left:4px solid var(--ink);font-size:.98rem;line-height:1.75}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button,.acts a,.turn button,.whole button{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--ink);border-radius:0;background:none;font-weight:700;text-decoration:none;cursor:pointer}
+@media(hover:hover){.acts :hover,.turn button:hover,.whole button:hover{background:var(--ink);color:#fff}}
+.tip{margin-top:10px;font-size:.95rem}.tip:empty{display:none}
+.turn{padding-bottom:26px;text-align:center}
+@media(max-width:900px){
+  .lead{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cut head" "film film" "word word";padding:18px 0 22px}
+  .head{margin-left:12px;padding-left:12px;gap:8px}
+  .head h2{padding:10px 4px;font-size:1.05rem}
+  .head .mean,.head .mean.big{max-height:330px;font-size:2.15rem}.head .mean.big{font-size:2.6rem}
+  .cut b{font-size:clamp(1.7rem,7vw,2.6rem)}
+  .word{padding-right:0;border:0}
+}
+
+@media(min-width:901px){
+  .top .cut{gap:10px 14px}.top .cut b{font-size:3.5rem;line-height:1.5}.top .cut small{font-size:1.15rem}.top .cut span{font-size:1.15rem}
+  .top .cut.long b{font-size:2.7rem}
+  .word h3{font-size:2rem}.word h3 i{font-size:1.25rem}.word .ex{font-size:1.5rem}.word .ex+p{font-size:1.08rem}
+}
+
+/* 二版：街景題 */
+.street{padding:20px 0 0}
+.street h2{font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em}
+.street h2+p{margin-top:2px;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:1.05rem}
+.scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:22px 0 26px}
+.shot{padding-right:26px;border-right:1px solid var(--line)}
+.scene .say{padding-left:26px}
+.pic{position:relative;margin-inline:auto;outline:1px solid var(--ink)}
+.pic img{width:100%;height:100%;object-fit:cover}
+/* 便條紙：先貼住，右下角微微翹起；點一下從那個角掀起來撕走 */
+.note{--tilt:-1deg;position:absolute;z-index:2;color:var(--ink);transform:rotate(var(--tilt))}
+.note button{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:6px;border:0;border-radius:2px;background:#ffefb0;box-shadow:0 5px 14px rgba(29,28,31,.28);font-weight:700;line-height:1.5;cursor:pointer}
+.note button::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(240,165,121,.88);transform:rotate(2deg)}
+.note span{padding:2px 4px;border-bottom:3px solid #f2b92e;font-size:1.05rem}
+.note button::after{content:'';position:absolute;inset:-9px}
+.pic .note{container-type:size}
+@container (max-height:70px){.note button{padding:0}.note button::before{display:none}.note span{padding:0;border:0;font-size:.8rem;line-height:1.2}}
+@container (max-height:26px){.note span{font-size:.7rem}}
+.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(-3px -2px 5px rgba(29,28,31,.24))}
+.note button:focus-visible{outline-offset:-7px}
+.ask{font-size:1.18rem;font-weight:700;line-height:1.85;text-align:justify}
+.ans{position:relative;margin-top:20px;padding:16px 20px 20px;border:1px solid var(--ink)}
+.ans>.note{inset:-2px;--tilt:.5deg}
+.ans .cut b{font-size:clamp(1.6rem,3vw,2.1rem)}
+.ans .mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
+@media(max-width:900px){.scene{grid-template-columns:1fr;padding-top:18px}.shot{padding:0;border:0}.scene .say{padding:18px 0 0}.ans{padding:12px 14px 16px}}
+
+/* 分類廣告 */
+.ads{padding-top:18px}
+.ads header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:16px}
+.ads h2{padding:3px 16px 5px;background:var(--ink);color:#fff;font-size:1.5rem;letter-spacing:.14em}
+.ads header p{flex:1 1 20em}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+.boxes a{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:12px 16px;min-height:218px;padding:18px;text-decoration:none}
+.boxes a+a{border-left:1px solid var(--ink)}
+.boxes strong{grid-column:2;grid-row:1/3;writing-mode:vertical-rl;font-size:1.55rem;font-weight:900;line-height:1.25;letter-spacing:.06em}
+.boxes svg{width:62px;height:62px;padding:12px;border-radius:50%;background:var(--c)}
+.boxes span{align-self:end;line-height:1.7;text-wrap:balance}
+.boxes a:hover{background:#fff}
+@media(max-width:900px){.boxes{grid-template-columns:1fr}.boxes a{min-height:0;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:0 16px;align-items:center}.boxes a+a{border:0;border-top:1px solid var(--ink)}.boxes svg{grid-row:1/3;width:58px;height:58px}.boxes strong{grid-row:1;writing-mode:horizontal-tb;font-size:1.35rem}.boxes span{grid-column:2;line-height:1.6}}
+.foot{margin-top:30px;color:var(--soft);font-size:.92rem;line-height:1.75}
+.foot .rule{margin-bottom:12px}
+.foot p+p{margin-top:6px}.foot a{display:inline-block;padding-block:9px;margin-block:-9px;text-underline-offset:4px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
-
-<style>
-.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{font-weight:700;font-size:1.1rem;text-decoration:none;white-space:nowrap}
-.nav nav{display:flex;gap:28px}
-.nav nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:.97rem;border-block:3px solid transparent;white-space:nowrap}
-.nav nav a:hover{border-bottom-color:var(--ink)}
-@media(max-width:700px){.nav nav a:not(.keep){display:none}}
-</style>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="#top">阿燈泰文每日報</a>
-  <nav aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">台詞單字卡</a><a href="#street">街景題</a><a class="keep" href="../">關於 Win</a></nav>
-</div></header>
+<div class="paper" id="top">
+<nav class="index" aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">今日台詞</a><a href="#street">街景題</a><a href="../">關於 Win</a></nav>
+<header>
+  <div class="mast">
+    <div class="ear pet"><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
+    <div class="title"><h1>阿燈泰文每日報</h1><p class="motto"><b lang="th">ภาษาไทยวันละนิด</b><span>每天讀一點點泰文</span></p></div>
+    <div class="ear week"><small>今天的泰文</small><p id="week"></p></div>
+  </div>
+  <div class="dateline"><time id="date"></time><span id="issue"></span><span>免費閱讀</span></div>
+</header>
 
 <main id="main">
-<style>
-.hero{background:var(--warm);padding:32px 0 60px}
-.hero .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
-h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.25;letter-spacing:-.01em}
-h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-spacing:0}
-.date{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;max-width:620px;margin-bottom:16px;padding:8px 0;border-block:2px solid var(--ink);line-height:1.6}
-.date b{font-weight:600;font-size:1.1rem}.date span{color:var(--soft)}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin-top:32px}
-.go a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.45;transition:transform .15s,box-shadow .15s}
-.go a+a{background:#fff;color:var(--ink)}
-.go svg{flex:none;width:30px;fill:none;stroke:#ffc93c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.go a+a svg{stroke:currentColor}
-.go span{flex:1}.go b{display:block;font-size:1.15rem}.go small{display:block;font-size:.9rem;opacity:.85}
-.go i{font-style:normal;font-size:1.1rem}
-@media(hover:hover){.go a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(26,34,71,.18)}}
-.art{position:relative;isolation:isolate}
-.art div{position:relative;width:88%;aspect-ratio:1;margin-top:34px;border-radius:50%;background:#f0a579}
-.art img{position:absolute;left:6%;top:-4%;width:92%;max-width:none}
-.art::after{content:'';position:absolute;z-index:-2;right:0;top:0;width:216px;height:180px;background:radial-gradient(circle,#e08d57 2.2px,transparent 2.6px) 0 0/18px 18px}
-@media(max-width:1000px){.hero .wrap{grid-template-columns:1fr 250px;gap:28px}}
-@media(max-width:700px){.hero{padding:18px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:12px}.art{order:-1;width:150px}.art div{margin-top:16px}.art::after{width:108px;height:90px}.go{margin-top:22px}}
-@media(max-width:560px){.go{grid-template-columns:1fr;gap:12px}.go a{padding:14px 16px}}
-</style>
-<section class="hero" id="top"><div class="wrap">
-  <div>
-    <p class="date" id="date"></p>
-    <h1>阿燈泰文每日報<small>每天讀一點點泰文：一句台詞、一張街景</small></h1>
-    <div class="go">
-      <a href="../dict/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span><b>查泰文字典</b><small>輸入泰文或中文都可以</small></span><i aria-hidden="true">↗</i></a>
-      <a href="thai-cards-drinks.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="12" height="13" rx="2"/><path d="M8.5 7.5v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg><span><b>看主題單字卡</b><small>在泰國點一杯飲料（PDF）</small></span><i aria-hidden="true">↗</i></a>
-    </div>
-  </div>
-  <div class="art"><div><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div></div>
-</div></section>
+<div class="go">
+  <a href="../dict/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span><b>查泰文字典</b><small>輸入泰文或中文都可以</small></span><i aria-hidden="true">↗</i></a>
+  <a href="thai-cards-drinks.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="12" height="13" rx="2"/><path d="M8.5 7.5v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg><span><b>看主題單字卡</b><small>在泰國點一杯飲料（PDF）</small></span><i aria-hidden="true">↗</i></a>
+</div>
+<div class="rule"></div>
 
-<style>
-.line{background:#fffcf3;border-top:8px solid #f2b92e;padding:64px 0 80px}
-.line .in{margin-top:10px;max-width:40em;font-size:1.05rem}
-.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-top:24px;border:1px solid #f2b92e;border-radius:12px;overflow:hidden;background:#fff}
-.film{display:flex;flex-direction:column;background:var(--ink);color:#fff}
-.film .v{flex:1;display:grid;place-items:center;aspect-ratio:16/9;min-height:220px}
-.film iframe{width:100%;height:100%;min-height:220px;border:0;display:block}
-.film .v button{display:grid;justify-items:center;gap:10px;padding:20px;border:0;background:none;color:#fff;font-weight:600;cursor:pointer}
-.film .v svg{width:64px;height:64px}
-.film .v button:hover svg{transform:scale(1.06)}
-.film .v p{padding:20px;text-align:center}
-.credit{padding:14px 20px 16px;border-top:1px solid #48507a;font-size:.95rem;line-height:1.65}
-.credit strong{display:block;font-size:1.05rem}
-.credit a{display:inline-block;padding-block:8px;margin-block:-4px;text-underline-offset:4px}
-.say{padding:26px 28px 24px}
-/* 拆解卡：跟 Reels 一樣，中文在上、泰文加彩色底線、拼音在下 */
-.cut{display:flex;flex-wrap:wrap;gap:6px 4px;margin-inline:-8px}
-.cut button{display:grid;justify-items:center;padding:6px 8px 8px;border:0;border-radius:10px;background:none;cursor:pointer}
-.cut button:hover{background:var(--pale)}
-.cut button[aria-pressed=true]{background:#fff3cd}
-.cut small{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--t,var(--w))}
-.cut b{font-size:clamp(1.6rem,3.2vw,2.05rem);font-weight:600;line-height:1.65;border-bottom:4px solid var(--w)}
-.cut span{margin-top:6px;font-size:1rem;line-height:1.4}
-.mean{margin-top:14px;font-size:1.2rem;font-weight:600}
-.whole{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}.whole .mean{margin-top:0}
-.word{margin-top:18px;padding-top:18px;border-top:1px dashed #cfc39c}
-.word h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:1.5rem}
-.word h3 i{font-style:normal;font-weight:400;font-size:1.05rem}
-.word .ex{margin-top:10px;font-size:1.25rem;line-height:1.7}
-.word .ex+p{color:var(--soft)}
-.use{margin-top:12px;padding:8px 14px;border-radius:8px;background:#fcf0ee;font-size:.97rem}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.acts button,.acts a,.turn button,.whole button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}
-@media(hover:hover){.acts :hover,.turn button:hover,.whole button:hover{background:var(--ink);color:#fff}}
-.tip{margin-top:10px;font-size:.95rem}.tip:empty{display:none}
-.turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
-@media(max-width:900px){.sheet{grid-template-columns:1fr}.say{padding:20px 18px}}
-@media(max-width:700px){.line{padding:48px 0 60px}}
-</style>
-<section class="line" id="line"><div class="wrap">
-  <h2 id="lineTitle">今日一句台詞</h2>
-  <p class="in" id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
-  <p class="in" id="how" hidden>點一個字，看它的意思和用法。</p>
-  <div class="sheet" id="sheet" hidden>
+<section id="line" aria-labelledby="lineTitle">
+  <p id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
+  <div class="lead say" id="sheet" hidden>
+    <div class="head"><h2 id="lineTitle">今日一句台詞</h2><p class="mean" id="mean"></p></div>
+    <div class="top"><div class="cut" id="cut"></div><div class="whole"><button type="button" id="whole" data-say="">聽整句</button><p class="how" id="how" hidden>點一個字，看它的意思和用法。</p></div></div>
     <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
-    <div class="say"><div class="cut" id="cut"></div><div class="whole"><p class="mean" id="mean"></p><button type="button" id="whole" data-say="">聽整句</button></div><div class="word" id="word" aria-live="polite"></div></div>
+    <div class="word" id="word" aria-live="polite"></div>
   </div>
   <div class="turn" id="turn" hidden><button type="button" id="swap">看昨天的台詞</button></div>
-</div></section>
+</section>
+<div class="rule"></div>
 
-<style>
-.street{background:#f3faf6;border-top:8px solid #3d9c74;padding:64px 0 80px}
-.street .in{margin-top:10px;font-size:1.05rem}
-.street .sheet{border-color:#3d9c74}
-.shot{display:flex;flex-direction:column;background:var(--ink);color:#fff}
-.shot .hold{flex:1;display:grid;place-items:center;padding:20px}
-.pic{position:relative}
-.pic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-/* 便條紙：先貼住，右下角微微翹起；點一下從那個角掀起來撕走 */
-.note{--tilt:-1deg;position:absolute;z-index:2;color:var(--ink);transform:rotate(var(--tilt))}
-.note button{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:6px;border:0;border-radius:3px;background:#fff3cd;box-shadow:0 5px 14px rgba(26,34,71,.2);font-weight:600;line-height:1.5;cursor:pointer}
-.note button::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(240,165,121,.88);transform:rotate(2deg)}
-.note span{padding:2px 4px;border-bottom:3px solid #f2b92e;font-size:1.05rem}
-.note button::after{content:'';position:absolute;inset:-9px}
-/* 只蓋一行字的小紙條：不貼膠帶，字縮小 */
-.pic .note{container-type:size}
-@container (max-height:70px){.note button{padding:0}.note button::before{display:none}.note span{padding:0;border:0;font-size:.8rem;line-height:1.2}}
-@container (max-height:26px){.note span{font-size:.7rem}}
-.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(-3px -2px 5px rgba(26,34,71,.24))}
-.note button:focus-visible{outline-offset:-7px}
-.ask{font-size:1.15rem;font-weight:600;line-height:1.75}
-.ans{position:relative;margin-top:18px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:10px}
-.ans>.note{inset:-2px;--tilt:.5deg}
-.ans .cut{margin-inline:-8px}.ans .cut div{display:grid;justify-items:center;padding:0 8px 4px}
-.ans .use{background:#eef7f2}
-@media(max-width:700px){.street{padding:48px 0 60px}.shot .hold{padding:14px}.ans{padding:14px 16px 18px}}
-</style>
-<section class="street" id="street"><div class="wrap">
+<section class="street" id="street" aria-labelledby="streetTitle">
   <h2 id="streetTitle">今日街景題</h2>
-  <p class="in">真的在泰國拍到的泰文。先猜猜看，再撕掉便條紙看答案。</p>
-  <div class="sheet">
-    <div class="shot"><div class="hold"><div class="pic" id="pic"></div></div><p class="credit" id="photoBy"></p></div>
+  <p>真的在泰國拍到的泰文。先猜猜看，再撕掉便條紙看答案。</p>
+  <div class="scene">
+    <div class="shot"><div class="pic" id="pic"></div><p class="credit" id="photoBy"></p></div>
     <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
   </div>
   <div class="turn" id="streetTurn" hidden><button type="button" id="streetSwap">看昨天的街景題</button></div>
-</div></section>
+</section>
+<div class="rule"></div>
 
-<style>
-.all{padding:72px 0 80px}
-.tools{display:grid;gap:14px;margin-top:28px}
-.tool{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;padding:22px 26px;border:1.5px solid #ecdcae;border-radius:12px;background:#fff;text-decoration:none}
-.tool strong{flex:0 0 9em;font-size:1.25rem}.tool span{flex:1 1 300px;color:var(--soft)}
-.tool em{font-style:normal;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#f2b92e;text-decoration-thickness:3px}
-a.tool:hover{border-color:var(--ink)}
-@media(max-width:700px){.all{padding:52px 0 56px}.tool{padding:18px}.tool strong{flex-basis:100%}}
-</style>
-<!-- 產品包：有產品時拿掉 hidden -->
-<section class="all" id="packs" hidden><div class="wrap"><h2>想學得更完整</h2><div class="tools"></div></div></section>
-
-<style>
-.help{background:var(--warm);padding:72px 0 84px}
-.help h2+p{margin-top:10px;max-width:38em;font-size:1.05rem}
-.signal{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
-.lamp{display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-content:center;text-decoration:none}
-.light{grid-row:1/3;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;transition:transform .2s}
-.light svg{width:46px;height:46px}
-.lamp strong{align-self:end;font-size:1.25rem;line-height:1.4}
-.lamp>span:last-child{font-size:.95rem;line-height:1.6;color:var(--soft)}
-.lamp:hover .light{transform:scale(1.06)}
-.lamp:hover strong{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--c);text-decoration-thickness:3px}
-@media(max-width:1000px){.signal{grid-template-columns:1fr;gap:18px}}
-@media(max-width:600px){.help{padding:52px 0 60px}.lamp{grid-template-columns:72px 1fr;column-gap:16px}.light{width:72px;height:72px}.light svg{width:36px;height:36px}}
-.foot{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--soft);font-size:.95rem}
-.foot p+p{margin-top:8px}.foot a{display:inline-block;padding-block:9px;margin-block:-9px;text-underline-offset:4px}
-</style>
-<section class="help" id="help"><div class="wrap">
-  <h2>需要真人幫忙？</h2>
-  <p>我是阿燈 Win，正職泰文老師，也做口譯和影片。每天一點點還不夠的話，直接找我。</p>
-  <div class="signal">
-    <a class="lamp y" href="../#courses"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg></span><strong>想學泰文</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
-    <a class="lamp g" href="../#portfolio"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg></span><strong>想拍影片</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
-    <a class="lamp r" href="../#works"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(42 24 24)"><circle cx="24" cy="12" r="8.5"/><path d="M15.8 14.5h16.4M17.5 20.5h13l-1.2 5h-10.6zM19.4 25.5l1.8 17.5h5.6l1.8-17.5M24 30.5v3.5"/></g></svg></span><strong>需要口譯或翻譯</strong><span>藝人隨行、活動、訪談口譯，影視與文字翻譯</span></a>
+<section class="ads" id="help" aria-labelledby="adsTitle">
+  <header><h2 id="adsTitle">分類廣告</h2><p>我是阿燈 Win，正職泰文老師，也做口譯和影片。每天一點點還不夠的話，直接找我。</p></header>
+  <div class="boxes">
+    <a href="../#courses" style="--c:#f2b92e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg><strong>想學泰文</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
+    <a href="../#portfolio" style="--c:#7fc4a5"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg><strong>想拍影片</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
+    <a href="../#works" style="--c:#ea8d83"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(42 24 24)"><circle cx="24" cy="12" r="8.5"/><path d="M15.8 14.5h16.4M17.5 20.5h13l-1.2 5h-10.6zM19.4 25.5l1.8 17.5h5.6l1.8-17.5M24 30.5v3.5"/></g></svg><strong>需要口譯或翻譯</strong><span>藝人隨行、活動、訪談口譯，影視與文字翻譯</span></a>
   </div>
-</div></section>
+</section>
 </main>
 
-<footer class="foot"><div class="wrap">
+<footer class="foot"><div class="rule"></div>
   <p>台詞單字卡的影片由 YouTube 播放，影片與台詞的權利屬於原權利人，每張卡都標明出處。街景題的照片都是開放授權，有縮小或裁切，每張都標明作者、來源和授權。權利人如需調整或下架，請<a href="../#contact">聯絡我</a>。</p>
   <p>© 2026 阿燈泰文 Trafficthai　拼音、翻譯、例句與插畫未經同意請勿轉載　<a href="https://www.instagram.com/trafficthai_win" target="_blank" rel="noopener">IG @trafficthai_win</a></p>
-</div></footer>
+</footer>
+</div>
 
 <script>
 {
@@ -287,7 +294,7 @@ const CARDS=[
     ['วัน','wān','一天','ฉันทำงานห้าวัน','chán thām ngaān haà wān','我工作五天'],
     ['เท่าไหร่','thaò raǐ','多少','อันนี้เท่าไหร่','ān niĩ thaò raǐ','這個多少錢？']]}
 ];
-const RAINBOW=['#c5473b','#b85a00','#ffc93f;--t:#1a2247','#23805b','#1f6fc0','#3d4aa8','#7d3fb0'] /* 黃色用亮黃底線＋深色字，不要用土黃色 */; // 紅橙黃綠藍靛紫，壓深到看得清楚
+const RAINBOW=['#b83a2e','#a34f00','#ffc93f;--t:#1d1c1f','#1b6d4b','#1a61ab','#3d4aa8','#7d3fb0'] /* 黃色用亮黃底線＋深色字，不要用土黃色 */; // 紅橙黃綠藍靛紫，壓深到看得清楚
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -296,10 +303,12 @@ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const lookup=t=>{try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
 
-// 報頭日期（台灣時間）＋泰文星期幾
+// 報頭：日期、號數（2026-12-24 是第 1 號）、右上角的泰文星期幾，都照台灣時間
 const WEEK=[['日','วันอาทิตย์','wān aā thĩd'],['一','วันจันทร์','wān jān'],['二','วันอังคาร','wān āng khaān'],['三','วันพุธ','wān phũd'],['四','วันพฤหัสบดี','wān phã reũ hǎd sǎ bōr: diī'],['五','วันศุกร์','wān sǔk'],['六','วันเสาร์','wān saó']];
 {const d=new Date(Date.now()+288e5),w=WEEK[d.getUTCDay()];
-$('date').innerHTML='<time>'+d.getUTCFullYear()+' 年 '+(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 星期'+w[0]+'</time><b lang="th">'+w[1]+'</b><span>'+w[2]+'</span>';}
+$('date').textContent=d.getUTCFullYear()+' 年 '+(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 星期'+w[0];
+$('issue').textContent='第 '+(Math.floor(d/864e5)-20810)+' 號';
+$('week').innerHTML='<b lang="th">'+w[1]+'</b><span>'+w[2]+'</span>星期'+w[0];}
 
 // 今日一句：照台灣日期輪流，從 2026-12-24 的第一張開始，一天一張。只開放今天和昨天兩句。新卡片請加在 CARDS 最後面，才不會打亂順序
 const DAY=Math.floor((Date.now()+288e5)/864e5)-20811;
@@ -312,10 +321,10 @@ function word(){
 }
 function draw(){
   const c=CARDS[at];pick=0;
-  $('v').innerHTML=c.video?'<button type="button" id="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93f"/><path d="M26 20l20 12-20 12z" fill="#1a2247"/></svg>從 '+mmss(c.from)+' 播放這句</button>':'<p>影片會嵌在這裡<br>按下就從台詞那一秒開始播</p>';
+  $('v').innerHTML=c.video?'<button type="button" id="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93f"/><path d="M26 20l20 12-20 12z" fill="#1d1c1f"/></svg>從 '+mmss(c.from)+' 播放這句</button>':'<p>影片會嵌在這裡<br>按下就從台詞那一秒開始播</p>';
   $('credit').innerHTML='<strong>《'+esc(c.drama)+'》'+esc(c.ep)+'</strong>影片來源：'+esc(c.channel)+'｜'+mmss(c.from)+'–'+mmss(c.to)+(c.video?'<br><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.video+'&t='+c.from+'s">到 YouTube 看原片</a>':'');
   $('cut').innerHTML=c.words.map((w,i)=>'<button type="button" style="--w:'+RAINBOW[i%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></button>').join('');
-  $('mean').textContent=c.zh;$('whole').dataset.say=c.words.map(w=>w[0]).join('');
+  $('mean').textContent=c.zh;$('mean').classList.toggle('big',c.zh.length<9);$('cut').classList.toggle('long',c.words.length>5);$('whole').dataset.say=c.words.map(w=>w[0]).join('');
   $('turn').hidden=CARDS.length<2;$('lineTitle').textContent=back?'昨日一句台詞':'今日一句台詞';$('swap').textContent=back?'回到今天的台詞':'看昨天的台詞';
   word();
 }
