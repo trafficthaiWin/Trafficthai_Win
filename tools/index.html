@@ -170,18 +170,21 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:-.01em;
 .foot p+p{margin-top:6px}.foot a{display:inline-block;padding-block:9px;margin-block:-9px;text-underline-offset:4px}
 </style>
 <style>
-/* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 三個檔案這一段要一樣（只有插畫的選擇器不同） */
+/* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 這一段要一樣，只有第一行的顏色（底、字、目前頁的字、沒亮的燈、亮燈的光圈）和插畫的選擇器不同 */
+.lampnav{--nb:#1d1c1f;--nt:#cbc8c1;--nc:#fff;--ni:#55524f;--nr:0 0 0 4px rgba(255,255,255,.14),0 0 14px var(--k)}
 @view-transition{navigation:auto}
-.lampnav{view-transition-name:lampnav;position:relative;z-index:30;display:flex;justify-content:center;background:#1a2247;font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.lampnav a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 clamp(12px,4.4vw,22px);color:#c9cee0;text-decoration:none;white-space:nowrap}
-.lampnav i{flex:none;width:14px;height:14px;border-radius:50%;background:#4b547f}
-.lampnav a[aria-current]{color:#fff;font-weight:700}
-.lampnav a[aria-current] i{background:var(--k);box-shadow:0 0 0 4px rgba(255,255,255,.14),0 0 14px var(--k)}
-.lampnav a:focus-visible{outline:3px solid #ffc93c;outline-offset:-4px}
-@media(hover:hover){.lampnav a:hover{color:#fff}.lampnav a:hover i{background:var(--k)}}
+.lampnav{view-transition-name:lampnav;position:relative;z-index:30;display:flex;justify-content:center;background:var(--nb);font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.lampnav a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 clamp(12px,4.4vw,22px);color:var(--nt);text-decoration:none;white-space:nowrap}
+.lampnav i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ni);transition:background .25s}
+/* 目前頁用描邊加粗，不改字寬，換頁時字才不會左右晃 */
+.lampnav a[aria-current]{color:var(--nc);-webkit-text-stroke:.45px currentColor}
+.lampnav a[aria-current] i{background:var(--k);box-shadow:var(--nr)}
+.lampnav a:focus-visible{outline:3px solid var(--nc);outline-offset:-4px}
+@media(hover:hover){.lampnav a:hover{color:var(--nc)}.lampnav a:hover i{background:var(--k)}}
 .pet img{view-transition-name:win}
-::view-transition-group(win){z-index:5;animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+/* 選單、畫面、插畫用同一個節奏一起變，底色才會慢慢過渡 */
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
+::view-transition-group(win){z-index:5}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
