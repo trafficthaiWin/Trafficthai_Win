@@ -133,24 +133,25 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 .street .sheet{border-color:#3d9c74}
 .shot{display:flex;flex-direction:column;background:var(--ink);color:#fff}
 .shot .hold{flex:1;display:grid;place-items:center;padding:20px}
-.pic{position:relative;overflow:hidden;border-radius:6px}
-.pic img{width:100%;height:100%;object-fit:cover}
-/* 刮刮樂：點一下，蓋住的那塊會斜斜地刮開 */
-.scratch{position:absolute;display:grid;place-items:center;padding:8px;border:0;border-radius:6px;color:#fff;font-weight:600;text-align:center;line-height:1.5;cursor:pointer;background:repeating-linear-gradient(-45deg,#2b7a58 0 12px,#328463 12px 24px);clip-path:polygon(0 0,200% 0,0 200%,0 200%);transition:clip-path .55s ease-in}
-.scratch span{padding:4px 14px;border-radius:99px;background:#1f5f44}
-.scratch:hover span{background:var(--ink)}
-.scratch:focus-visible{outline-color:#fff;outline-offset:-7px}
-.scratch.off{clip-path:polygon(200% 0,200% 0,0 200%,0 200%);pointer-events:none}
+.pic{position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+/* 便條紙：先貼住，右下角微微翹起；點一下從那個角掀起來撕走 */
+.note{--tilt:-1deg;position:absolute;z-index:2;color:var(--ink);transform:rotate(var(--tilt))}
+.note button{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:6px;border:0;border-radius:3px;background:#fff3cd;box-shadow:0 5px 14px rgba(26,34,71,.2);font-weight:600;line-height:1.5;cursor:pointer}
+.note button::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(240,165,121,.88);transform:rotate(2deg)}
+.note span{padding:2px 4px;border-bottom:3px solid #f2b92e;font-size:1.05rem}
+.note svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(-3px -2px 5px rgba(26,34,71,.24))}
+.note button:focus-visible{outline-offset:-7px}
 .ask{font-size:1.15rem;font-weight:600;line-height:1.75}
-.ans{position:relative;margin-top:18px;padding:18px 20px 20px;border:1.5px dashed #9ccbb6;border-radius:10px}
-.ans>.scratch{inset:0;width:100%;font-size:1.1rem}
+.ans{position:relative;margin-top:18px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:10px}
+.ans>.note{inset:-2px;--tilt:.5deg}
 .ans .cut{margin-inline:-8px}.ans .cut div{display:grid;justify-items:center;padding:0 8px 4px}
 .ans .use{background:#eef7f2}
 @media(max-width:700px){.street{padding:48px 0 60px}.shot .hold{padding:14px}.ans{padding:14px 16px 18px}}
 </style>
 <section class="street" id="street"><div class="wrap">
   <h2 id="streetTitle">今日街景題</h2>
-  <p class="in">真的在泰國拍到的泰文。先猜猜看，再把答案刮開。</p>
+  <p class="in">真的在泰國拍到的泰文。先猜猜看，再撕掉便條紙看答案。</p>
   <div class="sheet">
     <div class="shot"><div class="hold"><div class="pic" id="pic"></div></div><p class="credit" id="photoBy"></p></div>
     <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
@@ -318,20 +319,49 @@ const STREET=[
 ];
 const SDAY=Math.floor((Date.now()+288e5)/864e5)-20812; // 2026-12-25 是第一題
 let sback=0;
+const note=(text,style)=>'<div class="note" style="'+(style||'')+'"><button type="button">'+(text?'<span>'+text+'</span>':'<span hidden></span>')+'</button><svg aria-hidden="true"><defs><linearGradient gradientUnits="userSpaceOnUse"><stop stop-color="#e3cb8a"/><stop offset=".35" stop-color="#fbeec4"/><stop offset="1" stop-color="#f3e0a6"/></linearGradient></defs><polygon/></svg></div>';
+// 把右下角沿著 u 方向往左上摺 h px：正面用 clip-path 剪掉，背面畫成鏡射的多邊形
+const UX=-.5,UY=-.866;
+function fold(n,h){
+  const W=n.offsetWidth,H=n.offsetHeight,d=p=>(p[0]-W)*UX+(p[1]-H)*UY-h;
+  const cut=(P,k)=>P.flatMap((a,i)=>{const b=P[(i+1)%P.length],x=d(a)*k,y=d(b)*k,o=x>=0?[a]:[];if(x*y<0){const t=x/(x-y);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}return o;});
+  const f=cut([[-30,-30],[W+30,-30],[W+30,H+30],[-30,H+30]],1),q=cut([[0,0],[W,0],[W,H],[0,H]],-1).map(p=>{const s=-2*d(p);return[p[0]+UX*s,p[1]+UY*s];});
+  n.firstChild.style.clipPath=f.length?'polygon('+f.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()+')':'inset(100%)';
+  const g=n.querySelector('linearGradient'),x=W+UX*h,y=H+UY*h,e=Math.max(h,1);
+  g.setAttribute('x1',x);g.setAttribute('y1',y);g.setAttribute('x2',x+UX*e);g.setAttribute('y2',y+UY*e);
+  n.querySelector('polygon').setAttribute('points',q.map(p=>p.map(v=>v.toFixed(1)).join()).join(' '));
+}
+let nid=0;
+const curl=n=>Math.min(20,n.offsetHeight*.3);
+const paper=new ResizeObserver(es=>es.forEach(e=>{if(!e.target.dataset.go)fold(e.target,curl(e.target));}));
+function stick(){document.querySelectorAll('#street .note').forEach(n=>{const g=n.querySelector('linearGradient');g.id='nt'+(++nid);n.querySelector('polygon').setAttribute('fill','url(#'+g.id+')');paper.observe(n);});}
+function peel(n){
+  n.dataset.go=1;paper.unobserve(n);n.firstChild.disabled=true;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.remove();return;}
+  const W=n.offsetWidth,H=n.offsetHeight,far=.5*W+.866*H,c=curl(n),t0=performance.now(),ms=1000;
+  const tilt=parseFloat(getComputedStyle(n).getPropertyValue('--tilt'))||0;
+  requestAnimationFrame(function go(now){
+    const t=Math.min(1,Math.max(0,(now-t0)/ms)),a=Math.min(1,t/.8),e=a<.5?2*a*a:1-2*(1-a)*(1-a),f=Math.max(0,(t-.5)/.5);
+    fold(n,c+(far*.78-c)*e);
+    n.style.transform='translate('+(f*f*W*.12)+'px,'+(-f*f*Math.min(H*.5,190))+'px) rotate('+(tilt+f*f*9)+'deg)';n.style.opacity=1-f*f*f;
+    t<1?requestAnimationFrame(go):n.remove();
+  });
+}
 const thai=t=>esc(t).replace(/[\u0E00-\u0E7F]+/g,'<span lang="th">$&</span>');
 function street(){
   const d=SDAY-sback,q=STREET[((d%STREET.length)+STREET.length)%STREET.length];
   $('streetTitle').textContent=sback?'昨日街景題':'今日街景題';$('streetSwap').textContent=sback?'回到今天的街景題':'看昨天的街景題';
   $('streetTurn').hidden=STREET.length<2||SDAY<1;
   const p=$('pic');p.style.cssText='aspect-ratio:'+q.w+'/'+q.h+';width:min(100%,'+Math.round(Math.min(q.w,560*q.w/q.h))+'px)';
-  p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>'<button type="button" class="scratch" style="left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%">'+(i?'':'<span>外語提示，點一下刮開</span>')+'</button>').join('');
+  p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>note(i?'':'外語提示，點一下撕掉','left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%')).join('');
   $('photoBy').innerHTML='照片：'+esc(q.by)+'｜'+esc(q.src)+'｜<a target="_blank" rel="noopener license" href="'+q.licUrl+'">'+esc(q.lic)+'</a><br><a target="_blank" rel="noopener" href="'+q.url+'">看照片來源</a>';
   $('ask').textContent=q.ask;
-  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="use">'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div><button type="button" class="scratch"><span>猜好了，點一下刮開答案</span></button>';
+  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="use">'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div>'+note('猜好了，撕掉看答案');
+  stick();
 }
-$('street').addEventListener('click',e=>{const b=e.target.closest('.scratch');if(!b)return;
-  b.classList.add('off');b.disabled=true;setTimeout(()=>b.remove(),600);
-  const a=b.parentElement.querySelector('[inert]');if(a){a.inert=false;a.tabIndex=-1;a.focus({preventScroll:true});}});
+$('street').addEventListener('click',e=>{const b=e.target.closest('.note button');if(!b)return;
+  const a=b.closest('#ans');if(a){const x=a.querySelector('[inert]');x.inert=false;x.tabIndex=-1;x.focus({preventScroll:true});}
+  peel(b.parentElement);});
 $('streetSwap').addEventListener('click',()=>{sback=sback?0:1;street();});
 street();
 
