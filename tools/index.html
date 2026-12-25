@@ -97,7 +97,7 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 .cut button{display:grid;justify-items:center;padding:6px 8px 8px;border:0;border-radius:10px;background:none;cursor:pointer}
 .cut button:hover{background:var(--pale)}
 .cut button[aria-pressed=true]{background:#fff3cd}
-.cut small{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--w)}
+.cut small{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--t,var(--w))}
 .cut b{font-size:clamp(1.6rem,3.2vw,2.05rem);font-weight:600;line-height:1.65;border-bottom:4px solid var(--w)}
 .cut span{margin-top:6px;font-size:1rem;line-height:1.4}
 .mean{margin-top:14px;font-size:1.2rem;font-weight:600}
@@ -284,7 +284,7 @@ const CARDS=[
     ['วัน','wān','一天','ฉันทำงานห้าวัน','chán thām ngaān haà wān','我工作五天'],
     ['เท่าไหร่','thaò raǐ','多少','อันนี้เท่าไหร่','ān niĩ thaò raǐ','這個多少錢？']]}
 ];
-const RAINBOW=['#c5473b','#b85a00','#8a6a00','#23805b','#1f6fc0','#3d4aa8','#7d3fb0']; // 紅橙黃綠藍靛紫，壓深到看得清楚
+const RAINBOW=['#c5473b','#b85a00','#ffc93f;--t:#1a2247','#23805b','#1f6fc0','#3d4aa8','#7d3fb0'] /* 黃色用亮黃底線＋深色字，不要用土黃色 */; // 紅橙黃綠藍靛紫，壓深到看得清楚
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
