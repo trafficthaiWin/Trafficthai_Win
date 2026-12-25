@@ -22,7 +22,7 @@
 @font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-600.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fdeceA,#241a1b);--card:light-dark(#fff,#322627);--ink:light-dark(#332f2e,#f6eceb);--mute:light-dark(#6b6461,#c3b3b1);--line:light-dark(#dcd4d1,#54423f);--band:light-dark(#e63946,#b32a36);--py:light-dark(#c42836,#ff9aa2);
---t1:light-dark(#1f5fd6,#8fb4ff);--t2:light-dark(#a86200,#f5b954);--t3:light-dark(#c42836,#ff8d95);--t4:light-dark(#7535c9,#cbaaff);--t5:light-dark(#0f7d5f,#5fd9b3)}
+--t1:light-dark(#1f5fd6,#8fb4ff);--t2:light-dark(#c75300,#ffb070);--t3:light-dark(#c42836,#ff8d95);--t4:light-dark(#7535c9,#cbaaff);--t5:light-dark(#0f7d5f,#5fd9b3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Thai Looped","Huninn","PingFang TC","Noto Sans TC",sans-serif;font-synthesis:none;overflow-x:clip}
@@ -40,14 +40,15 @@ header{background:var(--band);color:#fff}
 header .in{display:flex;align-items:center;gap:16px;padding-block:12px}
 header img{width:clamp(88px,20vw,124px);height:auto;flex:none;margin-block:-2px -22px;position:relative;z-index:1}
 header small{display:block;font-size:15px}
-header a{margin-inline-start:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-underline-offset:4px}
-@media(max-width:560px){header a{display:none}}
+header nav{margin-inline-start:auto;align-self:flex-start;display:flex;gap:22px}
+header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-underline-offset:4px}
+@media(max-width:560px){header nav{display:none}}
 h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
 </style>
 <header><div class="in">
   <img src="logo.webp" width="260" height="266" alt="">
   <div><h1>阿燈泰文字典</h1><small>輸入泰文或中文都能查</small></div>
-  <a href="../">Win 的網站</a>
+  <nav><a href="../tools/">泰文每日報</a><a href="../">Win 的網站</a></nav>
 </div></header>
 
 <style>
@@ -140,7 +141,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-inline-en
   <section class="cards" id="cards" aria-labelledby="dh"></section>
 </main>
 <footer class="in">
-  <p><a href="../#courses">想學泰文？看阿燈的泰文課程</a><a href="../#contact">聯絡我</a><a href="../">Win 的網站</a></p>
+  <p><a href="../tools/">看今天的泰文每日報</a><a href="../#courses">想學泰文？看阿燈的泰文課程</a><a href="../#contact">聯絡我</a><a href="../">Win 的網站</a></p>
   <p>你輸入的內容會送到字典後台查詢，不會留存。每人每天有查詢上限，一般使用不會碰到。</p>
   <p>發音由你的手機或電腦內建的語音念出，每台裝置的聲音會不同；有些瀏覽器會把句子傳到它的語音服務。</p>
   <p>© 2026 阿燈泰文 Trafficthai　單字、拼音與例句版權所有，未經授權請勿轉載或大量擷取</p>
