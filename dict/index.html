@@ -32,23 +32,35 @@ button,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--t1);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 三個檔案這一段要一樣（只有插畫的選擇器不同） */
+@view-transition{navigation:auto}
+.lampnav{view-transition-name:lampnav;position:relative;z-index:30;display:flex;justify-content:center;background:#1a2247;font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.lampnav a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 clamp(12px,4.4vw,22px);color:#c9cee0;text-decoration:none;white-space:nowrap}
+.lampnav i{flex:none;width:14px;height:14px;border-radius:50%;background:#4b547f}
+.lampnav a[aria-current]{color:#fff;font-weight:700}
+.lampnav a[aria-current] i{background:var(--k);box-shadow:0 0 0 4px rgba(255,255,255,.14),0 0 14px var(--k)}
+.lampnav a:focus-visible{outline:3px solid #ffc93c;outline-offset:-4px}
+@media(hover:hover){.lampnav a:hover{color:#fff}.lampnav a:hover i{background:var(--k)}}
+header img{view-transition-name:win}
+::view-transition-group(win){z-index:5;animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
 </head>
 <body>
+<nav class="lampnav" aria-label="阿燈的三個頁面"><a href="../" style="--k:#e0574b"><i></i>阿燈 Win</a><a href="../tools/" style="--k:#ffc93c"><i></i>每日報</a><a href="./" style="--k:#3fb282" aria-current="page"><i></i>字典</a></nav>
 
 <style>
 header{background:var(--band);color:#fff}
 header .in{display:flex;align-items:center;gap:16px;padding-block:12px}
 header img{width:clamp(88px,20vw,124px);height:auto;flex:none;margin-block:-2px -22px;position:relative;z-index:1}
 header small{display:block;font-size:15px}
-header nav{margin-inline-start:auto;align-self:flex-start;display:flex;gap:22px}
-header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-underline-offset:4px}
-@media(max-width:560px){header nav{display:none}}
 h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
 </style>
 <header><div class="in">
   <img src="logo.webp" width="260" height="266" alt="">
   <div><h1>阿燈泰文字典</h1><small>輸入泰文或中文都能查</small></div>
-  <nav><a href="../tools/">泰文每日報</a><a href="../">Win 的網站</a></nav>
 </div></header>
 
 <style>
