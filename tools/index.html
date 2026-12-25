@@ -101,6 +101,7 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 .cut b{font-size:clamp(1.6rem,3.2vw,2.05rem);font-weight:600;line-height:1.65;border-bottom:4px solid var(--w)}
 .cut span{margin-top:6px;font-size:1rem;line-height:1.4}
 .mean{margin-top:14px;font-size:1.2rem;font-weight:600}
+.whole{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}.whole .mean{margin-top:0}
 .word{margin-top:18px;padding-top:18px;border-top:1px dashed #cfc39c}
 .word h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:1.5rem}
 .word h3 i{font-style:normal;font-weight:400;font-size:1.05rem}
@@ -108,8 +109,8 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 .word .ex+p{color:var(--soft)}
 .use{margin-top:12px;padding:8px 14px;border-radius:8px;background:#fcf0ee;font-size:.97rem}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.acts button,.acts a,.turn button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}
-.acts :hover,.turn button:hover{background:var(--ink);color:#fff}
+.acts button,.acts a,.turn button,.whole button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+@media(hover:hover){.acts :hover,.turn button:hover,.whole button:hover{background:var(--ink);color:#fff}}
 .tip{margin-top:10px;font-size:.95rem}.tip:empty{display:none}
 .turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
 @media(max-width:900px){.sheet{grid-template-columns:1fr}.say{padding:20px 18px}}
@@ -121,7 +122,7 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
   <p class="in" id="how" hidden>點一個字，看它的意思和用法。</p>
   <div class="sheet" id="sheet" hidden>
     <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
-    <div class="say"><div class="cut" id="cut"></div><p class="mean" id="mean"></p><div class="word" id="word" aria-live="polite"></div></div>
+    <div class="say"><div class="cut" id="cut"></div><div class="whole"><p class="mean" id="mean"></p><button type="button" id="whole" data-say="">聽整句</button></div><div class="word" id="word" aria-live="polite"></div></div>
   </div>
   <div class="turn" id="turn" hidden><button type="button" id="swap">看昨天的台詞</button></div>
 </div></section>
@@ -297,7 +298,7 @@ function draw(){
   $('v').innerHTML=c.video?'<button type="button" id="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93f"/><path d="M26 20l20 12-20 12z" fill="#1a2247"/></svg>從 '+mmss(c.from)+' 播放這句</button>':'<p>影片會嵌在這裡<br>按下就從台詞那一秒開始播</p>';
   $('credit').innerHTML='<strong>《'+esc(c.drama)+'》'+esc(c.ep)+'</strong>影片來源：'+esc(c.channel)+'｜'+mmss(c.from)+'–'+mmss(c.to)+(c.video?'<br><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.video+'&t='+c.from+'s">到 YouTube 看原片</a>':'');
   $('cut').innerHTML=c.words.map((w,i)=>'<button type="button" style="--w:'+RAINBOW[i%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></button>').join('');
-  $('mean').textContent=c.zh;
+  $('mean').textContent=c.zh;$('whole').dataset.say=c.words.map(w=>w[0]).join('');
   $('turn').hidden=CARDS.length<2;$('lineTitle').textContent=back?'昨日一句台詞':'今日一句台詞';$('swap').textContent=back?'回到今天的台詞':'看昨天的台詞';
   word();
 }
