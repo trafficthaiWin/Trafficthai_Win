@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阿燈泰文工具箱｜免費泰文字典、泰劇台詞單字卡</title>
-<meta name="description" content="免費的泰文學習工具：泰中字典查拼音、發音和例句，還有泰劇台詞單字卡和每天一張的街景題。不用註冊，打開就能用。">
+<title>阿燈泰文每日報｜每天讀一點點泰文</title>
+<meta name="description" content="每天讀一點點泰文：一句泰劇台詞、一張泰國街景，附拼音、發音和中文。還有免費的泰文字典和單字卡，不用註冊，打開就能看。">
 <link rel="canonical" href="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
-<meta property="og:title" content="阿燈泰文工具箱">
-<meta property="og:description" content="免費泰文字典、泰劇台詞單字卡，不用註冊，打開就能用。">
+<meta property="og:title" content="阿燈泰文每日報">
+<meta property="og:description" content="每天讀一點點泰文：一句泰劇台詞、一張泰國街景。免費，不用註冊。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trafficthaiwin.github.io/Trafficthai_Win/tools/">
 <meta property="og:image" content="https://trafficthaiwin.github.io/Trafficthai_Win/images/share.jpg">
@@ -53,7 +53,7 @@ p{text-wrap:pretty}
 @media(max-width:700px){.nav nav a:not(.keep){display:none}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#top">阿燈泰文工具箱</a>
+  <a class="logo" href="#top">阿燈泰文每日報</a>
   <nav aria-label="主選單"><a href="../dict/">泰文字典</a><a href="#line">台詞單字卡</a><a href="#street">街景題</a><a class="keep" href="../">關於 Win</a></nav>
 </div></header>
 
@@ -63,6 +63,8 @@ p{text-wrap:pretty}
 .hero .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:center}
 h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.25;letter-spacing:-.01em}
 h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-spacing:0}
+.date{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;max-width:620px;margin-bottom:16px;padding:8px 0;border-block:2px solid var(--ink);line-height:1.6}
+.date b{font-weight:600;font-size:1.1rem}.date span{color:var(--soft)}
 .go{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin-top:32px}
 .go a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.45;transition:transform .15s,box-shadow .15s}
 .go a+a{background:#fff;color:var(--ink)}
@@ -80,7 +82,8 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
-    <h1>阿燈泰文工具箱<small>查單字、看泰劇學台詞、猜街景，全部免費</small></h1>
+    <p class="date" id="date"></p>
+    <h1>阿燈泰文每日報<small>每天讀一點點泰文：一句台詞、一張街景</small></h1>
     <div class="go">
       <a href="../dict/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span><b>查泰文字典</b><small>輸入泰文或中文都可以</small></span><i aria-hidden="true">↗</i></a>
       <a href="thai-cards-drinks.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="12" height="13" rx="2"/><path d="M8.5 7.5v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg><span><b>看主題單字卡</b><small>在泰國點一杯飲料（PDF）</small></span><i aria-hidden="true">↗</i></a>
@@ -206,7 +209,7 @@ a.tool:hover{border-color:var(--ink)}
 </style>
 <section class="help" id="help"><div class="wrap">
   <h2>需要真人幫忙？</h2>
-  <p>我是阿燈 Win，正職泰文老師，也做口譯和影片。工具解決不了的，直接找我。</p>
+  <p>我是阿燈 Win，正職泰文老師，也做口譯和影片。每天一點點還不夠的話，直接找我。</p>
   <div class="signal">
     <a class="lamp y" href="../#courses"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg></span><strong>想學泰文</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
     <a class="lamp g" href="../#portfolio"><span class="light"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg></span><strong>想拍影片</strong><span>影片拍攝、品牌推廣、藝人專訪</span></a>
@@ -292,6 +295,11 @@ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 // 單字卡的「在字典裡查」：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典
 const lookup=t=>{try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
+
+// 報頭日期（台灣時間）＋泰文星期幾
+const WEEK=[['日','วันอาทิตย์','wān aā thĩd'],['一','วันจันทร์','wān jān'],['二','วันอังคาร','wān āng khaān'],['三','วันพุธ','wān phũd'],['四','วันพฤหัสบดี','wān phã reũ hǎd sǎ bōr: diī'],['五','วันศุกร์','wān sǔk'],['六','วันเสาร์','wān saó']];
+{const d=new Date(Date.now()+288e5),w=WEEK[d.getUTCDay()];
+$('date').innerHTML='<time>'+d.getUTCFullYear()+' 年 '+(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 星期'+w[0]+'</time><b lang="th">'+w[1]+'</b><span>'+w[2]+'</span>';}
 
 // 今日一句：照台灣日期輪流，從 2026-12-24 的第一張開始，一天一張。只開放今天和昨天兩句。新卡片請加在 CARDS 最後面，才不會打亂順序
 const DAY=Math.floor((Date.now()+288e5)/864e5)-20811;
