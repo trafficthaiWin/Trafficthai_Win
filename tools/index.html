@@ -116,14 +116,14 @@ h1 small{display:block;margin-top:10px;font-size:.46em;font-weight:500;letter-sp
 @media(max-width:700px){.line{padding:48px 0 60px}}
 </style>
 <section class="line" id="line"><div class="wrap">
-  <h2>今日一句台詞</h2>
+  <h2 id="lineTitle">今日一句台詞</h2>
   <p class="in" id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
   <p class="in" id="how" hidden>點一個字，看它的意思和用法。</p>
   <div class="sheet" id="sheet" hidden>
     <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
     <div class="say"><div class="cut" id="cut"></div><p class="mean" id="mean"></p><div class="word" id="word" aria-live="polite"></div></div>
   </div>
-  <div class="turn" id="turn" hidden><button type="button" id="prev">上一句</button><span id="pos"></span><button type="button" id="next">下一句</button></div>
+  <div class="turn" id="turn" hidden><button type="button" id="swap">看昨天的台詞</button></div>
 </div></section>
 
 <style>
@@ -192,6 +192,26 @@ const CARDS=[
     ['ชอบ','chòr:b','喜歡','ชอบสีอะไร','chòr:b sií ǎ raī','你喜歡什麼顏色？'],
     ['ใคร','khraī','誰','ใครโทรมา','khraī thoō maā','誰打來的？'],
     ['เป็นพิเศษ','pēn phĩ seěd','特別','วันนี้อร่อยเป็นพิเศษ','wān niĩ ǎ rǒr:y pēn phĩ seěd','今天特別好吃']]},
+  {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:581,to:584,zh:'有沒有一點心動啊？',words:[
+    ['มี','miī','有','มีน้ำไหม','miī nãm maí','有水嗎？'],
+    ['หวั่นไหว','wǎn waí','心動','เขายิ้มให้ ฉันก็หวั่นไหว','khaó yĩm haì chán kòr wǎn waí','他對我笑，我就心動了'],
+    ['บ้าง','baàng','一些','กินผักบ้างนะ','kīn phǎk baàng nã','也吃點菜吧'],
+    ['ป่ะ','pǎ','嗎','ไปด้วยกันป่ะ','paī duà:y kān pǎ','要一起去嗎？','用法提醒：ป่ะ 是朋友聊天的口語。比較正式的時候請用 ไหม。']]},
+  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:735,to:740,zh:'先別灰心',words:[
+    ['อย่าเพิ่ง','yaǎ phèr:ng','先別','อย่าเพิ่งไป','yaǎ phèr:ng paī','先別走'],
+    ['ท้อ','thõr:','灰心','อย่าท้อนะ','yaǎ thõr: nã','別灰心喔']]},
+  {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:435,to:442,zh:'幹嘛擺那種臉啊',words:[
+    ['ทำไม','thām maī','為什麼','ทำไมไม่กินข้าว','thām maī maì kīn khaàw','為什麼不吃飯？'],
+    ['ทำหน้า','thām naà','擺臉色','อย่าทำหน้าแบบนี้','yaǎ thām naà baě:b niĩ','不要擺這種臉'],
+    ['แบบนั้น','baě:b nãn','那樣','ฉันชอบเสื้อแบบนั้น','chán chòr:b seuà: baě:b nãn','我喜歡那種衣服'],
+    ['วะ','wã','啊','อะไรวะ','ǎ raī wã','什麼啦','用法提醒：วะ 是很粗俗的語尾詞，只有很熟的朋友之間才說。平常不用加。']]},
+  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:933,to:937,zh:'我戒了，喝白開水就好',words:[
+    ['กู','kuū','我','กูง่วงแล้ว','kuū nguà:ng laẽ:w','我睏了','用法提醒：กู 很粗俗，只有很熟的朋友之間才說。平常請用 ผม 或 ฉัน。'],
+    ['เลิก','lèr:k','戒掉','เขาเลิกกินกาแฟแล้ว','khaó lèr:k kīn kaā faē: laẽ:w','他戒咖啡了'],
+    ['แล้ว','laẽ:w','了','กินข้าวแล้ว','kīn khaàw laẽ:w','吃過飯了'],
+    ['เอา','aō','要','เอาอันนี้','aō ān niĩ','我要這個'],
+    ['น้ำเปล่า','nãm plaǒ','白開水','ขอน้ำเปล่าหนึ่งขวด','khór: nãm plaǒ neǔng khuǎ:d','請給我一瓶白開水'],
+    ['พอ','phōr:','就好','พอแล้ว ขอบคุณ','phōr: laẽ:w khǒr:b khūn','夠了，謝謝']]},
   {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:124,to:131,zh:'想要這份工作的話，下次不用這麼老實',words:[
     ['ถ้า','thaà','如果','ถ้าว่างโทรมานะ','thaà waàng thoō maā nã','有空的話打給我喔'],
     ['อยากได้','yaǎk daì','想要','อยากได้กระเป๋าใบนี้','yaǎk daì krǎ paó baī niĩ','我想要這個包包'],
@@ -200,11 +220,12 @@ const CARDS=[
     ['ไม่ต้อง','maì tòr:ng','不用','ไม่ต้องรีบ','maì tòr:ng riìb','不用急'],
     ['จริงใจ','jīng jaī','真誠','เขาเป็นคนจริงใจ','khaó pēn khōn jīng jaī','他是很真誠的人'],
     ['ขนาดนี้','khǎ naǎd niĩ','這麼','ทำไมแพงขนาดนี้','thām maī phaē:ng khǎ naǎd niĩ','怎麼這麼貴？']]},
-  {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:435,to:442,zh:'幹嘛擺那種臉啊',words:[
-    ['ทำไม','thām maī','為什麼','ทำไมไม่กินข้าว','thām maī maì kīn khaàw','為什麼不吃飯？'],
-    ['ทำหน้า','thām naà','擺臉色','อย่าทำหน้าแบบนี้','yaǎ thām naà baě:b niĩ','不要擺這種臉'],
-    ['แบบนั้น','baě:b nãn','那樣','ฉันชอบเสื้อแบบนั้น','chán chòr:b seuà: baě:b nãn','我喜歡那種衣服'],
-    ['วะ','wã','啊','อะไรวะ','ǎ raī wã','什麼啦','用法提醒：วะ 是很粗俗的語尾詞，只有很熟的朋友之間才說。平常不用加。']]},
+  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:1061,to:1065,zh:'早就跟你說不要喝那麼多',words:[
+    ['บอก','bǒr:k','說','บอกฉันหน่อย','bǒr:k chán nǒr:y','跟我說一下'],
+    ['แล้ว','laẽ:w','了','ฝนตกแล้ว','fón tǒk laẽ:w','下雨了'],
+    ['อย่า','yaǎ','不要','อย่าลืมนะ','yaǎ leū:m nã','不要忘記喔'],
+    ['กิน','kīn','吃、喝','กินข้าวหรือยัง','kīn khaàw reú: yāng','吃飯了嗎？','用法提醒：กิน 除了吃，口語也可以說喝。這一句說的是喝酒。'],
+    ['เยอะ','yẽr','多','คนเยอะมาก','khōn yẽr maàk','人很多']]},
   {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:496,to:500,zh:'我想要工作，但不想要你給的',words:[
     ['กู','kuū','我','กูไม่รู้','kuū maì ruũ','我不知道','用法提醒：กู 很粗俗，只有很熟的朋友之間才說。平常請用 ผม 或 ฉัน。'],
     ['อยากได้','yaǎk daì','想要','อยากได้รถใหม่','yaǎk daì rõd maǐ','我想要新車'],
@@ -214,27 +235,6 @@ const CARDS=[
     ['อยากได้','yaǎk daì','想要','อยากได้อันไหน','yaǎk daì ān naí','你想要哪一個？'],
     ['จาก','jaǎk','從','ฉันมาจากไต้หวัน','chán maā jaǎk taì wán','我來自台灣'],
     ['มึง','meūng','你','มึงอยู่ไหน','meūng yuǔ naí','你在哪？','用法提醒：มึง 很粗俗，只有很熟的朋友之間才說。平常請用 คุณ 或叫對方的名字。']]},
-  {drama:'เธมโป้ ThamePo Heart That Skips a Beat',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'QQ1gcgbP3cA',from:581,to:584,zh:'有沒有一點心動啊？',words:[
-    ['มี','miī','有','มีน้ำไหม','miī nãm maí','有水嗎？'],
-    ['หวั่นไหว','wǎn waí','心動','เขายิ้มให้ ฉันก็หวั่นไหว','khaó yĩm haì chán kòr wǎn waí','他對我笑，我就心動了'],
-    ['บ้าง','baàng','一些','กินผักบ้างนะ','kīn phǎk baàng nã','也吃點菜吧'],
-    ['ป่ะ','pǎ','嗎','ไปด้วยกันป่ะ','paī duà:y kān pǎ','要一起去嗎？','用法提醒：ป่ะ 是朋友聊天的口語。比較正式的時候請用 ไหม。']]},
-  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:735,to:740,zh:'先別灰心',words:[
-    ['อย่าเพิ่ง','yaǎ phèr:ng','先別','อย่าเพิ่งไป','yaǎ phèr:ng paī','先別走'],
-    ['ท้อ','thõr:','灰心','อย่าท้อนะ','yaǎ thõr: nã','別灰心喔']]},
-  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:933,to:937,zh:'我戒了，喝白開水就好',words:[
-    ['กู','kuū','我','กูง่วงแล้ว','kuū nguà:ng laẽ:w','我睏了','用法提醒：กู 很粗俗，只有很熟的朋友之間才說。平常請用 ผม 或 ฉัน。'],
-    ['เลิก','lèr:k','戒掉','เขาเลิกกินกาแฟแล้ว','khaó lèr:k kīn kaā faē: laẽ:w','他戒咖啡了'],
-    ['แล้ว','laẽ:w','了','กินข้าวแล้ว','kīn khaàw laẽ:w','吃過飯了'],
-    ['เอา','aō','要','เอาอันนี้','aō ān niĩ','我要這個'],
-    ['น้ำเปล่า','nãm plaǒ','白開水','ขอน้ำเปล่าหนึ่งขวด','khór: nãm plaǒ neǔng khuǎ:d','請給我一瓶白開水'],
-    ['พอ','phōr:','就好','พอแล้ว ขอบคุณ','phōr: laẽ:w khǒr:b khūn','夠了，謝謝']]},
-  {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:1061,to:1065,zh:'早就跟你說不要喝那麼多',words:[
-    ['บอก','bǒr:k','說','บอกฉันหน่อย','bǒr:k chán nǒr:y','跟我說一下'],
-    ['แล้ว','laẽ:w','了','ฝนตกแล้ว','fón tǒk laẽ:w','下雨了'],
-    ['อย่า','yaǎ','不要','อย่าลืมนะ','yaǎ leū:m nã','不要忘記喔'],
-    ['กิน','kīn','吃、喝','กินข้าวหรือยัง','kīn khaàw reú: yāng','吃飯了嗎？','用法提醒：กิน 除了吃，口語也可以說喝。這一句說的是喝酒。'],
-    ['เยอะ','yẽr','多','คนเยอะมาก','khōn yẽr maàk','人很多']]},
   {drama:'Last Twilight ภาพนายไม่เคยลืม',ep:'EP.1 [1/4]',channel:'GMMTV OFFICIAL',video:'f7o-8XQtxKQ',from:1493,to:1501,zh:'你一天能賺多少錢？',words:[
     ['คุณ','khūn','你','คุณชื่ออะไร','khūn cheù: ǎ raī','你叫什麼名字？'],
     ['หาเงิน','haá ngēr:n','賺錢','หาเงินไม่ง่าย','haá ngēr:n maì ngaày','賺錢不容易'],
@@ -251,8 +251,10 @@ const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const lookup=t=>{try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
 
-// 今日一句：照日期輪流
-let at=Math.floor((Date.now()+288e5)/864e5)%CARDS.length,pick=0;
+// 今日一句：照台灣日期輪流，從 2026-12-24 的第一張開始，一天一張。只開放今天和昨天兩句。新卡片請加在 CARDS 最後面，才不會打亂順序
+const DAY=Math.floor((Date.now()+288e5)/864e5)-20811;
+const nth=d=>((d%CARDS.length)+CARDS.length)%CARDS.length;
+let back=0,at=nth(DAY),pick=0;
 function word(){
   const w=CARDS[at].words[pick];
   document.querySelectorAll('#cut button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));
@@ -264,14 +266,13 @@ function draw(){
   $('credit').innerHTML='<strong>《'+esc(c.drama)+'》'+esc(c.ep)+'</strong>影片來源：'+esc(c.channel)+'｜'+mmss(c.from)+'–'+mmss(c.to)+(c.video?'<br><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.video+'&t='+c.from+'s">到 YouTube 看原片</a>':'');
   $('cut').innerHTML=c.words.map((w,i)=>'<button type="button" style="--w:'+RAINBOW[i%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></button>').join('');
   $('mean').textContent=c.zh;
-  $('turn').hidden=CARDS.length<2;$('pos').textContent=(at+1)+' / '+CARDS.length;
+  $('turn').hidden=CARDS.length<2;$('lineTitle').textContent=back?'昨日一句台詞':'今日一句台詞';$('swap').textContent=back?'回到今天的台詞':'看昨天的台詞';
   word();
 }
 $('cut').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=[...$('cut').children].indexOf(b);word();}});
 $('v').addEventListener('click',e=>{if(!e.target.closest('#play'))return;const c=CARDS[at];
   $('v').innerHTML='<iframe title="《'+esc(c.drama)+'》'+esc(c.ep)+'" src="https://www.youtube.com/embed/'+c.video+'?start='+c.from+'&end='+c.to+'&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';});
-const go=d=>{at=(at+d+CARDS.length)%CARDS.length;draw();};
-$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+$('swap').addEventListener('click',()=>{back=back?0:1;at=nth(DAY-back);draw();});
 
 // 發音：裝置內建的泰文語音
 const synth=window.speechSynthesis;
