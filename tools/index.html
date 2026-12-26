@@ -129,6 +129,8 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 /* 二版：街景題 */
 .street{padding:20px 0 0}
 .street h2{font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em}
+.slim{display:none}
+@media(max-width:900px){.wide{display:none}.slim{display:inline}}
 .street h2+p{margin-top:2px;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:1.05rem}
 .scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:22px 0 26px}
 .shot{padding-right:26px;border-right:1px solid var(--line)}
@@ -152,6 +154,21 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 .ans .mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
 .ans .where{margin-top:6px;color:var(--soft)}
 @media(max-width:900px){.scene{grid-template-columns:1fr;padding-top:18px}.shot{padding:0;border:0}.scene .say{padding:18px 0 0}.ans{padding:12px 14px 16px}}
+
+/* 街景題 PDF 預覽：先看，再自己按下載 */
+#view{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#3a393d;color:#fff}
+#view[open]{display:grid;grid-template-rows:auto 1fr}
+#view::backdrop{background:#3a393d}
+#view header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--ink)}
+#view h2{flex:1;min-width:0;font-size:1.1rem;font-weight:700;line-height:1.4}
+#view header :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #fff;background:none;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+#view header a{background:#fff;color:var(--ink)}
+#view header :focus-visible{outline:3px solid #ffc93f;outline-offset:2px}
+#pages{overflow:auto;overscroll-behavior:contain;padding:20px 16px 40px}
+#pages figure{max-width:min(720px,100%);margin:0 auto 26px}
+#pages img{display:block;width:100%;height:auto;background:#ebe9e3;box-shadow:0 2px 14px rgba(0,0,0,.45)}
+#pages figcaption{padding-top:8px;text-align:center;font-size:.92rem}
+@media(max-width:600px){#view header{padding:8px 10px;gap:8px}#view h2{font-size:1rem}#view header :is(a,button){padding:0 13px}#pages{padding:12px 10px 30px}}
 
 /* 分類廣告 */
 .ads{padding-top:18px}
@@ -213,18 +230,18 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 <section id="line" aria-labelledby="lineTitle">
   <p id="soon">第一批準備中。每張卡會把一句泰劇台詞拆成單字，附上拼音、意思、例句，還有影片出處和秒數。</p>
   <div class="lead say" id="sheet" hidden>
-    <div class="head"><h2 id="lineTitle">今日一句台詞</h2><p class="mean" id="mean"></p></div>
+    <div class="head"><h2 id="lineTitle">今日頭條台詞</h2><p class="mean" id="mean"></p></div>
     <div class="film"><div class="v" id="v"></div><p class="credit" id="credit"></p></div>
     <div class="top"><div class="cut" id="cut"></div><div class="whole"><button type="button" id="whole" data-say="">聽整句</button><p class="how" id="how" hidden>點一個字，看它的意思和用法。</p></div></div>
     <div class="word" id="word" aria-live="polite"></div>
   </div>
-  <div class="turn" id="turn" hidden><button type="button" id="swap">看昨天的台詞</button></div>
+  <div class="turn" id="turn" hidden><button type="button" id="swap">看昨日頭條</button></div>
 </section>
 <div class="rule"></div>
 
 <section class="street" id="street" aria-labelledby="streetTitle">
   <h2 id="streetTitle">今日街景題</h2>
-  <p>真的在泰國拍到的泰文。先猜猜看，再把報紙撕開看答案。</p>
+  <p>先自己想想看這個字是什麼意思，再撕開<span class="wide">右邊</span><span class="slim">下方</span>的報紙查看解答，一天練習一點點，每天都比昨天更進步！</p>
   <div class="scene">
     <div class="shot"><div class="pic" id="pic"></div><p class="credit" id="photoBy"></p></div>
     <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
@@ -234,7 +251,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 <div class="rule"></div>
 
 <section class="ads" id="help" aria-labelledby="adsTitle">
-  <header><h2 id="adsTitle">分類廣告</h2><p>我是阿燈 Win，正職泰文老師，也做口譯和影片。每天一點點還不夠的話，直接找我。</p></header>
+  <header><h2 id="adsTitle">分類廣告</h2><p>我是阿燈 Win，正職泰文老師，也做口譯和影片。除了每日一點泰文，還想了解更多，歡迎根據需求點選下方按鈕了解更多</p></header>
   <div class="boxes">
     <a href="../#courses" style="--c:#f2b92e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4-3-9-4-16-4v27c7 0 12 1 16 4 4-3 9-4 16-4V9c-7 0-12 1-16 4zM24 13v27"/></svg><strong>想學泰文</strong><span>一對一、小班制，從零基礎到全泰文會話</span></a>
     <a href="../#portfolio" style="--c:#7fc4a5"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="25" height="22" rx="4"/><path d="M31 21.5l11-6v17l-11-6z"/></svg><strong>想拍影片</strong><span>品牌、旅遊與電影推廣，泰文或英文藝人專訪</span></a>
@@ -242,6 +259,11 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
   </div>
 </section>
 </main>
+
+<dialog id="view" aria-labelledby="viewTitle">
+  <header><h2 id="viewTitle"></h2><a id="getPdf">下載 PDF</a><button type="button" id="viewX">關閉</button></header>
+  <div id="pages" tabindex="0" aria-label="街景題預覽"></div>
+</dialog>
 
 <footer class="foot"><div class="rule"></div>
   <p>台詞單字卡的影片由 YouTube 播放，影片與台詞的權利屬於原權利人，每張卡都標明出處。街景題的照片都是開放授權，有縮小或裁切，每張都標明作者、來源和授權。權利人如需調整或下架，請<a href="../#contact">聯絡我</a>。</p>
@@ -318,7 +340,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
-// 單字卡的「在字典裡查」：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典
+// 單字卡的「在字典裡查」：字典頁會讀上次輸入的內容，所以先存好再開過去，不用改字典。街景題的「說泰解字看更多」用 ?all= 帶整句過去，字典會把每個字和例句都打開
 const lookup=t=>{try{localStorage.setItem('ttstu-draft',t);}catch{}location.href='../dict/';};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();lookup(b.dataset.q);}});
 
@@ -344,7 +366,7 @@ function draw(){
   $('credit').innerHTML='<strong>《'+esc(c.drama)+'》'+esc(c.ep)+'</strong>影片來源：'+esc(c.channel)+'｜'+mmss(c.from)+'–'+mmss(c.to)+(c.video?'<br><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.video+'&t='+c.from+'s">到 YouTube 看原片</a>':'');
   $('cut').innerHTML=c.words.map((w,i)=>'<button type="button" style="--w:'+RAINBOW[i%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></button>').join('');
   $('mean').textContent=c.zh;$('mean').classList.toggle('big',c.zh.length<9);$('cut').classList.toggle('long',c.words.length>5);$('whole').dataset.say=c.words.map(w=>w[0]).join('');
-  $('turn').hidden=CARDS.length<2;$('lineTitle').textContent=back?'昨日一句台詞':'今日一句台詞';$('swap').textContent=back?'回到今天的台詞':'看昨天的台詞';
+  $('turn').hidden=CARDS.length<2;$('lineTitle').textContent=back?'昨日頭條台詞':'今日頭條台詞';$('swap').textContent=back?'回到今日頭條':'看昨日頭條';
   word();
 }
 $('cut').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=[...$('cut').children].indexOf(b);word();}});
@@ -416,7 +438,7 @@ function street(){
   p.innerHTML='<img src="'+q.img+'" width="'+q.w+'" height="'+q.h+'" loading="lazy" alt="泰國街景照片，上面寫著 '+esc(q.th)+'">'+(q.hide||[]).map((h,i)=>note(h[4]!=null?h[4]:i?'':'撕開','left:'+h[0]+'%;top:'+h[1]+'%;width:'+h[2]+'%;height:'+h[3]+'%'+(h[5]!=null?';--tilt:'+h[5]+'deg':''))).join('');
   $('photoBy').innerHTML='照片：'+esc(q.by)+'｜'+esc(q.src)+'｜<a target="_blank" rel="noopener license" href="'+q.licUrl+'">'+esc(q.lic)+'</a>'+(q.cut?'（有裁切）':'')+'<br><a target="_blank" rel="noopener" href="'+q.url+'">看照片來源</a>';
   $('ask').textContent=q.ask||'這上面寫什麼？';
-  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="where">'+esc(q.where)+'</p><p class="use"><b>補充：</b>'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/" data-q="'+esc(q.th)+'">在字典裡查</a></div></div>'+note('撕開看答案');
+  $('ans').innerHTML='<div inert><div class="cut">'+q.words.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(q.zh)+'</p><p class="where">'+esc(q.where)+'</p><p class="use"><b>補充：</b>'+thai(q.note)+'</p><div class="acts"><button type="button" data-say="'+esc(q.th)+'">聽發音</button><a href="../dict/?all='+encodeURIComponent(q.th)+'">說泰解字看更多</a></div></div>'+note('撕開看答案');
   stick();
 }
 $('street').addEventListener('click',e=>{const b=e.target.closest('.note button');if(!b)return;
@@ -424,8 +446,13 @@ $('street').addEventListener('click',e=>{const b=e.target.closest('.note button'
   if(a)peel(b.parentElement);else $('pic').querySelectorAll('.note:not([data-go])').forEach((n,i)=>{n.dataset.go=1;setTimeout(peel,i*140,n);});});
 $('streetSwap').addEventListener('click',()=>{sback=sback?0:1;street();});
 street();
-// 每題一份 PDF（第 1 頁題目、第 2 頁解答），檔名跟照片相同，放在 pdf/
-{const n=STREET[((SDAY%STREET.length)+STREET.length)%STREET.length].img.slice(7,-5),t=new Date(Date.now()+288e5).toISOString();$('dayPdf').href='pdf/'+n+'.pdf';$('dayPdf').download='阿燈泰文街景題_'+t.slice(5,7)+t.slice(8,10)+'.pdf';}
+// 每題一份 PDF（第 1 頁題目、第 2 頁解答），檔名跟照片相同，放在 pdf/；-1.webp、-2.webp 是兩頁的預覽圖。先開預覽，按「下載 PDF」才下載
+{const n='pdf/'+STREET[((SDAY%STREET.length)+STREET.length)%STREET.length].img.slice(7,-5),t=new Date(Date.now()+288e5),m=t.getUTCMonth()+1,d=t.getUTCDate(),v=$('view');
+$('dayPdf').href=$('getPdf').href=n+'.pdf';$('getPdf').download='阿燈泰文街景題_'+String(m*100+d).padStart(4,'0')+'.pdf';$('viewTitle').textContent=m+'/'+d+' 街景題';
+if(v.showModal){$('dayPdf').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  if(!$('pages').innerHTML)$('pages').innerHTML=['題目','解答'].map((x,i)=>'<figure><img src="'+n+'-'+(i+1)+'.webp" width="1080" height="1350" alt="街景題'+x+'"><figcaption>第 '+(i+1)+' 頁，共 2 頁｜'+x+'</figcaption></figure>').join('');
+  document.documentElement.style.overflow='hidden';v.showModal();$('pages').scrollTop=0;});
+$('viewX').addEventListener('click',()=>v.close());v.addEventListener('close',()=>{document.documentElement.style.overflow='';});}}
 
 // 發音：裝置內建的泰文語音
 const synth=window.speechSynthesis;

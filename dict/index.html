@@ -270,7 +270,7 @@ async function ask(path,text,signal){
   cache.set(key,j);return j;
 }
 function state(msg,retry){const s=$('#state');s.hidden=!msg;s.textContent=msg||'';if(retry){const b=document.createElement('button');b.textContent='再試一次';b.onclick=()=>run();s.append(b);}}
-let lines=[],cards=[],ctl=null;
+let lines=[],cards=[],ctl=null,openAll=false;
 const show=on=>{$('#res').hidden=!on;$('#dh').hidden=!on;$('#cards').hidden=!on;};
 const wait=on=>{$('#res').classList.toggle('wait',on);$('#cards').classList.toggle('wait',on);$('#cards').setAttribute('aria-busy',on);};
 async function run(){
@@ -282,7 +282,7 @@ async function run(){
   if(t.length>200){show(false);state('一次最多查 200 個字，請分段查。');return;}
   const c=ctl=new AbortController(),slow=setTimeout(()=>{if(ctl===c)state('查詢中…');},400);
   wait(true);
-  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');(d.zh?drawZh:draw)(d);}}
+  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');(d.zh?drawZh:draw)(d);if(openAll){openAll=false;$('#res .all')?.click();document.querySelectorAll('#cards details').forEach(x=>{x.open=true;});}}}
   catch(e){if(e.name!=='AbortError'&&ctl===c){show(false);state(e.message,true);}}
   finally{clearTimeout(slow);if(ctl===c)wait(false);}
 }
@@ -342,12 +342,15 @@ document.addEventListener('click',e=>{
 const src=$('#src');
 const fit=()=>{src.style.height='auto';src.style.height=src.scrollHeight+4+'px';};
 let timer;
-const later=()=>{fit();clearTimeout(timer);timer=setTimeout(run,600);};
+const later=()=>{openAll=false;fit();clearTimeout(timer);timer=setTimeout(run,600);};
 src.addEventListener('input',e=>{if(e.isComposing){fit();clearTimeout(timer);}else later();}); // 注音選字中先不查
 src.addEventListener('compositionend',later);
 src.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(timer);run();}});
 $('#clear').addEventListener('click',()=>{clearTimeout(timer);src.value='';fit();run();src.focus();});
-src.value=store.get('ttstu-draft')||'ตลาดกลางคืนคนเยอะมาก';
+// 泰悟時報的街景題會用 ?all=整句 開過來：先填好，查到後把每個字的字卡和例句都打開。只做一次，之後照平常的樣子
+const given=(new URLSearchParams(location.search).get('all')||'').slice(0,200);
+if(given){openAll=true;history.replaceState(null,'',location.pathname);}
+src.value=given||store.get('ttstu-draft')||'ตลาดกลางคืนคนเยอะมาก';
 fit();run();document.fonts?.ready.then(fit);
 }
 </script>
