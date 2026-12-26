@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貼街景題｜阿燈</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="貼街景題">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light;--ink:#1d1c1f;--soft:#4b4a4c;--news:#ebe9e3}
+*{box-sizing:border-box;margin:0}
+body{background:#c9c6bf;color:var(--ink);font:500 17px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;min-height:100vh;margin:auto;background:var(--news);padding:18px 18px calc(28px + env(safe-area-inset-bottom))}
+.day{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;border-bottom:4px double var(--ink);padding-bottom:12px}
+h1{font-size:1.5rem;line-height:1.35;font-weight:900}.day p{font-size:.95rem;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--ink);min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid #1a61ab;outline-offset:3px}button:disabled{opacity:.3;cursor:default}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 0}.tabs button{font-weight:900;font-size:1.1rem}.tabs button+button{border-left:0}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.go{display:grid;gap:10px}.go .main{background:#3fb282;border-color:#3fb282;color:#0c2118;font-size:1.25rem;font-weight:900;min-height:60px}
+.go div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+#msg{min-height:1.7em;margin:10px 0;text-align:center;font-weight:700}
+#pic{display:block;width:100%;aspect-ratio:4/5;border:1px solid var(--ink);background:#fff}
+#none{padding:60px 20px;text-align:center;border:1px dashed var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="day"><button type="button" id="prev" aria-label="前一天">←</button><div><h1 id="date"></h1><p id="rel"></p></div><button type="button" id="next" aria-label="後一天">→</button></div>
+<div class="tabs"><button type="button" id="q">題目</button><button type="button" id="a">解答</button></div>
+<div class="go"><button type="button" class="main" id="main" disabled>準備圖片中</button><div><button type="button" id="copy">複製圖片</button><button type="button" id="save">存成檔案</button></div></div>
+<p id="msg" role="status"></p>
+<img id="pic" alt=""><p id="none" hidden>這天的圖還沒做好。<br>新的圖每週一早上會放上來。</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),D=864e5,tw=()=>new Date(Date.now()+288e5),t0=tw(),day0=Math.floor(t0/D);
+// 台灣時間 17:30 以後先開解答，其他時間先開題目；?a 或 ?q 可以指定
+let off=0,kind=location.search.includes('a')?'a':location.search.includes('q')?'q':t0.getUTCHours()*60+t0.getUTCMinutes()>=1050?'a':'q',file=null,png=null,run=0;
+const phone=matchMedia('(pointer:coarse)').matches,canShare=f=>{try{return!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+const say=t=>$('msg').textContent=t;
+async function show(){
+  const n=++run,d=new Date((day0+off)*D),m=d.toISOString().slice(5,10).replace('-',''),name=kind=='q'?'題目':'解答';
+  $('date').textContent=(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日 星期'+'日一二三四五六'[d.getUTCDay()];
+  $('rel').textContent=off==0?'今天':off==1?'明天的，先別貼':off==-1?'昨天':off>0?off+' 天後的，先別貼':-off+' 天前';
+  $('q').setAttribute('aria-pressed',kind=='q');$('a').setAttribute('aria-pressed',kind=='a');
+  $('prev').disabled=off<=-7;$('next').disabled=off>=9;say('');file=png=null;
+  for(const b of['main','copy','save'])$(b).disabled=true;$('main').textContent='準備圖片中';
+  try{
+    const r=await fetch(m+'-'+kind+'.jpg');if(!r.ok)throw 0;const b=await r.blob();if(!b.type.startsWith('image/'))throw 0;if(n!=run)return;
+    const f=new File([b],m+' '+name+'.jpg',{type:'image/jpeg'}),u=URL.createObjectURL(b),i=$('pic');
+    i.src=u;await i.decode();if(n!=run)return;
+    const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);
+    const p=await new Promise(ok=>c.toBlob(ok,'image/png'));if(n!=run)return;
+    file=f;png=p;i.alt=$('date').textContent+'的'+name;i.hidden=false;$('none').hidden=true;
+    for(const b of['main','copy','save'])$(b).disabled=false;
+    const s=phone&&canShare(f);$('main').textContent=s?'傳'+name+'到 LINE':'複製'+name+'圖片';$('main').dataset.do=s?'share':'copy';$('copy').hidden=!s;
+  }catch(e){if(n!=run)return;$('pic').hidden=true;$('none').hidden=false;$('main').textContent='這天沒有圖';}
+}
+async function copy(){
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);say('複製好了，到 LINE 群組貼上就可以');}
+  catch(e){say('這個瀏覽器不能複製，請按「存成檔案」');}
+}
+$('main').onclick=async()=>{
+  if($('main').dataset.do!='share')return copy();
+  try{await navigator.share({files:[file]});say('');}catch(e){if(e.name!='AbortError')say('傳不出去，請改按「複製圖片」');}
+};
+$('copy').onclick=copy;
+$('save').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(file);l.download=file.name;l.click();};
+$('q').onclick=()=>{kind='q';show();};$('a').onclick=()=>{kind='a';show();};
+$('prev').onclick=()=>{off--;show();};$('next').onclick=()=>{off++;show();};
+// 分頁一直開著，隔天回來時自動換成當天
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Math.floor(tw()/D)!=day0)location.reload();});
+show();
+</script>
+</body>
+</html>
