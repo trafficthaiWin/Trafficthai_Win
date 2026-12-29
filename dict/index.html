@@ -141,7 +141,15 @@ button.w:hover{background:var(--tint)}
 .msg{margin:0;font-size:15px}
 .tip{border:2px solid var(--t2);border-radius:12px;padding:10px 14px;margin:0;background:var(--card)}
 .tip:empty{display:none}
+.tones{align-items:center}
+.slow{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:none;color:var(--py);font-size:15px;cursor:pointer}
+.slow[aria-pressed=true]{border-color:var(--py);background:var(--tint)}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--mute);font-size:15px}
+.try[hidden]{display:none}
+.try button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--py);font-size:17px;cursor:pointer}
+.try button:hover,.slow:hover{background:var(--tint)}
 </style>
+  <div class="try" id="try" hidden><span>試試看</span><button>好吃</button><button lang="th">สนุก</button><button lang="th">วันนี้คุณจะไปไหน</button></div>
   <p class="box" id="state" role="status" hidden></p>
   <section class="box" id="res" aria-label="拼音" hidden></section>
   <p class="tip" id="tip" role="status"></p>
@@ -176,6 +184,7 @@ details .ex{margin-top:0}details .ex+.ex{margin-top:14px}
 .ask-t:hover{background:var(--tint)}
 .c .err{margin:-4px 0 -12px}
 .cards.one{grid-template-columns:minmax(0,1fr)}
+.cards .note{grid-column:1/-1}
 .low{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mute)}
 .low .err{margin:0;margin-inline-start:auto}
 details{margin-bottom:-8px}
@@ -211,7 +220,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k
 // 發音：用裝置內建的泰文語音，優先選女聲
 const ICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const synth=window.speechSynthesis;
-let voices=[],speaking=null;
+let voices=[],speaking=null,slow=store.get('ttstu-slow')==='1';
 const loadVoices=()=>{try{voices=synth.getVoices()||[];}catch{voices=[];}};
 if(synth){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices);}
 const score=v=>(/premwadee|achara|kanya|narisa/i.test(v.name)?4:0)+(/enhanced|premium|natural/i.test(v.name)?1:0)-(/niwat|pattara/i.test(v.name)?2:0);
@@ -252,7 +261,7 @@ function say(text,btn){
       s.timer=setTimeout(()=>play(n+1),250);
     };
     s.us=parts.map((p,i)=>{
-      const u=new SpeechSynthesisUtterance(p);u.lang='th-TH';if(v)u.voice=v;u.rate=.9;
+      const u=new SpeechSynthesisUtterance(p);u.lang='th-TH';if(v)u.voice=v;u.rate=slow?.6:.9;
       u.onstart=()=>{if(over)return;started=true;clearTimeout(s.timer);};
       u.onerror=e=>{if(over||speaking!==s)return;const c=e.error||'';if(/not-allowed/.test(c))return fail('silent');if(!started)retry();else if(!/interrupted|canceled/.test(c))fail('silent');};
       if(i===parts.length-1)u.onend=()=>{if(over||speaking!==s)return;if(Date.now()-t0<150)retry();else{over=true;ttsStop();}};
@@ -272,7 +281,7 @@ function say(text,btn){
 const TONE={'\u0304':1,'\u030c':2,'\u0300':3,'\u0303':4,'\u0301':5};
 const toneOf=s=>{for(const c of s.normalize('NFD'))if(TONE[c])return TONE[c];return 0;};
 const pyHtml=py=>py.split(' ').map(s=>'<span class="s'+toneOf(s)+'">'+esc(s)+'</span>').join(' ');
-const LEGEND='<p class="tones" aria-label="聲調顏色"><span class="s1">ā 一聲</span><span class="s2">ǎ 二聲</span><span class="s3">à 三聲</span><span class="s4">ã 四聲</span><span class="s5">á 五聲</span></p>';
+const legend=()=>'<div class="tones" role="group" aria-label="聲調顏色和發音速度"><span class="s1">ā 一聲</span><span class="s2">ǎ 二聲</span><span class="s3">à 三聲</span><span class="s4">ã 四聲</span><span class="s5">á 五聲</span><button class="slow" aria-pressed="'+slow+'">慢速發音</button></div>';
 const sayBtn=(t,label)=>'<button class="ic" data-say="'+esc(t)+'" aria-label="'+esc(label)+'" title="聽發音">'+ICON+'</button>';
 const example=(c,key)=>{
   let t='',s=c[0]; // 標出這個字；句型的前後兩部分都標
@@ -312,7 +321,7 @@ const wait=on=>{$('#res').classList.toggle('wait',on);$('#cards').classList.togg
 async function run(){
   ttsStop();tell('');ctl?.abort();
   const t=src.value.trim();store.set('ttstu-draft',src.value);
-  $('#clear').hidden=!src.value;
+  $('#clear').hidden=!src.value;$('#try').hidden=!!t;
   if(!t||/^[\u3105-\u312fˊˇˋ˙\s]+$/.test(t)){show(false);state('');return;} // 空白，或注音還沒選字
   if(!/[ก-ฮ]|\p{Script=Han}/u.test(t)){show(false);state('請輸入泰文或中文，例如 อร่อย 或 好吃。');return;}
   if(t.length>200){show(false);state('一次最多查 200 個字，請分段查。');return;}
@@ -326,12 +335,27 @@ async function run(){
 function drawZh(d){
   show(true);$('#res').hidden=true;$('#cards').className='cards';
   const q='「'+esc(d.q.replace(/\s+/g,' '))+'」';
-  $('#dh').innerHTML=!d.cards.length?'還沒收錄'+q:d.parts?'找不到'+q+'，先看看裡面的詞':q+'的泰文';
-  $('#cards').innerHTML=d.cards.map(c=>card(c)).join('')+(d.cards.length&&!d.parts?'':'<article class="c"><p class="zh none">想知道'+q+'的泰文怎麼說嗎？</p>'+askTeacher(d.q.slice(0,40))+'</article>')+(d.cards.length?LEGEND:'');
+  const talk=d.parts&&(/[你妳您我他她們嗎呢吧啊？?！!，,。]|了$/.test(d.q)||d.q.length>8); // 整句話：表單不收句子，所以不顯示「請老師收錄」
+  $('#dh').innerHTML=talk&&d.cards.length?q+'裡的單字':!d.cards.length?'還沒收錄'+q:d.parts?'找不到'+q+'，先看看裡面的詞':q+'的泰文';
+  $('#cards').innerHTML=(talk&&d.cards.length?'<p class="msg note">這裡只列出單字。泰文的語序和用字跟中文不同，照順序接起來不一定是正確的句子。</p>':'')+d.cards.map(c=>card(c)).join('')+(talk?(d.cards.length?'':'<article class="c"><p class="zh none">這裡查不到整句話，換成單字試試看。</p></article>'):d.cards.length&&!d.parts?'':'<article class="c"><p class="zh none">想知道'+q+'的泰文怎麼說嗎？</p>'+askTeacher(d.q.slice(0,40))+'</article>')+(d.cards.length?legend():'');
 }
 // 小箭頭：提示可以點，浮在第一個字上面。點過任何一個字，這台裝置以後就不再出現
 const TAP='<svg class="finger" viewBox="0 0 26 30" aria-hidden="true"><path d="M9 2h8v13h7L13 28 2 15h7z"/></svg>';
 const untap=()=>{const f=$('.finger');if(f){f.closest('.words').classList.remove('tap');f.remove();}};
+// 量詞的中文要看前面的名詞：เสื้อสองตัว 是「件」，แมวสองตัว 是「隻」。看不出來時幾個都列
+const CLF={
+  'ตัว':['隻／件／張',[/เสื้อ|กางเกง|กระโปรง|ชุด/,'件'],[/โต๊ะ|เก้าอี้/,'張'],[/หมา|แมว|นก|ปลา|ไก่|หมู|วัว|ควาย|ช้าง|ม้า|ลิง|เสือ|กระต่าย|งู|หนู|เต่า|กุ้ง|สัตว์/,'隻']],
+  'ใบ':['個／張',[/ตั๋ว|บัตร|ใบ/,'張'],[/กระเป๋า|แก้ว|จาน|หมวก|กล่อง|หม้อ|ถุง|ไข่/,'個']],
+  'คัน':['輛／把',[/ร่ม|ช้อน|ส้อม/,'把'],[/รถ|มอเตอร์ไซค์|จักรยาน|แท็กซี่/,'輛']],
+  'เล่ม':['本／把',[/มีด/,'把'],[/หนังสือ|สมุด|นิยาย|นิตยสาร|พจนานุกรม/,'本']]
+};
+const COUNT=/^(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|.*สิบ.*|.*ร้อย|.*พัน|หลาย|กี่|ทุก|แต่ละ|บาง|อีก|[0-9๐-๙]+)$/;
+function clf(ws,i){
+  const c=CLF[ws[i].th];
+  if(!c||!(COUNT.test(ws[i-1]?.th||'')||/^(นี้|นั้น|โน้น|ไหน|ละ|เดียว|แรก)$/.test(ws[i+1]?.th||'')))return '';
+  for(let k=i-1;k>=0;k--)for(const [re,zh] of c.slice(1))if(re.test(ws[k].th))return zh;
+  return c[0];
+}
 function draw(d){
   show(true);$('#dh').textContent='單字';
   lines=d.lines.map(l=>l.raw);cards=d.cards;
@@ -342,19 +366,19 @@ function draw(d){
   $('#res').innerHTML=(many?'<p class="hint">點一個字，看意思和例句</p>':'')+d.lines.map((l,li)=>{const multi=l.w.filter(w=>!w.o).length>1;return '<div class="line"><div class="words">'+l.w.map((w,wi)=>{
     if(w.o)return '<span class="w other"><b>'+esc(w.th)+'</b></span>';
     if(w.flag)flag=true;
-    const g=multi&&!w.r?(w.th==='เลย'&&/^มาก/.test(l.w[wi-1]?.th)?'強調':w.g||''):'';if(g)pairs=true; // มากๆเลย 的 เลย 是加強語氣，不是「馬上」
+    const g=multi&&!w.r?(w.th==='เลย'&&/^มาก/.test(l.w[wi-1]?.th)?'強調':clf(l.w,wi)||w.g||''):'';if(g)pairs=true; // มากๆเลย 的 เลย 是加強語氣，不是「馬上」
     const tap=many&&!li&&!wi&&at.has(w.th)&&!store.get('ttstu-tapped');
     const act=many&&at.has(w.th)?'data-pick="'+at.get(w.th)+'" aria-expanded="false" title="看意思和例句"':'data-say="'+esc(w.say||w.th)+'" title="聽發音"';
     return '<button class="w'+(w.flag?' flag':'')+'" '+act+'>'+(tap?TAP:'')+'<b lang="th">'+esc(w.th)+'</b><span>'+pyHtml(w.py)+'</span>'+(g?'<small>'+esc(g)+'</small>':'')+'</button>';
   }).join('')+'</div>'+(li===d.lines.length-1&&pats.length?'<div class="pats">句型'+pats.map(([c,i])=>'<button lang="th" data-pick="'+i+'" aria-expanded="false">'+esc(c.th)+'</button>').join('')+'</div>':'')+
-    '<div class="foot">'+(/[ก-ฮ]/.test(l.raw)?'<div class="acts"><button class="play" data-line="'+li+'">'+ICON+'<span data-label>聽發音</span></button>'+(many&&li===d.lines.length-1?'<button class="all" aria-expanded="false">看全部字卡</button>':'')+report(l.raw)+'</div>':'')+(li===d.lines.length-1?LEGEND:'')+'</div></div>';}).join('')+
+    '<div class="foot">'+(/[ก-ฮ]/.test(l.raw)?'<div class="acts"><button class="play" data-line="'+li+'">'+ICON+'<span data-label>聽發音</span></button>'+(many&&li===d.lines.length-1?'<button class="all" aria-expanded="false">看全部字卡</button>':'')+report(l.raw)+'</div>':'')+(li===d.lines.length-1?legend():'')+'</div></div>';}).join('')+
     (pairs?'<p class="msg" style="margin-top:12px">中文是逐字對照（每個字列一個意思），不是整句翻譯。</p>':'')+
     (flag?'<p class="msg" style="margin-top:12px">虛線框的拼音是推算的，不一定正確。</p>':'');
   $('.finger')?.closest('.words').classList.add('tap');
   // 只查一個字時，字卡本身就有全部資訊，不重複顯示
   const one=n===1;
   $('#res').hidden=one;$('#dh').hidden=one||many;$('#cards').className='cards';
-  $('#cards').innerHTML=many?'':cards.map(w=>card(w,!!w.ex)).join('')+(one?LEGEND+(flag?'<p class="msg">這個字的拼音是推算的，不一定正確。</p>':''):'');
+  $('#cards').innerHTML=many?'':cards.map(w=>card(w,!!w.ex)).join('')+(one?legend()+(flag?'<p class="msg">這個字的拼音是推算的，不一定正確。</p>':''):'');
 }
 function pick(btn){ // 點字展開字卡，再點一次收起來
   ttsStop();untap();
@@ -377,6 +401,7 @@ document.addEventListener('toggle',async e=>{
 },true);
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pick],.all');if(p){if(e.isTrusted&&p.matches('[data-pick]'))store.set('ttstu-tapped','1');return pick(p);}
+  if(e.target.closest('.slow')){ttsStop();slow=!slow;store.set('ttstu-slow',slow?'1':'');document.querySelectorAll('.slow').forEach(b=>b.setAttribute('aria-pressed',slow));return;}
   const b=e.target.closest('[data-say],[data-line]');if(!b)return;
   say(b.dataset.line?lines[+b.dataset.line]:b.dataset.say,b);
 });
@@ -387,6 +412,7 @@ const later=()=>{openAll=false;fit();clearTimeout(timer);timer=setTimeout(run,60
 src.addEventListener('input',e=>{if(e.isComposing){fit();clearTimeout(timer);}else later();}); // 注音選字中先不查
 src.addEventListener('compositionend',later);
 src.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(timer);run();}});
+$('#try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(timer);src.value=b.textContent;fit();run();});
 $('#clear').addEventListener('click',()=>{clearTimeout(timer);src.value='';fit();run();src.focus();});
 // 泰悟時報的街景題會用 ?all=整句 開過來：先填好，查到後把每個字的字卡和例句都打開。只做一次，之後照平常的樣子
 const given=(new URLSearchParams(location.search).get('all')||'').slice(0,200);
