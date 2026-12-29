@@ -36,23 +36,54 @@ button,textarea{font:inherit;color:inherit}
 /* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 這一段要一樣，只有第一行的顏色（底、字、目前頁的字、沒亮的燈、亮燈的光圈）和插畫的選擇器不同 */
 .lampnav{--nb:light-dark(#fff6dc,#1a2247);--nt:light-dark(#4a4f6b,#c9cee0);--nc:light-dark(#1a2247,#fff);--ni:light-dark(#ddd3b6,#4b547f);--nr:0 0 0 1.5px light-dark(#1a2247,transparent),0 0 0 5px light-dark(rgba(255,201,60,.4),rgba(255,255,255,.14))}
 @view-transition{navigation:auto}
-.lampnav{view-transition-name:lampnav;position:relative;z-index:30;display:flex;justify-content:center;background:var(--nb);font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.lampnav a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 clamp(12px,4.4vw,22px);color:var(--nt);text-decoration:none;white-space:nowrap}
-.lampnav i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ni);transition:background .25s}
+.lampnav{--w:min(960px,100%);--at:0;view-transition-name:lampnav;position:relative;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);height:62px;padding-inline:calc((100% - var(--w))/2);background:var(--nb);font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+/* 馬路的虛線 */
+.lampnav::before{content:"";position:absolute;inset:auto 0 9px;height:3px;background:repeating-linear-gradient(90deg,var(--nt) 0 20px,transparent 20px 38px);opacity:.38}
+.lampnav a{position:relative;display:flex;align-items:center;gap:9px;padding:0 0 13px 74px;color:var(--nt);text-decoration:none;white-space:nowrap}
+.lampnav a i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--ni);transition:background .25s}
 /* 目前頁用描邊加粗，不改字寬，換頁時字才不會左右晃 */
 .lampnav a[aria-current]{color:var(--nc);-webkit-text-stroke:.45px currentColor}
 .lampnav a[aria-current] i{background:var(--k);box-shadow:var(--nr)}
 .lampnav a:focus-visible{outline:3px solid var(--nc);outline-offset:-4px}
-@media(hover:hover){.lampnav a:hover{color:var(--nc)}.lampnav a:hover i{background:var(--k)}}
+/* 名字右邊的白話說明：目前頁一直顯示，其他頁滑過去才出現；放不下的寬度就不顯示 */
+.lampnav small{margin-left:3px;font-size:13.5px;-webkit-text-stroke:0;color:var(--nt);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.lampnav a[aria-current] small,.lampnav a:focus-visible small{opacity:1;transform:none}
+@media(hover:hover){.lampnav a:hover{color:var(--nc)}.lampnav a:hover i{background:var(--k)}.lampnav a:hover small{opacity:1;transform:none}}
+@media(max-width:900px){.lampnav{--w:min(660px,100%)}.lampnav small{display:none}}
+/* 會走路的阿燈：--at 是第幾站（0、1、2） */
+.walker{view-transition-name:walker;position:absolute;left:calc((100% - var(--w))/2 + var(--w)/3*var(--at) + 10px);bottom:4px;width:54px;pointer-events:none;transition:left .7s cubic-bezier(.45,.05,.4,1)}
+.walker img{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.walker.walk img{animation:waddle .23s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
+@media(max-width:600px){.lampnav{height:56px;font-size:14px}.lampnav a{padding:0 0 12px 43px;gap:6px}.lampnav a i{width:9px;height:9px}.walker{left:calc(var(--w)/3*var(--at) + 4px);width:38px;bottom:6px}}
+@media(max-width:345px){.lampnav a i{display:none}}
 header img{view-transition-name:win}
 /* 選單、畫面、插畫用同一個節奏一起變，底色才會慢慢過渡 */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
 ::view-transition-group(win){z-index:5}
-@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@keyframes stroll{0%,100%{transform:none}20%,60%{transform:rotate(-7deg) translateY(-2px)}40%,80%{transform:rotate(7deg) translateY(-2px)}}
+::view-transition-image-pair(walker){animation:stroll .7s ease-in-out;transform-origin:50% 100%}
+::view-transition-group(walker){z-index:6}
+@media(prefers-reduced-motion:reduce){.walker{transition:none}.walker.walk img,::view-transition-image-pair(walker){animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
-<nav class="lampnav" aria-label="阿燈的三個頁面"><a href="../" style="--k:#e0574b"><i></i>阿燈正傳</a><a href="./" style="--k:#ffc93c" aria-current="page"><i></i>說泰解字</a><a href="../tools/" style="--k:#3fb282"><i></i>泰悟時報</a></nav>
+<nav class="lampnav" aria-label="阿燈的三個頁面" style="--at:1"><a href="../" style="--k:#e0574b"><i></i>阿燈正傳<small>認識 Win、找我合作</small></a><a href="./" style="--k:#ffc93c" aria-current="page"><i></i>說泰解字<small>免費查泰文</small></a><a href="../tools/" style="--k:#3fb282"><i></i>泰悟時報<small>每天讀一點泰文</small></a><span class="walker" aria-hidden="true"><img src="../images/walker.webp" width="149" height="150" alt=""></span></nav>
+<script>
+/* 阿燈走到滑鼠指的那一站，離開就走回目前這頁；三頁共用 */
+(function(){
+  var nav=document.querySelector('.lampnav'),win=nav.querySelector('.walker'),links=[].slice.call(nav.querySelectorAll('a')),timer;
+  var home=links.findIndex(function(a){return a.hasAttribute('aria-current')});
+  function go(i){
+    if(+getComputedStyle(nav).getPropertyValue('--at')===i)return;
+    nav.style.setProperty('--at',i);win.classList.add('walk');clearTimeout(timer);
+    timer=setTimeout(function(){win.classList.remove('walk')},720);
+  }
+  links.forEach(function(a,i){a.addEventListener('pointerenter',function(){go(i)});a.addEventListener('focus',function(){go(i)});a.addEventListener('blur',function(){go(home)})});
+  nav.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')go(home)});
+  addEventListener('pageshow',function(e){if(e.persisted)go(home)});
+})();
+</script>
 
 <style>
 header{background:var(--band);color:var(--on)}
