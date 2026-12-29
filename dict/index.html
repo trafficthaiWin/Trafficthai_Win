@@ -92,7 +92,7 @@ h1{margin:0;font-size:62px;line-height:1.1;font-weight:400;letter-spacing:.02em}
 </style>
 <header><div class="in">
   <img src="logo.webp" width="260" height="266" alt="">
-  <div><h1>說泰解字</h1><small>阿燈泰文字典，中泰文都能查</small></div>
+  <div><h1>說泰解字</h1><small><span style="display:inline-block">阿燈泰文字典，</span><span style="display:inline-block">泰文、中文、拼音都能查</span></small></div>
 </div></header>
 
 <style>
@@ -107,7 +107,7 @@ main{padding-block:0 40px;display:grid;gap:20px}
 </style>
 <main class="in">
   <div class="box ask">
-    <textarea id="src" rows="1" aria-label="輸入泰文或中文" placeholder="輸入泰文或中文" maxlength="200" enterkeyhint="search" spellcheck="false" autocapitalize="off"></textarea>
+    <textarea id="src" rows="1" aria-label="輸入泰文、中文或拼音" placeholder="輸入泰文、中文或拼音" maxlength="200" enterkeyhint="search" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
     <button id="clear" aria-label="清空" title="清空">×</button>
   </div>
 
@@ -146,11 +146,13 @@ button.w:hover{background:var(--tint)}
 .slow[aria-pressed=true]{border-color:var(--py);background:var(--tint)}
 .try{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--mute);font-size:15px}
 .try[hidden]{display:none}
+#fix{color:var(--ink);font-size:17px}
 .try button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--py);font-size:17px;cursor:pointer}
 .try button:hover,.slow:hover{background:var(--tint)}
 </style>
-  <div class="try" id="try" hidden><span>試試看</span><button>好吃</button><button lang="th">สนุก</button><button lang="th">วันนี้คุณจะไปไหน</button></div>
+  <div class="try" id="try" hidden><span>試試看</span><button>好吃</button><button lang="th">สนุก</button><button>khob khun</button><button lang="th">วันนี้คุณจะไปไหน</button></div>
   <p class="box" id="state" role="status" hidden></p>
+  <div class="try" id="fix" role="status" hidden></div>
   <section class="box" id="res" aria-label="拼音" hidden></section>
   <p class="tip" id="tip" role="status"></p>
 
@@ -316,18 +318,18 @@ async function ask(path,text,signal){
 }
 function state(msg,retry){const s=$('#state');s.hidden=!msg;s.textContent=msg||'';if(retry){const b=document.createElement('button');b.textContent='再試一次';b.onclick=()=>run();s.append(b);}}
 let lines=[],cards=[],ctl=null,openAll=false;
-const show=on=>{$('#res').hidden=!on;$('#dh').hidden=!on;$('#cards').hidden=!on;};
+const show=on=>{$('#fix').hidden=true;$('#res').hidden=!on;$('#dh').hidden=!on;$('#cards').hidden=!on;};
 const wait=on=>{$('#res').classList.toggle('wait',on);$('#cards').classList.toggle('wait',on);$('#cards').setAttribute('aria-busy',on);};
 async function run(){
   ttsStop();tell('');ctl?.abort();
   const t=src.value.trim();store.set('ttstu-draft',src.value);
   $('#clear').hidden=!src.value;$('#try').hidden=!!t;
   if(!t||/^[\u3105-\u312fˊˇˋ˙\s]+$/.test(t)){show(false);state('');return;} // 空白，或注音還沒選字
-  if(!/[ก-ฮ]|\p{Script=Han}/u.test(t)){show(false);state('請輸入泰文或中文，例如 อร่อย 或 好吃。');return;}
+  if(!/[ก-ฮ]|\p{Script=Han}/u.test(t)&&!/[a-z].*[a-z]/i.test(t.normalize('NFD'))){show(false);state(/^[a-z]$/i.test(t)?'':'請輸入泰文、中文或拼音，例如 อร่อย、好吃 或 aroi。');return;}
   if(t.length>200){show(false);state('一次最多查 200 個字，請分段查。');return;}
   const c=ctl=new AbortController(),slow=setTimeout(()=>{if(ctl===c)state('查詢中…');},400);
   wait(true);
-  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');(d.zh?drawZh:draw)(d);if(openAll){openAll=false;$('#res .all')?.click();document.querySelectorAll('#cards details').forEach(x=>{x.open=true;});}}}
+  try{const d=await ask('/q',t,c.signal);if(ctl===c){state('');(d.sound?drawPy:d.zh?drawZh:draw)(d);if(openAll){openAll=false;$('#res .all')?.click();document.querySelectorAll('#cards details').forEach(x=>{x.open=true;});}}}
   catch(e){if(e.name!=='AbortError'&&ctl===c){show(false);state(e.message,true);}}
   finally{clearTimeout(slow);if(ctl===c)wait(false);}
 }
@@ -356,8 +358,16 @@ function clf(ws,i){
   for(let k=i-1;k>=0;k--)for(const [re,zh] of c.slice(1))if(re.test(ws[k].th))return zh;
   return c[0];
 }
+// 用拼音查：列出唸起來相近的字
+function drawPy(d){
+  show(true);$('#res').hidden=true;$('#cards').className='cards';
+  const q='「'+esc(d.q)+'」',has=d.cards.length;
+  $('#dh').innerHTML=!has?'找不到'+q:d.parts?q+'裡的單字':'唸起來像'+q+'的字';
+  $('#cards').innerHTML=has?d.cards.map(c=>card(c)).join('')+legend():'<article class="c"><p class="zh none">拼音可以不標聲調，音節之間空一格比較好找，例如 khob khun。也可以改用泰文或中文查。</p></article>';
+}
 function draw(d){
   show(true);$('#dh').textContent='單字';
+  if(d.fix){const f=$('#fix');f.hidden=false;f.innerHTML='<span>你是不是要找</span>'+d.fix.map((x,i)=>'<button lang="th" data-fix="'+i+'">'+esc(x.q.length>18?x.th:x.q)+'</button>').join('');f.fix=d.fix;}
   lines=d.lines.map(l=>l.raw);cards=d.cards;
   let flag=false,pairs=false;const n=d.lines.reduce((a,l)=>a+l.w.length,0);
   const many=cards.filter(c=>c.none||c.key!==c.th||!c.th.includes('…')).length>2; // 三個字以上的句子：點哪個字才展開哪張字卡
@@ -413,6 +423,7 @@ src.addEventListener('input',e=>{if(e.isComposing){fit();clearTimeout(timer);}el
 src.addEventListener('compositionend',later);
 src.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(timer);run();}});
 $('#try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(timer);src.value=b.textContent;fit();run();});
+$('#fix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=$('#fix').fix[b.dataset.fix];clearTimeout(timer);src.value=src.value.includes(x.raw)?src.value.replace(x.raw,()=>x.q):x.q;fit();run();});
 $('#clear').addEventListener('click',()=>{clearTimeout(timer);src.value='';fit();run();src.focus();});
 // 泰悟時報的街景題會用 ?all=整句 開過來：先填好，查到後把每個字的字卡和例句都打開。只做一次，之後照平常的樣子
 const given=(new URLSearchParams(location.search).get('all')||'').slice(0,200);
