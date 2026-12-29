@@ -69,7 +69,7 @@
     /* 導覽列 */
     .nav { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-    .logo { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+    .logo { font: 700 17.5px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; text-decoration: none; }
     .nav nav { display: flex; align-items: center; gap: 28px; }
     .nav nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-weight: 500; font-size: 0.97rem; border-block: 3px solid transparent; }
     .nav nav a:hover, .nav nav a[aria-current] { border-bottom-color: var(--ink); }
@@ -246,13 +246,13 @@
 @media(min-width:1001px){.lampnav{height:64px;justify-content:flex-start;padding-left:max(24px,calc((100% - 1120px)/2))}
 .lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none}.seg{margin-left:160px}
 /* 首頁的膠囊疊在白色選單列上，一起固定在頂端；空白處不擋下面的連結 */
-.lampnav{position:sticky;top:0;margin-bottom:-64px;background:none;pointer-events:none}.seg{pointer-events:auto}}
+.lampnav{position:sticky;top:0;margin-bottom:-64px;background:none;pointer-events:none}.seg{pointer-events:auto}.logo{view-transition-name:site}}
 @media(max-width:600px){.lampnav{height:60px}.seg{width:calc(100% - 28px)}.names a{flex:1;padding:0;font-size:14.5px}.names i{left:calc(50% - 38px)}}
 .mascot-circle img{view-transition-name:win}
 /* 底色、滑塊、名字分開變，滑塊才會從字的下面滑過去 */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
 ::view-transition-group(win){z-index:5}
-::view-transition-group(seg){z-index:6}
+::view-transition-group(seg),::view-transition-group(site){z-index:6}
 ::view-transition-group(pill){z-index:7;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
 ::view-transition-group(names){z-index:8}
 @media(prefers-reduced-motion:reduce){.glide.move{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

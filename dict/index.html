@@ -17,24 +17,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-/* 深藍配亮黃（跟個人頁同一組顏色；黃色用亮黃 #ffc93c，不要用土黃）、米黃底、白色圓角卡片、虛線分隔。
+/* 深藍配亮黃（跟個人頁同一組顏色；黃色用亮黃 #ffc93c，不要用土黃）、很淺的米白底、白色圓角卡片、虛線分隔；亮黃只用在搜尋框外框和重點，阿燈坐在搜尋框上。
    中文與拼音 Huninn（粉圓），泰文 Noto Sans Thai Looped（有頭體，SIL OFL 1.1，只含泰文字元） */
 @font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(thai-600.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff6dc,#171a2b);--card:light-dark(#fff,#23283f);--ink:light-dark(#1a2247,#f1f2f8);--mute:light-dark(#5b6076,#b4b9ce);--line:light-dark(#e6dcc0,#464d6e);--band:#ffc93c;--on:#1a2247;--py:light-dark(#1a2247,#ffd76a);--soft:light-dark(#ffe9ab,#3b4262);--mark:light-dark(#ffe08a,transparent);
+:root{color-scheme:light dark;--bg:light-dark(#fffaed,#171a2b);--tint:light-dark(#fff3cf,#2d3350);--card:light-dark(#fff,#23283f);--ink:light-dark(#1a2247,#f1f2f8);--mute:light-dark(#5b6076,#b4b9ce);--line:light-dark(#e6dcc0,#464d6e);--band:#ffc93c;--on:#1a2247;--py:light-dark(#1a2247,#ffd76a);--soft:light-dark(#ffe9ab,#3b4262);--mark:light-dark(#ffe08a,transparent);
 --t1:light-dark(#1f5fd6,#8fb4ff);--t2:light-dark(#c75300,#ffb070);--t3:light-dark(#c42836,#ff8d95);--t4:light-dark(#7535c9,#cbaaff);--t5:light-dark(#0f7d5f,#5fd9b3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Thai Looped","Huninn","PingFang TC","Noto Sans TC",sans-serif;font-synthesis:none;overflow-x:clip}
 button,textarea{font:inherit;color:inherit}
-.in{max-width:1000px;margin:0 auto;padding-inline:16px}
+.in{max-width:892px;margin:0 auto;padding-inline:16px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--t1);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 /* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 這一段要一樣，只有第一行的顏色（底、軌道、滑塊、字、目前頁的字）、插畫的選擇器，和首頁多的固定在頂端那段不同 */
-.lampnav{--nb:light-dark(#fff6dc,#171a2b);--tr:light-dark(#f2e4b8,#2a3050);--pl:light-dark(#fff,#4a5486);--tx:light-dark(#5a5c6e,#b9bed3);--on:light-dark(#1a2247,#fff)}
+.lampnav{--nb:light-dark(#fff,#1f2438);--tr:light-dark(#f4eedd,#2f3654);--pl:light-dark(#fff,#4a5486);--tx:light-dark(#5a5c6e,#b9bed3);--on:light-dark(#1a2247,#fff);box-shadow:0 1px light-dark(#efe7d2,#343b5c)}
 @view-transition{navigation:auto}
 .lampnav{font-synthesis:weight;position:relative;z-index:30;display:flex;justify-content:center;align-items:center;height:62px;background:var(--nb);font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 .lampnav .site{display:none}
@@ -53,13 +53,13 @@ button,textarea{font:inherit;color:inherit}
 @media(hover:hover){.names a:hover{color:var(--on)}}
 /* 寬螢幕：和站名排在同一列，三頁位置一樣 */
 @media(min-width:1001px){.lampnav{height:64px;justify-content:flex-start;padding-left:max(24px,calc((100% - 1120px)/2))}
-.lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none}.seg{margin-left:160px}}
+.lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none;view-transition-name:site}.seg{margin-left:160px}}
 @media(max-width:600px){.lampnav{height:60px}.seg{width:calc(100% - 28px)}.names a{flex:1;padding:0;font-size:14.5px}.names i{left:calc(50% - 38px)}}
 header img{view-transition-name:win}
 /* 底色、滑塊、名字分開變，滑塊才會從字的下面滑過去 */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
 ::view-transition-group(win){z-index:5}
-::view-transition-group(seg){z-index:6}
+::view-transition-group(seg),::view-transition-group(site){z-index:6}
 ::view-transition-group(pill){z-index:7;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
 ::view-transition-group(names){z-index:8}
 @media(prefers-reduced-motion:reduce){.glide.move{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
@@ -83,11 +83,12 @@ header img{view-transition-name:win}
 </script>
 
 <style>
-header{background:var(--band);color:var(--on)}
-header .in{display:flex;align-items:center;gap:16px;padding-block:12px}
-header img{width:clamp(88px,20vw,124px);height:auto;flex:none;margin-block:-2px -22px;position:relative;z-index:1}
-header small{display:block;font-size:15px;text-wrap:balance}
-h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
+/* 標題在左、阿燈在右，坐在下面搜尋框的邊上 */
+header .in{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:44px}
+header img{width:158px;height:auto;flex:none;margin:0 34px -15px 0;position:relative;z-index:2;pointer-events:none}
+header small{display:block;margin:8px 0 26px;font-size:18px;color:var(--mute);text-wrap:balance}
+h1{margin:0;font-size:62px;line-height:1.1;font-weight:400;letter-spacing:.02em}
+@media(max-width:600px){header .in{padding-top:24px;gap:8px}header img{width:104px;margin:0 8px -10px 0}h1{font-size:39px}header small{margin:4px 0 18px;font-size:15.5px}}
 </style>
 <header><div class="in">
   <img src="logo.webp" width="260" height="266" alt="">
@@ -95,13 +96,14 @@ h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:400}
 </div></header>
 
 <style>
-main{padding-block:32px 40px;display:grid;gap:18px}
-.box{background:var(--card);border-radius:14px;padding:18px}
-.ask{position:relative}
-.ask textarea{display:block;width:100%;min-height:70px;resize:none;overflow:hidden;padding:14px 64px 14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:24px;line-height:1.6}
-.ask textarea:focus{outline:none;border-color:var(--py)}
+main{padding-block:0 40px;display:grid;gap:20px}
+.box{background:var(--card);border-radius:22px;padding:22px 24px}
+.ask{position:relative;padding:0;background:none}
+.ask textarea{display:block;width:100%;min-height:84px;resize:none;overflow:hidden;padding:18px 82px 18px 26px;border:3px solid var(--band);border-radius:26px;background:var(--card);font-size:26px;line-height:1.6;box-shadow:0 14px 34px -20px light-dark(rgba(185,138,10,.55),transparent)}
+.ask textarea:focus{outline:none;box-shadow:0 0 0 5px rgba(255,201,60,.38)}
 .ask textarea::placeholder{color:var(--mute);font-size:18px}
-#clear{position:absolute;top:31px;right:30px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font-size:22px;line-height:1;cursor:pointer}
+#clear{position:absolute;top:20px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);font-size:22px;line-height:1;cursor:pointer}
+@media(max-width:600px){.ask textarea{min-height:72px;padding:13px 68px 13px 20px;border-radius:22px;font-size:23px}#clear{top:14px;right:14px}.box:not(.ask){padding:18px 20px}}
 </style>
 <main class="in">
   <div class="box ask">
@@ -113,13 +115,13 @@ main{padding-block:32px 40px;display:grid;gap:18px}
 .line+.line{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
 .words{display:flex;flex-wrap:wrap;gap:6px 4px}
 .w{display:grid;justify-items:start;align-content:start;padding:6px 10px;border:2px solid transparent;border-radius:10px;background:none;text-align:start;cursor:pointer}
-button.w:hover{background:var(--bg)}
+button.w:hover{background:var(--tint)}
 .w b{font-weight:600;font-size:26px;line-height:1.55}
 .w span{font-size:17px;line-height:1.4}
 .w small{font-size:15px;line-height:1.4;color:var(--mute);max-width:9em}
 .w.flag{border:2px dashed var(--t2)}
 .w.other{cursor:default}
-.w.on,.w[aria-expanded=true]{background:var(--bg)}
+.w.on,.w[aria-expanded=true]{background:var(--tint)}
 .w[aria-expanded=true]{border-color:var(--py);border-style:solid}
 .words{transition:padding .3s}
 .words.tap{padding-top:32px}
@@ -129,7 +131,7 @@ button.w:hover{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.finger{animation:none}}
 .pats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:15px}
 .pats button,.all{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:none;color:var(--py);cursor:pointer}
-.pats button[aria-expanded=true]{border-color:var(--py);background:var(--bg)}
+.pats button[aria-expanded=true]{border-color:var(--py);background:var(--tint)}
 .hint{margin:0 0 6px;font-size:15px;color:var(--mute)}
 .s1{color:var(--t1)}.s2{color:var(--t2)}.s3{color:var(--t3)}.s4{color:var(--t4)}.s5{color:var(--t5)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
@@ -148,7 +150,7 @@ button.w:hover{background:var(--bg)}
 h2{margin:8px 0 0;font-size:24px;font-weight:400;line-height:1.3}
 .cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards>.c:first-child:nth-last-child(-n+2):has(+.tones){grid-column:1/-1}}
-.c{background:var(--card);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.c{background:var(--card);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
 .top b{font-weight:600;font-size:28px;line-height:1.5;overflow-wrap:anywhere}
 .top i,.ex i{font-style:normal;display:block}
@@ -171,7 +173,7 @@ details .ex{margin-top:0}details .ex+.ex{margin-top:14px}
 .unit{margin:auto 0 0;padding-top:12px;font-size:14px;color:var(--mute)}
 .none{color:var(--mute)}
 .ask-t{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:12px;padding:0 18px;border:2px solid var(--py);border-radius:999px;color:var(--py);text-decoration:none}
-.ask-t:hover{background:var(--bg)}
+.ask-t:hover{background:var(--tint)}
 .c .err{margin:-4px 0 -12px}
 .cards.one{grid-template-columns:minmax(0,1fr)}
 .low{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mute)}
@@ -379,7 +381,7 @@ document.addEventListener('click',e=>{
   say(b.dataset.line?lines[+b.dataset.line]:b.dataset.say,b);
 });
 const src=$('#src');
-const fit=()=>{src.style.height='auto';src.style.height=src.scrollHeight+4+'px';};
+const fit=()=>{src.style.height='auto';src.style.height=src.scrollHeight+6+'px';};
 let timer;
 const later=()=>{openAll=false;fit();clearTimeout(timer);timer=setTimeout(run,600);};
 src.addEventListener('input',e=>{if(e.isComposing){fit();clearTimeout(timer);}else later();}); // 注音選字中先不查

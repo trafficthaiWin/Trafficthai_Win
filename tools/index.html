@@ -208,13 +208,13 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 @media(hover:hover){.names a:hover{color:var(--on)}}
 /* 寬螢幕：和站名排在同一列，三頁位置一樣 */
 @media(min-width:1001px){.lampnav{height:64px;justify-content:flex-start;padding-left:max(24px,calc((100% - 1120px)/2))}
-.lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none}.seg{margin-left:160px}}
+.lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none;view-transition-name:site}.seg{margin-left:160px}}
 @media(max-width:600px){.lampnav{height:60px}.seg{width:calc(100% - 28px)}.names a{flex:1;padding:0;font-size:14.5px}.names i{left:calc(50% - 38px)}}
 .pet img{view-transition-name:win}
 /* 底色、滑塊、名字分開變，滑塊才會從字的下面滑過去 */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
 ::view-transition-group(win){z-index:5}
-::view-transition-group(seg){z-index:6}
+::view-transition-group(seg),::view-transition-group(site){z-index:6}
 ::view-transition-group(pill){z-index:7;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
 ::view-transition-group(names){z-index:8}
 @media(prefers-reduced-motion:reduce){.glide.move{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
