@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
-/* 顏色、字型、圓角卡片、虛線分隔都跟字典頁（../dict/）同一套；這一頁的重點是「放大給明星看」的應援燈牌 */
+/* 顏色、字型、圓角卡片、虛線分隔都跟字典頁（../dict/）同一套；放大給明星看時是淡黃到蜜桃色的底，不要再用深藍底配黃字 */
 @font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-600.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fffaed,#171a2b);--tint:light-dark(#fff3cf,#2d3350);--card:light-dark(#fff,#23283f);--ink:light-dark(#1a2247,#f1f2f8);--mute:light-dark(#5b6076,#b4b9ce);--line:light-dark(#e6dcc0,#464d6e);--band:#ffc93c;--on:#1a2247;--soft:light-dark(#ffe9ab,#3b4262);--focus:light-dark(#1f5fd6,#8fb4ff)}
@@ -43,7 +43,8 @@ main{padding-bottom:40px}
 .set p{flex:1 1 100%;margin:0;font-size:15px;color:var(--mute)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .jump a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
-.jump a:hover,.set button:not([aria-pressed=true]):hover{background:var(--tint)}
+.jump .go{border-color:var(--band);background:var(--band);color:var(--on)}.jump .go:hover{background:#ffd966}
+.jump a:not(.go):hover,.set button:not([aria-pressed=true]):hover{background:var(--tint)}
 .tip{margin:16px 0 0;padding:10px 14px;border:2px solid var(--band);border-radius:12px;background:var(--card)}.tip:empty{display:none}
 @media(max-width:600px){.set{padding:16px 18px;border-radius:22px;gap:10px 18px}.set button{padding:0 15px;font-size:16px}.jump a{padding:0 15px}}
 
@@ -80,7 +81,7 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 :is(.fig,.act) .lens{fill:var(--lens);stroke:currentColor;stroke-width:1.5}:is(.fig,.act) .hand path.in{stroke:var(--lens)}
 :is(.fig,.act) .love{fill:#d9534a}:is(.fig,.act) .star{fill:#f5b914}
 @media(prefers-color-scheme:dark){.fig{--lens:var(--card)}}
-.act{--under:#1a2247;--lens:#1a2247;width:min(360px,70vw);height:min(30vh,250px);margin-bottom:6px;color:#ffd75e}
+.act{--under:#fff;--lens:#fff;width:min(360px,70vw);height:min(30vh,250px);margin-bottom:6px}
 .act:empty{display:none}
 
 /* 自己組一句：上面是方塊，下面是固定在畫面底部的組句盤 */
@@ -98,43 +99,31 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 .b.held{opacity:.35}
 .ghost{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;box-shadow:0 16px 34px -10px rgba(26,34,71,.55);outline:3px solid var(--band)}
 .ghost.b .add,.ghost .x{display:none}.ghost.b{padding-right:16px}
-.tray{position:sticky;bottom:0;z-index:20;margin:16px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#1a2247;color:#fff;box-shadow:0 -10px 30px -16px rgba(26,34,71,.7)}
-.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;padding:6px;border:2px dashed #6d77a8;border-radius:16px}
-.tray.over .slots{border-color:#ffc93c;background:#2a3568}
-.slots p{margin:auto;text-align:center;color:#c9cfe8;font-size:15.5px}
-.p{display:flex;align-items:center;max-width:100%;touch-action:none;border-radius:11px;background:#fff3cf;color:#1a2247;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.p.on{background:#ffc93c}.p.held{opacity:.35}
+.tray{position:sticky;bottom:12px;z-index:20;margin-top:20px;padding:14px 16px 16px;border:3px solid var(--band);border-radius:26px;background:var(--card);box-shadow:0 14px 34px -16px light-dark(rgba(120,90,10,.5),#000)}
+.tray::after{content:"";position:absolute;top:calc(100% + 3px);left:-3px;right:-3px;height:13px;background:var(--bg)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:8px;border-radius:16px;background:var(--tint)}
+.tray.over .slots{background:var(--soft)}
+.slots p{margin:auto;text-align:center;color:var(--mute);font-size:15.5px}
+.p{display:flex;align-items:center;max-width:100%;touch-action:none;border-radius:13px;background:var(--card);box-shadow:0 2px 0 var(--line);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.p.on{background:var(--band);color:var(--on)}.p.held{opacity:.35}
 .p button{min-height:42px;border:0;background:none;cursor:inherit}
 .p .hear{display:flex;align-items:center;gap:8px;padding:0 0 0 12px;text-align:start;font-size:16px;line-height:1.25}
-.p i{font-style:normal;font-size:15px;opacity:.75}
+.p i{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--band);color:var(--on);font-style:normal;font-size:14px;line-height:1}
+.p .x{color:var(--mute)}.p.on .x{color:inherit}
 .p .x{width:40px;font-size:20px;cursor:pointer}
-.mark{flex:none;width:4px;margin-inline:-2px;border-radius:2px;background:#ffc93c}
+.mark{flex:none;width:4px;margin-inline:-2px;border-radius:2px;background:var(--ink)}
 .out{margin:8px 2px 0;font-size:15.5px;line-height:1.45}
-.out b{display:block;font-weight:600;font-size:20px;line-height:1.5;color:#ffd75e;text-wrap:balance}
+.out b{display:block;font-weight:600;font-size:21px;line-height:1.5;text-wrap:balance}
 .do{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.do button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border:2px solid #6d77a8;border-radius:999px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
+.do button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:none;cursor:pointer;white-space:nowrap}
 .do button:disabled{opacity:.45;cursor:default}
-.do #mPlay{border-color:#ffc93c;background:#ffc93c;color:#1a2247}
-.do button[aria-pressed=true]{border-color:#ffc93c;color:#ffd75e}
-.do button:enabled:hover{border-color:#ffc93c}
+.do #mPlay{border-color:var(--band);background:var(--band);color:var(--on)}
+.do button[aria-pressed=true]{border-color:var(--ink)}
+.do button:enabled:not(#mPlay):hover{background:var(--tint)}
 .do svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tray :focus-visible{outline-color:#ffc93c}
-@media(min-width:924px){.tray{margin-inline:0;padding-inline:22px}}
-@media(max-width:700px){.blocks{flex-wrap:nowrap;margin-inline:-16px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}.blocks::-webkit-scrollbar{display:none}.b{flex:none;max-width:244px}.row+.row{margin-top:8px}.row h3{margin-bottom:4px;font-size:15.5px}.do{gap:6px}.do button{flex:1 1 auto;padding:0 9px;font-size:15px}.tray{padding-top:10px}.p button{min-height:38px}.p .hear{font-size:15px;gap:6px;padding-left:9px}.p .x{width:32px}.slots{gap:5px;padding:5px;min-height:50px}.out{margin-top:6px;font-size:14.5px;line-height:1.35}.out b{font-size:18px;line-height:1.45}}
+@media(max-width:700px){.blocks{flex-wrap:nowrap;margin-inline:-16px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}.blocks::-webkit-scrollbar{display:none}.b{flex:none;max-width:244px}.row+.row{margin-top:8px}.row h3{margin-bottom:4px;font-size:15.5px}.do{gap:6px}.do button{flex:1 1 auto;padding:0 9px;font-size:15px}.tray{bottom:8px;padding:10px 12px 12px;border-radius:22px}.p button{min-height:38px}.p .hear{font-size:15px;gap:6px;padding-left:9px}.p .x{width:32px}.slots{gap:5px;padding:5px;min-height:50px}.out{margin-top:6px;font-size:14.5px;line-height:1.35}.out b{font-size:18px;line-height:1.45}}
 @media(max-width:360px){.do svg{display:none}}
-@media(max-height:520px){.tray{position:static;border-radius:24px}}
-
-/* 撩人句：一來一往 */
-.talk{padding:22px 24px;border-radius:22px;background:var(--card)}
-.talk+.talk{margin-top:14px}
-.talk h3{margin:0 0 12px;font-size:20px;font-weight:400}
-.turns{display:grid;gap:10px}
-.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;justify-self:end;max-width:min(100%,520px);padding:10px 12px 12px 18px;border-radius:20px 20px 4px 20px;background:var(--tint)}
-.say.star{justify-self:start;grid-template-columns:1fr;padding:10px 18px 12px;border-radius:20px 20px 20px 4px;background:none;border:2px solid var(--line)}
-.say .th{font-size:23px}.say .zh,.say .py{font-size:16px}
-.say em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
-.talk>.note{margin-top:16px}
-@media(max-width:600px){.talk{padding:18px 16px}}
+@media(max-height:520px){.tray{position:static}}
 
 /* 稱呼 */
 .call{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -147,22 +136,23 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 .call dd{align-self:stretch;display:flex;align-items:center}
 @media(max-width:700px){.call{grid-template-columns:1fr}.call div{padding:18px}}
 
-/* 應援燈牌：全螢幕，深藍底亮黃字，四周一圈燈泡 */
-.big{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#1a2247;color:#fff}
-.big::backdrop{background:#1a2247}
+/* 放大給明星看：淡黃到蜜桃色的光，白色大卡片，阿燈坐在卡片邊上 */
+.big{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;color:#1a2247;background:linear-gradient(165deg,#fff6dc 0%,#ffe6a3 45%,#f7c19a 100%)}
+.big::backdrop{background:#ffe6a3}
 .big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.sign{position:relative;max-height:100%;display:grid;place-content:center;justify-items:center;margin:14px 14px 0;padding:34px;text-align:center;border-radius:22px;overflow:hidden}
-.sign::before{--b:radial-gradient(circle,#ffc93c 3.6px,rgba(255,201,60,.22) 4.4px 7px,transparent 7.6px);content:"";position:absolute;inset:0;pointer-events:none;background:var(--b) 0 0/22px 22px round no-repeat,var(--b) 0 100%/22px 22px round no-repeat,var(--b) 0 0/22px 22px no-repeat round,var(--b) 100% 0/22px 22px no-repeat round}
+.stage{position:relative;display:grid;min-height:0;padding:74px 20px 0}
+.stage>img{position:absolute;z-index:1;top:8px;right:44px;width:78px;height:auto}
+.sign{display:grid;place-content:center;justify-items:center;min-height:0;padding:22px 24px;text-align:center;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -24px rgba(150,80,30,.55)}
 #bTh .seg1{display:block;text-wrap:balance}
-#bTh{font-weight:600;line-height:1.5;color:#ffd75e;text-wrap:balance;max-width:100%}
+#bTh{font-weight:600;line-height:1.5;text-wrap:balance;max-width:100%}
 #bPy{margin:10px 0 0;font-size:clamp(17px,2.6vw,26px);line-height:1.5;text-wrap:balance}
-#bZh{margin:4px 0 0;font-size:clamp(16px,2.2vw,22px);color:#c9cfe8}
-.bar{display:flex;justify-content:center;gap:8px;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
-.bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:2px solid #6d77a8;border-radius:999px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
-.bar #bPlay{border-color:#ffc93c;background:#ffc93c;color:#1a2247}
-.bar button:hover{border-color:#ffc93c}.big :focus-visible{outline-color:#fff}
-@media(max-width:600px){.bar{gap:6px;justify-content:space-between}.bar button{padding:0 13px}.sign{margin:10px 10px 0;padding:30px 28px}}
-@media(max-height:480px){.bar{padding-block:8px}.bar button{min-height:44px}.sign{padding-block:24px}}
+#bZh{margin:4px 0 0;font-size:clamp(16px,2.2vw,22px);color:#5b6076}
+.bar{display:flex;justify-content:center;gap:10px;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+.bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.75);color:#1a2247;cursor:pointer;white-space:nowrap}
+.bar #bPlay{padding:0 28px;background:#1a2247;color:#fff}
+.bar button:hover{background:#fff}.bar #bPlay:hover{background:#2d3868}.big :focus-visible{outline-color:#1a2247}
+@media(max-width:600px){.bar{gap:6px;padding-inline:14px}.bar button{padding:0 14px}.bar #bPlay{padding:0 22px}.stage{padding-inline:14px}.stage>img{right:30px}.sign{padding:18px}}
+@media(max-height:480px){.stage{padding-top:14px}.stage>img{display:none}.sign{padding-block:10px}.bar{padding-block:10px}.bar button{min-height:44px}}
 
 footer{padding-block:0 36px;font-size:14px;color:var(--mute)}
 footer p{margin:0 0 6px}
@@ -219,20 +209,19 @@ header img{view-transition-name:win}
   </div>
   <nav class="jump" id="jump" aria-label="選情境"></nav>
   <p class="tip" id="tip" role="status"></p>
-  <section id="mix"><h2>自己組一句</h2><p>點方塊可以聽發音。把方塊往下拉，或按＋，就能照順序接成一句。</p>
+  <div id="list"></div>
+  <section id="call"><h2>稱呼怎麼選</h2><p>句子裡都先用 <span lang="th">พี่</span> phiì 稱呼對方，自己是女生用 <span lang="th">ฉัน</span> chán，男生用 <span lang="th">ผม</span> phóm，可以依照年紀換掉。</p>
+    <div class="call">
+      <div><h3>稱呼對方</h3><dl><dt><b lang="th">พี่</b>phiì</dt><dd>年紀比你大</dd><dt><b lang="th">น้อง</b>nõr:ng</dt><dd>年紀比你小</dd><dt>本名</dt><dd>不確定年紀，直接叫名字就可以了</dd></dl></div>
+      <div><h3>稱呼自己</h3><dl><dt><b lang="th">ฉัน</b>chán</dt><dd>女生，一般的說法</dd><dt><b lang="th">เรา</b>raō</dt><dd>跟對方年紀差不多</dd><dt><b lang="th">หนู</b>nuú</dt><dd>女生，年紀比對方小，聽起來比較可愛</dd><dt><b lang="th">ผม</b>phóm</dt><dd>男生，有禮貌，聽起來稍微有一點距離</dd></dl></div>
+    </div>
+  </section>
+  <section id="mix"><h2>自己組一句</h2><p>句子學會了，就來組自己的話。點方塊可以聽發音，把方塊往下拉，或按＋，就能照順序接成一句。</p>
     <div id="rows"></div>
     <div class="tray" id="tray" role="group" aria-label="組句盤">
       <div class="slots" id="slots"></div>
       <p class="out" id="out" aria-live="polite" hidden></p>
       <div class="do"><button type="button" id="mPlay">聽整句</button><button type="button" id="mBig">放大</button><button type="button" id="mEnd" aria-pressed="true"></button><button type="button" id="mClear">清空</button></div>
-    </div>
-  </section>
-  <div id="list"></div>
-  <section id="tease"><h2>撩人句</h2><p>一來一往，先練熟你的部分，也要聽得懂對方回答。</p><div id="talks"></div></section>
-  <section id="call"><h2>稱呼怎麼選</h2><p>句子裡都先用 <span lang="th">พี่</span> phiì 稱呼對方，可以依照年紀換掉。</p>
-    <div class="call">
-      <div><h3>稱呼對方</h3><dl><dt><b lang="th">พี่</b>phiì</dt><dd>年紀比你大</dd><dt><b lang="th">น้อง</b>nõr:ng</dt><dd>年紀比你小</dd><dt>本名</dt><dd>不確定年紀，直接叫名字就可以了</dd></dl></div>
-      <div><h3>稱呼自己</h3><dl><dt><b lang="th">เรา</b>raō</dt><dd>跟對方年紀差不多</dd><dt><b lang="th">หนู</b>nuú</dt><dd>女生，年紀比對方小，聽起來比較可愛</dd><dt><b lang="th">ผม</b>phóm</dt><dd>男生，有禮貌，聽起來稍微有一點距離</dd></dl></div>
     </div>
   </section>
 </main>
@@ -243,34 +232,29 @@ header img{view-transition-name:win}
 </footer>
 
 <dialog class="big" id="big" aria-label="放大給明星看">
-  <div class="sign"><div class="act" id="bAct" aria-hidden="true"></div><div id="bTh" lang="th"></div><p id="bPy"></p><p id="bZh"></p></div>
+  <div class="stage"><img src="../dict/logo.webp" width="260" height="266" alt=""><div class="sign"><div class="act" id="bAct" aria-hidden="true"></div><div id="bTh" lang="th"></div><p id="bPy"></p><p id="bZh"></p></div></div>
   <div class="bar"><button type="button" id="bPrev">上一句</button><button type="button" id="bPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>聽</button><button type="button" id="bNext">下一句</button><button type="button" id="bClose">關閉</button></div>
 </dialog>
 <noscript><p class="in">請開啟瀏覽器的 JavaScript 才能使用這一頁。</p></noscript>
 
 <script>
 {
-// 每句：[代號, 中文, [女生版泰文, 拼音, 男生版泰文, 拼音], 補充]，男女說法一樣的只有前兩個。撩人句：[代號, 標題, [[1＝明星說的, 中文, 泰文拼音]…], 補充]
+// 每句：[代號, 中文, [女生版泰文, 拼音, 男生版泰文, 拼音], 補充]，男女說法一樣的只有前兩個
 const SAY=[
 ["five","擊掌","通常只有三秒，挑一句最短的練熟。",[["heart","給我一個愛心",["ขอหัวใจหน่อย","khór: huá: jaī nǒr:y"],"「ขอ khór:…หน่อย nǒr:y」就是「請給我…一下」，中間換成想要的動作就可以了。"],["mini","給我一個小愛心",["ขอมินิฮาร์ทหน่อย","khór: mĩ nĩ haàd nǒr:y"],""],["lor","你好帥",["พี่หล่อมากๆค่ะ","phiì lǒr: maàk maàk khǎ","พี่หล่อมากๆครับ","phiì lǒr: maàk maàk khrãb"],""],["suay","你好漂亮",["พี่สวยมากๆค่ะ","phiì suá:y maàk maàk khǎ","พี่สวยมากๆครับ","phiì suá:y maàk maàk khrãb"],""],["narak","你好可愛",["พี่น่ารักมากๆค่ะ","phiì naà rãk maàk maàk khǎ","พี่น่ารักมากๆครับ","phiì naà rãk maàk maàk khrãb"],""],["sane","你好有魅力",["พี่มีเสน่ห์มากๆค่ะ","phiì miī sǎ neě maàk maàk khǎ","พี่มีเสน่ห์มากๆครับ","phiì miī sǎ neě maàk maàk khrãb"],""],["miss","我超想你的",["คิดถึงพี่มากๆเลยค่ะ","khĩd theúng phiì maàk maàk lēr:y khǎ","คิดถึงพี่มากๆเลยครับ","khĩd theúng phiì maàk maàk lēr:y khrãb"],""]]],
 ["photo","合照","會碰到對方的動作，記得加 ได้ไหม daì maí「可以嗎」，先問再做。",[["ung","把下巴給我",["ขออุ๋งๆหน่อย","khór: úng úng nǒr:y"],"把手伸出去，請對方把下巴放上來的拍照動作。"],["hug","可以抱一下嗎",["ขอกอดหน่อยได้ไหมคะ","khór: kǒr:d nǒr:y daì maí khã","ขอกอดหน่อยได้ไหมครับ","khór: kǒr:d nǒr:y daì maí khrãb"],""],["arm","可以勾一下手嗎",["ขอคล้องแขนหน่อยได้ไหมคะ","khór: khlõr:ng khaé:n nǒr:y daì maí khã","ขอคล้องแขนหน่อยได้ไหมครับ","khór: khlõr:ng khaé:n nǒr:y daì maí khrãb"],""],["pose","可以比這個動作嗎",["ขอท่านี้ได้ไหมคะ","khór: thaà niĩ daì maí khã","ขอท่านี้ได้ไหมครับ","khór: thaà niĩ daì maí khrãb"],"先把動作比給對方看，再說這一句。"]]],
-["gift","簽名送禮","先報上名字，簽名上就會有你。",[["name","我叫＿＿",["เราชื่อ＿＿ค่ะ","raō cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"],""],["write","可以幫我寫上名字嗎",["ช่วยเขียนชื่อให้หน่อยได้ไหมคะ","chuà:y khiá:n cheù: haì nǒr:y daì maí khã","ช่วยเขียนชื่อให้หน่อยได้ไหมครับ","chuà:y khiá:n cheù: haì nǒr:y daì maí khrãb"],""],["give","這個送你",["อันนี้ให้พี่ค่ะ","ān niĩ haì phiì khǎ","อันนี้ให้พี่ครับ","ān niĩ haì phiì khrãb"],""],["made","這是我自己做的喔",["เราทำเองเลยนะคะ","raō thām eēng lēr:y nã khã","ผมทำเองเลยนะครับ","phóm thām eēng lēr:y nã khrãb"],""]]],
-["love","告白支持","時間多一點的時候，慢慢說給對方聽。",[["like","我好喜歡你",["เราชอบพี่มากๆค่ะ","raō chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"],""],["song","我好喜歡你的歌",["เราชอบเพลงของพี่มากๆค่ะ","raō chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"],""],["act","我好喜歡你的表演",["เราชอบการแสดงของพี่มากๆค่ะ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"],"演戲和舞台都可以用 การแสดง kaān sǎ daē:ng。想說喜歡他的作品，換成 ผลงาน phón ngaān。"],["years","我當你的粉絲三年了",["เราเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","raō pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"],"สาม saám 是三，換成你喜歡他幾年就可以了。"],["cheer","加油，我會一直鼓勵你",["สู้ๆนะ เราจะเป็นกำลังใจให้","suù suù nã raō jǎ pēn kām lāng jaī haì","สู้ๆนะ ผมจะเป็นกำลังใจให้","suù suù nã phóm jǎ pēn kām lāng jaī haì"],""],["always","不論你做什麼，我都會一直支持你",["ไม่ว่าพี่จะทำอะไร เราจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī raō jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī","ไม่ว่าพี่จะทำอะไร ผมจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī phóm jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī"],""]]],
+["gift","簽名送禮","先報上名字，簽名上就會有你。",[["name","我叫＿＿",["ฉันชื่อ＿＿ค่ะ","chán cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"],""],["write","可以幫我寫上名字嗎",["ช่วยเขียนชื่อให้หน่อยได้ไหมคะ","chuà:y khiá:n cheù: haì nǒr:y daì maí khã","ช่วยเขียนชื่อให้หน่อยได้ไหมครับ","chuà:y khiá:n cheù: haì nǒr:y daì maí khrãb"],""],["give","這個送你",["อันนี้ให้พี่ค่ะ","ān niĩ haì phiì khǎ","อันนี้ให้พี่ครับ","ān niĩ haì phiì khrãb"],""],["made","這是我自己做的喔",["ฉันทำเองเลยนะคะ","chán thām eēng lēr:y nã khã","ผมทำเองเลยนะครับ","phóm thām eēng lēr:y nã khrãb"],""]]],
+["love","告白支持","時間多一點的時候，慢慢說給對方聽。",[["like","我好喜歡你",["ฉันชอบพี่มากๆค่ะ","chán chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"],""],["song","我好喜歡你的歌",["ฉันชอบเพลงของพี่มากๆค่ะ","chán chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"],""],["act","我好喜歡你的表演",["ฉันชอบการแสดงของพี่มากๆค่ะ","chán chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"],"演戲和舞台都可以用 การแสดง kaān sǎ daē:ng。想說喜歡他的作品，換成 ผลงาน phón ngaān。"],["years","我當你的粉絲三年了",["ฉันเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","chán pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"],"สาม saám 是三，換成你喜歡他幾年就可以了。"],["cheer","加油，我會一直鼓勵你",["สู้ๆนะ ฉันจะเป็นกำลังใจให้","suù suù nã chán jǎ pēn kām lāng jaī haì","สู้ๆนะ ผมจะเป็นกำลังใจให้","suù suù nã phóm jǎ pēn kām lāng jaī haì"],""],["always","不論你做什麼，我都會一直支持你",["ไม่ว่าพี่จะทำอะไร ฉันจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī chán jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī","ไม่ว่าพี่จะทำอะไร ผมจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī phóm jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī"],""]]],
 ["care","歡迎道別","接機、送機，或是活動最後說再見的時候。",[["welcome","歡迎來台灣",["ยินดีต้อนรับสู่ไต้หวันนะคะ","yīn diī tòr:n rãb suǔ taì wán nã khã","ยินดีต้อนรับสู่ไต้หวันนะครับ","yīn diī tòr:n rãb suǔ taì wán nã khrãb"],""],["tired","累不累",["เหนื่อยไหมคะ","neuǎ:y maí khã","เหนื่อยไหมครับ","neuǎ:y maí khrãb"],""],["rest","多休息喔",["พักผ่อนเยอะๆนะคะ","phãk phǒr:n yẽr yẽr nã khã","พักผ่อนเยอะๆนะครับ","phãk phǒr:n yẽr yẽr nã khrãb"],""],["health","照顧好身體喔",["ดูแลสุขภาพด้วยนะคะ","duū laē: sǔk khǎ phaàb duà:y nã khã","ดูแลสุขภาพด้วยนะครับ","duū laē: sǔk khǎ phaàb duà:y nã khrãb"],""],["safe","一路平安",["เดินทางปลอดภัยนะคะ","dēr:n thaāng plǒr:d phāy nã khã","เดินทางปลอดภัยนะครับ","dēr:n thaāng plǒr:d phāy nã khrãb"],""],["back","要再來台灣喔",["กลับมาไต้หวันอีกนะคะ","klǎb maā taì wán iǐk nã khã","กลับมาไต้หวันอีกนะครับ","klǎb maā taì wán iǐk nã khrãb"],""]]]
-];
-const TALK=[
-["count","從現在起只有你",[[0,"1234，接下來數什麼？",["พี่ๆ 1234 นับอะไรต่อ","phiì phiì 1234 nãb ǎ raī tǒr:"]],[1,"5678",["5678","5678"]],[0,"不是不是",["ไม่ใช่ๆ","maì chaì maì chaì"]],[1,"為什麼？",["ทำไม","thām maī"]],[0,"從現在起，就只有你了",["นับตั้งแต่นี้จะมีแต่พี่","nãb tàng taě: niĩ jǎ miī taě: phiì"]]],"นับ nãb 是數數，นับตั้งแต่นี้ nãb tàng taě: niĩ 是「從現在起」，所以才能從數字接到只有你。"],
-["tree","跟我重新開始",[[0,"家裡有種樹嗎？",["ที่บ้านปลูกต้นไม้ไหม","thiì baàn pluǔk tòn maĩ maí"]],[1,"有種",["ปลูกครับ","pluǔk khrãb"]],[0,"回去砍掉，跟我重新開始吧",["กลับไปตัดแล้วเริ่มต้นใหม่กับเรา","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb raō","กลับไปตัดแล้วเริ่มต้นใหม่กับผม","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb phóm"]]],"ต้นไม้ tòn maĩ 是樹，เริ่มต้น rèr:m tòn 是開始，兩個字都有 ต้น tòn，所以砍掉這棵，就可以重新開始。"],
-["face","打中我的心",[[0,"你的臉是碰到什麼了？",["หน้าไปโดนอะไรมา","naà paī doōn ǎ raī maā"]],[1,"怎麼了嗎？",["ทำไมอะพี่","thām maī ǎ phiì"]],[0,"是不是打中我的心了？",["โดนใจพี่หรือเปล่า","doōn jaī phiì reú: plaǒ"]]],"โดน doōn 是碰到、被打到，โดนใจ doōn jaī 就是打中心、很合心意。最後這句的 พี่ phiì 指的是你自己。"]
 ];
 // 組句方塊：[代號, 中文, [接在中間：女生版, 拼音, 男生版, 拼音], [放在句尾，有加 ค่ะ／คะ／ครับ：女生版, 拼音, 男生版, 拼音]]
 const MIX=[
-["先打招呼",[["hi","你好",["สวัสดี","sǎ wǎd diī","สวัสดี","sǎ wǎd diī"],["สวัสดีค่ะ","sǎ wǎd diī khǎ","สวัสดีครับ","sǎ wǎd diī khrãb"]],["name","我叫＿＿",["เราชื่อ＿＿","raō cheù: ＿＿","ผมชื่อ＿＿","phóm cheù: ＿＿"],["เราชื่อ＿＿ค่ะ","raō cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"]],["from","我來自台灣",["เรามาจากไต้หวัน","raō maā jaǎk taì wán","ผมมาจากไต้หวัน","phóm maā jaǎk taì wán"],["เรามาจากไต้หวันค่ะ","raō maā jaǎk taì wán khǎ","ผมมาจากไต้หวันครับ","phóm maā jaǎk taì wán khrãb"]],["years","我當你的粉絲三年了",["เราเป็นแฟนคลับพี่มาสามปีแล้ว","raō pēn faē:n khlãb phiì maā saám piī laẽ:w","ผมเป็นแฟนคลับพี่มาสามปีแล้ว","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w"],["เราเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","raō pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"]],["welcome","歡迎來台灣",["ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã","ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã"],["ยินดีต้อนรับสู่ไต้หวันนะคะ","yīn diī tòr:n rãb suǔ taì wán nã khã","ยินดีต้อนรับสู่ไต้หวันนะครับ","yīn diī tòr:n rãb suǔ taì wán nã khrãb"]]]],
-["稱讚和告白",[["like","我好喜歡你",["เราชอบพี่มากๆ","raō chòr:b phiì maàk maàk","ผมชอบพี่มากๆ","phóm chòr:b phiì maàk maàk"],["เราชอบพี่มากๆค่ะ","raō chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"]],["song","我好喜歡你的歌",["เราชอบเพลงของพี่มากๆ","raō chòr:b phleēng khór:ng phiì maàk maàk","ผมชอบเพลงของพี่มากๆ","phóm chòr:b phleēng khór:ng phiì maàk maàk"],["เราชอบเพลงของพี่มากๆค่ะ","raō chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"]],["act","我好喜歡你的表演",["เราชอบการแสดงของพี่มากๆ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk","ผมชอบการแสดงของพี่มากๆ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk"],["เราชอบการแสดงของพี่มากๆค่ะ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"]],["lor","你好帥",["พี่หล่อมากๆ","phiì lǒr: maàk maàk","พี่หล่อมากๆ","phiì lǒr: maàk maàk"],["พี่หล่อมากๆค่ะ","phiì lǒr: maàk maàk khǎ","พี่หล่อมากๆครับ","phiì lǒr: maàk maàk khrãb"]],["suay","你好漂亮",["พี่สวยมากๆ","phiì suá:y maàk maàk","พี่สวยมากๆ","phiì suá:y maàk maàk"],["พี่สวยมากๆค่ะ","phiì suá:y maàk maàk khǎ","พี่สวยมากๆครับ","phiì suá:y maàk maàk khrãb"]],["narak","你好可愛",["พี่น่ารักมากๆ","phiì naà rãk maàk maàk","พี่น่ารักมากๆ","phiì naà rãk maàk maàk"],["พี่น่ารักมากๆค่ะ","phiì naà rãk maàk maàk khǎ","พี่น่ารักมากๆครับ","phiì naà rãk maàk maàk khrãb"]],["miss","我超想你的",["คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y","คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y"],["คิดถึงพี่มากๆเลยค่ะ","khĩd theúng phiì maàk maàk lēr:y khǎ","คิดถึงพี่มากๆเลยครับ","khĩd theúng phiì maàk maàk lēr:y khrãb"]]]],
+["先打招呼",[["hi","你好",["สวัสดี","sǎ wǎd diī","สวัสดี","sǎ wǎd diī"],["สวัสดีค่ะ","sǎ wǎd diī khǎ","สวัสดีครับ","sǎ wǎd diī khrãb"]],["name","我叫＿＿",["ฉันชื่อ＿＿","chán cheù: ＿＿","ผมชื่อ＿＿","phóm cheù: ＿＿"],["ฉันชื่อ＿＿ค่ะ","chán cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"]],["from","我來自台灣",["ฉันมาจากไต้หวัน","chán maā jaǎk taì wán","ผมมาจากไต้หวัน","phóm maā jaǎk taì wán"],["ฉันมาจากไต้หวันค่ะ","chán maā jaǎk taì wán khǎ","ผมมาจากไต้หวันครับ","phóm maā jaǎk taì wán khrãb"]],["years","我當你的粉絲三年了",["ฉันเป็นแฟนคลับพี่มาสามปีแล้ว","chán pēn faē:n khlãb phiì maā saám piī laẽ:w","ผมเป็นแฟนคลับพี่มาสามปีแล้ว","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w"],["ฉันเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","chán pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"]],["welcome","歡迎來台灣",["ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã","ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã"],["ยินดีต้อนรับสู่ไต้หวันนะคะ","yīn diī tòr:n rãb suǔ taì wán nã khã","ยินดีต้อนรับสู่ไต้หวันนะครับ","yīn diī tòr:n rãb suǔ taì wán nã khrãb"]]]],
+["稱讚和告白",[["like","我好喜歡你",["ฉันชอบพี่มากๆ","chán chòr:b phiì maàk maàk","ผมชอบพี่มากๆ","phóm chòr:b phiì maàk maàk"],["ฉันชอบพี่มากๆค่ะ","chán chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"]],["song","我好喜歡你的歌",["ฉันชอบเพลงของพี่มากๆ","chán chòr:b phleēng khór:ng phiì maàk maàk","ผมชอบเพลงของพี่มากๆ","phóm chòr:b phleēng khór:ng phiì maàk maàk"],["ฉันชอบเพลงของพี่มากๆค่ะ","chán chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"]],["act","我好喜歡你的表演",["ฉันชอบการแสดงของพี่มากๆ","chán chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk","ผมชอบการแสดงของพี่มากๆ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk"],["ฉันชอบการแสดงของพี่มากๆค่ะ","chán chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"]],["lor","你好帥",["พี่หล่อมากๆ","phiì lǒr: maàk maàk","พี่หล่อมากๆ","phiì lǒr: maàk maàk"],["พี่หล่อมากๆค่ะ","phiì lǒr: maàk maàk khǎ","พี่หล่อมากๆครับ","phiì lǒr: maàk maàk khrãb"]],["suay","你好漂亮",["พี่สวยมากๆ","phiì suá:y maàk maàk","พี่สวยมากๆ","phiì suá:y maàk maàk"],["พี่สวยมากๆค่ะ","phiì suá:y maàk maàk khǎ","พี่สวยมากๆครับ","phiì suá:y maàk maàk khrãb"]],["narak","你好可愛",["พี่น่ารักมากๆ","phiì naà rãk maàk maàk","พี่น่ารักมากๆ","phiì naà rãk maàk maàk"],["พี่น่ารักมากๆค่ะ","phiì naà rãk maàk maàk khǎ","พี่น่ารักมากๆครับ","phiì naà rãk maàk maàk khrãb"]],["miss","我超想你的",["คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y","คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y"],["คิดถึงพี่มากๆเลยค่ะ","khĩd theúng phiì maàk maàk lēr:y khǎ","คิดถึงพี่มากๆเลยครับ","khĩd theúng phiì maàk maàk lēr:y khrãb"]]]],
 ["想請對方做",[["heart","給我一個愛心",["ขอหัวใจหน่อย","khór: huá: jaī nǒr:y","ขอหัวใจหน่อย","khór: huá: jaī nǒr:y"],["ขอหัวใจหน่อยค่ะ","khór: huá: jaī nǒr:y khǎ","ขอหัวใจหน่อยครับ","khór: huá: jaī nǒr:y khrãb"]],["hug","可以抱一下嗎",["ขอกอดหน่อยได้ไหม","khór: kǒr:d nǒr:y daì maí","ขอกอดหน่อยได้ไหม","khór: kǒr:d nǒr:y daì maí"],["ขอกอดหน่อยได้ไหมคะ","khór: kǒr:d nǒr:y daì maí khã","ขอกอดหน่อยได้ไหมครับ","khór: kǒr:d nǒr:y daì maí khrãb"]],["pose","可以比這個動作嗎",["ขอท่านี้ได้ไหม","khór: thaà niĩ daì maí","ขอท่านี้ได้ไหม","khór: thaà niĩ daì maí"],["ขอท่านี้ได้ไหมคะ","khór: thaà niĩ daì maí khã","ขอท่านี้ได้ไหมครับ","khór: thaà niĩ daì maí khrãb"]],["write","可以幫我寫上名字嗎",["ช่วยเขียนชื่อให้หน่อยได้ไหม","chuà:y khiá:n cheù: haì nǒr:y daì maí","ช่วยเขียนชื่อให้หน่อยได้ไหม","chuà:y khiá:n cheù: haì nǒr:y daì maí"],["ช่วยเขียนชื่อให้หน่อยได้ไหมคะ","chuà:y khiá:n cheù: haì nǒr:y daì maí khã","ช่วยเขียนชื่อให้หน่อยได้ไหมครับ","chuà:y khiá:n cheù: haì nǒr:y daì maí khrãb"]]]],
 ["最後支持和道別",[["will","我會一直鼓勵你喔",["จะเป็นกำลังใจให้นะ","jǎ pēn kām lāng jaī haì nã","จะเป็นกำลังใจให้นะ","jǎ pēn kām lāng jaī haì nã"],["จะเป็นกำลังใจให้นะคะ","jǎ pēn kām lāng jaī haì nã khã","จะเป็นกำลังใจให้นะครับ","jǎ pēn kām lāng jaī haì nã khrãb"]],["ever","我會永遠支持你",["จะสนับสนุนพี่ตลอดไป","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī","จะสนับสนุนพี่ตลอดไป","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī"],["จะสนับสนุนพี่ตลอดไปค่ะ","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī khǎ","จะสนับสนุนพี่ตลอดไปครับ","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī khrãb"]],["fight","加油喔",["สู้ๆนะ","suù suù nã","สู้ๆนะ","suù suù nã"],["สู้ๆนะคะ","suù suù nã khã","สู้ๆนะครับ","suù suù nã khrãb"]],["rest","多休息喔",["พักผ่อนเยอะๆนะ","phãk phǒr:n yẽr yẽr nã","พักผ่อนเยอะๆนะ","phãk phǒr:n yẽr yẽr nã"],["พักผ่อนเยอะๆนะคะ","phãk phǒr:n yẽr yẽr nã khã","พักผ่อนเยอะๆนะครับ","phãk phǒr:n yẽr yẽr nã khrãb"]],["health","照顧好身體喔",["ดูแลสุขภาพด้วยนะ","duū laē: sǔk khǎ phaàb duà:y nã","ดูแลสุขภาพด้วยนะ","duū laē: sǔk khǎ phaàb duà:y nã"],["ดูแลสุขภาพด้วยนะคะ","duū laē: sǔk khǎ phaàb duà:y nã khã","ดูแลสุขภาพด้วยนะครับ","duū laē: sǔk khǎ phaàb duà:y nã khrãb"]],["thanks","謝謝你來台灣",["ขอบคุณที่มาไต้หวันนะ","khǒr:b khūn thiì maā taì wán nã","ขอบคุณที่มาไต้หวันนะ","khǒr:b khūn thiì maā taì wán nã"],["ขอบคุณที่มาไต้หวันนะคะ","khǒr:b khūn thiì maā taì wán nã khã","ขอบคุณที่มาไต้หวันนะครับ","khǒr:b khūn thiì maā taì wán nã khrãb"]],["back","要再來台灣喔",["กลับมาไต้หวันอีกนะ","klǎb maā taì wán iǐk nã","กลับมาไต้หวันอีกนะ","klǎb maā taì wán iǐk nã"],["กลับมาไต้หวันอีกนะคะ","klǎb maā taì wán iǐk nã khã","กลับมาไต้หวันอีกนะครับ","klǎb maā taì wán iǐk nã khrãb"]],["see","下次再見喔",["แล้วเจอกันใหม่นะ","laẽ:w jēr: kān maǐ nã","แล้วเจอกันใหม่นะ","laẽ:w jēr: kān maǐ nã"],["แล้วเจอกันใหม่นะคะ","laẽ:w jēr: kān maǐ nã khã","แล้วเจอกันใหม่นะครับ","laẽ:w jēr: kān maǐ nã khrãb"]]]]
 ];
-// 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），撩人句是「代號-第幾句-f.mp3」（從 0 算，只錄你說的部分）。組句方塊：放在句尾的用同一個「代號」（heart 的句尾有加 ค่ะ，是「heart-e」），接在中間、沒有語尾的是「代號-0」。錄好的代號加進 REC，沒有的先用裝置語音
+// 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），組句方塊：放在句尾的用同一個「代號」（heart 的句尾有加 ค่ะ，是「heart-e」），接在中間、沒有語尾的是「代號-0」。錄好的代號加進 REC，沒有的先用裝置語音
 const REC=new Set([]);
 // 示範動作的小人：每個人是 [頭, 肩, 腰, 左手（4 點）, 右手（4 點）, 左腳（3 點）, 右腳（3 點）]，站著的樣子是 STAND，點了會從站著變成 POSE 裡的動作
 // POSE：代號:[畫面範圍, [[x 位移, 是不是明星, 動作, 哪隻手要畫在身體前面（L／R）]…], 另外畫的東西, 說明]
@@ -304,7 +288,7 @@ let man=keep.get('sex')==='1'?1:0,slow=false,name=keep.get('name')||'',at=0;
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 const ZOOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg>';
 // ALL：可以放大的每一句，依畫面順序
-const ALL=[...SAY.flatMap(g=>g[3].map(x=>({id:x[0],zh:x[1],t:x[2]}))),...TALK.flatMap(t=>t[2].map((l,i)=>l[0]?null:{id:t[0]+'-'+i,zh:l[1],t:l[2]}).filter(Boolean))];
+const ALL=SAY.flatMap(g=>g[3].map(x=>({id:x[0],zh:x[1],t:x[2]})));
 const IX=new Map(ALL.map((x,i)=>[x.id,i]));
 const th=x=>man&&x.t[2]?x.t[2]:x.t[0],py=x=>man&&x.t[2]?x.t[3]:x.t[1];
 const put=(s,e)=>name?s.split('＿＿').join(e?' '+name+' ':name):s;
@@ -314,10 +298,9 @@ const whole=s=>name&&name.length<9?esc(s).replace(esc(name),'<span style="white-
 function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><span class="two"><button type="button" class="ic" data-play="'+i+'" tabindex="-1" aria-hidden="true">'+ICON+'</button><button type="button" class="ic zoom" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'">'+ZOOM+'</button></span>';}
 function draw(){
   $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+(POSE[x[0]]?'<button type="button" class="fig" data-play="'+IX.get(x[0])+'" aria-label="聽並看動作：'+POSE[x[0]][3]+'">'+figure(x[0],1)+'</button>':'')+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
-  $('talks').innerHTML=TALK.map(t=>'<div class="talk"><h3>'+t[1]+'</h3><div class="turns">'+t[2].map((l,i)=>l[0]?'<div class="say star"><div><em>明星</em>'+(l[1]!==l[2][0]?'<span class="zh">'+esc(l[1])+'</span>':'')+'<div class="th" lang="th">'+esc(l[2][0])+'</div>'+(l[2][1]!==l[2][0]?'<span class="py">'+esc(l[2][1])+'</span>':'')+'</div></div>':'<div class="say">'+line(t[0]+'-'+i)+'</div>').join('')+'</div><p class="note">'+thai(t[3])+'</p></div>').join('');
   document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
 }
-$('jump').innerHTML=[['mix','自己組一句'],...SAY.map(g=>[g[0],g[1]]),['tease','撩人句'],['call','稱呼']].map(x=>'<a href="#'+x[0]+'">'+x[1]+'</a>').join('');
+$('jump').innerHTML=[...SAY.map(g=>[g[0],g[1]]),['call','稱呼'],['mix','自己組一句']].map(x=>'<a href="#'+x[0]+'"'+(x[0]==='mix'?' class="go"':'')+'>'+x[1]+'</a>').join('');
 $('status').textContent='點句子就會發音，按右邊的箭頭可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
 
 const synth=window.speechSynthesis,aud=new Audio();let lit=null;
