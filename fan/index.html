@@ -319,7 +319,7 @@ function figure(id,t){
   if(id==='mini')return svg('-14 -10 60 46','<path fill="none" stroke="'+SKIN+'" stroke-width="9.500" d="M13.500 25L11.500 34"/><path fill="none" stroke="'+IDOL[1]+'" stroke-width="13" d="M12.300 31.500L10 42"/><path fill="none" stroke="'+IDOL[0]+'" stroke-width="13" d="M11.900 33.500L10 42"/>'+PART.mini+love(14.700,-3.500-(1-t)*-3,.5*late));
   if(id==='pose'){
     // 你先舉手，對方再跟著舉
-    const P=(x,c,h,k)=>'<g transform="translate('+x+' 0)"><g transform="translate(3.300 -1.500)">'+torso(c)+h+'</g><g transform="translate('+f2(mix(-3.200,-1.600,k))+' '+f2(mix(10.500,1,k))+') rotate('+f2(mix(-16,0,k))+' 7.700 12.500)">'+PART.rhand+'</g>'+sleeve(path('M11.500 27C9 32 6 34 5 32L4.600 24.500','M11.500 27C7.500 31 4.700 29 5.100 24L6.100 15.500',k),[c[0],c[0]],5.400)+'</g>';
+    const P=(x,c,h,k)=>'<g transform="translate('+x+' 0)"><g transform="translate(3.300 -1.500)">'+torso(c)+h+'</g><g transform="translate('+f2(mix(-3.200,-1.600,k))+' '+f2(mix(10.500,1,k))+') rotate('+f2(mix(-16,0,k))+' 7.700 12.500)">'+PART.rhand+'</g>'+'<path fill="none" stroke="'+c[0]+'" stroke-width="5.800" stroke-linecap="round" stroke-linejoin="round" d="'+path('M11.500 27C9 32 6 34 5 32L4.600 24.500','M11.500 27C7.500 31 4.700 29 5.100 24L6.100 15.500',k)+'"/>'+'</g>';
     return svg('-3 -6 66 36',P(0,YOU,head('Y',1),soft(t*1.8))+P(30,IDOL,head('S',1),soft(t*1.8-.8)));
   }
   const you=(x,r,hp,extra)=>'<g transform="translate('+f2(x-gap)+' 0)">'+torso(YOU)+(extra||'')+'<g transform="rotate('+r+' 16 23)">'+head('Y',hp)+'</g></g>',
