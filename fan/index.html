@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>泰想見你｜阿燈追星泰文</title>
+<title>追星燈塔｜阿燈追星泰文</title>
 <meta name="description" content="見面會前，把想對明星說的泰文練到順口：擊掌、合照、簽名送禮、告白，每句都有拼音和發音。">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
@@ -38,6 +38,8 @@ main{padding-bottom:40px}
 .set div{display:flex;align-items:center;gap:10px}
 .set button{min-height:46px;padding:0 20px;border:2px solid var(--line);border-radius:999px;background:none;font-size:17px;cursor:pointer}
 .set button[aria-pressed=true]{border-color:var(--band);background:var(--band);color:var(--on)}
+.who{display:flex;align-items:center;gap:10px;flex:1 1 250px;white-space:nowrap}
+.who input{flex:1;min-height:46px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
 .set p{flex:1 1 100%;margin:0;font-size:15px;color:var(--mute)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .jump a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
@@ -57,16 +59,57 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 .th{font-weight:600;font-size:28px;line-height:1.55;overflow-wrap:anywhere;text-wrap:balance}
 .py{font-size:17px;line-height:1.45}
 .open:hover .th{text-decoration:underline;text-decoration-color:var(--band);text-decoration-thickness:4px;text-underline-offset:8px}
-.ic{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--soft);cursor:pointer}
-.ic svg,.big svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--soft);cursor:pointer}
+.ic svg,.big svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.zoom{background:none;border:2px solid var(--line)}
 .ic.on{background:var(--band);color:var(--on)}
 .ic:hover{background:var(--band);color:var(--on)}
 .note{grid-column:1/-1;margin:8px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15.5px;color:var(--mute)}
 .note [lang=th]{color:var(--ink)}
-.fill{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)}
-.fill input{flex:1 1 160px;min-height:46px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.two{display:grid;gap:6px}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}.list .s{align-content:start}.list .s:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){.s{padding:16px 18px}.th{font-size:25px}section{margin-top:32px}h2{font-size:25px}}
+
+/* 自己組一句：上面是方塊，下面是固定在畫面底部的組句盤 */
+.row+.row{margin-top:14px}
+.row h3{margin:0 0 8px;font-size:17px;font-weight:400;color:var(--mute)}
+.blocks{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:flex;align-items:center;gap:10px;max-width:400px;padding:10px 8px 11px 16px;border-radius:18px;background:var(--card);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.b>button{border:0;background:none;padding:0;text-align:start;cursor:inherit}
+.b .hear{flex:1;border-radius:8px}
+.b .hear>*{display:block}
+.b .zh{font-size:15px}.b .th{font-size:21px;line-height:1.5}.b .py{font-size:15px;line-height:1.35}
+.b .add{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:24px;line-height:1;cursor:pointer}
+.b .add:hover,.b.on .add{background:var(--band);color:var(--on)}
+.b.on{outline:3px solid var(--band)}
+.b.held{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;box-shadow:0 16px 34px -10px rgba(26,34,71,.55);outline:3px solid var(--band)}
+.ghost.b .add,.ghost .x{display:none}.ghost.b{padding-right:16px}
+.tray{position:sticky;bottom:0;z-index:20;margin:16px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#1a2247;color:#fff;box-shadow:0 -10px 30px -16px rgba(26,34,71,.7)}
+.slots{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;padding:6px;border:2px dashed #6d77a8;border-radius:16px}
+.tray.over .slots{border-color:#ffc93c;background:#2a3568}
+.slots p{margin:auto;text-align:center;color:#c9cfe8;font-size:15.5px}
+.p{display:flex;align-items:center;max-width:100%;touch-action:none;border-radius:11px;background:#fff3cf;color:#1a2247;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.p.on{background:#ffc93c}.p.held{opacity:.35}
+.p button{min-height:42px;border:0;background:none;cursor:inherit}
+.p .hear{display:flex;align-items:center;gap:8px;padding:0 0 0 12px;text-align:start;font-size:16px;line-height:1.25}
+.p i{font-style:normal;font-size:15px;opacity:.75}
+.p .x{width:40px;font-size:20px;cursor:pointer}
+.mark{flex:none;width:4px;margin-inline:-2px;border-radius:2px;background:#ffc93c}
+.out{margin:8px 2px 0;font-size:15.5px;line-height:1.45}
+.out b{display:block;font-weight:600;font-size:20px;line-height:1.5;color:#ffd75e;text-wrap:balance}
+.do{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.do button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border:2px solid #6d77a8;border-radius:999px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
+.do button:disabled{opacity:.45;cursor:default}
+.do #mPlay{border-color:#ffc93c;background:#ffc93c;color:#1a2247}
+.do button[aria-pressed=true]{border-color:#ffc93c;color:#ffd75e}
+.do button:enabled:hover{border-color:#ffc93c}
+.do svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tray :focus-visible{outline-color:#ffc93c}
+@media(min-width:924px){.tray{margin-inline:0;padding-inline:22px}}
+@media(max-width:700px){.blocks{flex-wrap:nowrap;margin-inline:-16px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none}.blocks::-webkit-scrollbar{display:none}.b{flex:none;max-width:244px}.row+.row{margin-top:8px}.row h3{margin-bottom:4px;font-size:15.5px}.do{gap:6px}.do button{flex:1 1 auto;padding:0 9px;font-size:15px}.tray{padding-top:10px}.p button{min-height:38px}.p .hear{font-size:15px;gap:6px;padding-left:9px}.p .x{width:32px}.slots{gap:5px;padding:5px;min-height:50px}.out{margin-top:6px;font-size:14.5px;line-height:1.35}.out b{font-size:18px;line-height:1.45}}
+@media(max-width:360px){.do svg{display:none}}
+@media(max-height:520px){.tray{position:static;border-radius:24px}}
 
 /* 撩人句：一來一往 */
 .talk{padding:22px 24px;border-radius:22px;background:var(--card)}
@@ -95,8 +138,9 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 .big{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#1a2247;color:#fff}
 .big::backdrop{background:#1a2247}
 .big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.sign{position:relative;display:grid;place-content:center;justify-items:center;margin:14px 14px 0;padding:34px;text-align:center;border-radius:22px;overflow:hidden}
+.sign{position:relative;max-height:100%;display:grid;place-content:center;justify-items:center;margin:14px 14px 0;padding:34px;text-align:center;border-radius:22px;overflow:hidden}
 .sign::before{--b:radial-gradient(circle,#ffc93c 3.6px,rgba(255,201,60,.22) 4.4px 7px,transparent 7.6px);content:"";position:absolute;inset:0;pointer-events:none;background:var(--b) 0 0/22px 22px round no-repeat,var(--b) 0 100%/22px 22px round no-repeat,var(--b) 0 0/22px 22px no-repeat round,var(--b) 100% 0/22px 22px no-repeat round}
+#bTh .seg1{display:block;text-wrap:balance}
 #bTh{font-weight:600;line-height:1.5;color:#ffd75e;text-wrap:balance;max-width:100%}
 #bPy{margin:10px 0 0;font-size:clamp(17px,2.6vw,26px);line-height:1.5;text-wrap:balance}
 #bZh{margin:4px 0 0;font-size:clamp(16px,2.2vw,22px);color:#c9cfe8}
@@ -151,16 +195,25 @@ header img{view-transition-name:win}
 <nav class="lampnav" aria-label="阿燈的三個頁面"><a class="site" href="../">泰國紅綠燈 Win</a><div class="seg"><b class="glide" aria-hidden="true"></b><div class="names"><a href="../"><span>阿燈正傳</span></a><a href="../dict/"><span>說泰解字</span></a><a href="../tools/"><span>泰悟時報</span></a></div></div></nav>
 <header><div class="in">
   <img src="../dict/logo.webp" width="260" height="266" alt="">
-  <div><h1>泰想見你</h1><small><span>見面會前，把想對明星說的</span><span>泰文練到順口</span></small></div>
+  <div><h1>追星燈塔</h1><small><span>見面會前，把想對明星說的</span><span>泰文練到順口</span></small></div>
 </div></header>
 <main class="in">
   <div class="set">
     <div role="group" aria-label="你是">你是<button type="button" data-sex="0">女生</button><button type="button" data-sex="1">男生</button></div>
     <div><button type="button" id="slow" aria-pressed="false">放慢念</button></div>
-    <p id="status">點句子，可以放大給明星看。</p>
+    <label class="who">你的名字<input id="name" maxlength="20" autocomplete="off" placeholder="中文、英文、泰文都可以"></label>
+    <p id="status"></p>
   </div>
   <nav class="jump" id="jump" aria-label="選情境"></nav>
   <p class="tip" id="tip" role="status"></p>
+  <section id="mix"><h2>自己組一句</h2><p>點方塊可以聽發音。把方塊往下拉，或按＋，就能照順序接成一句。</p>
+    <div id="rows"></div>
+    <div class="tray" id="tray" role="group" aria-label="組句盤">
+      <div class="slots" id="slots"></div>
+      <p class="out" id="out" aria-live="polite" hidden></p>
+      <div class="do"><button type="button" id="mPlay">聽整句</button><button type="button" id="mBig">放大</button><button type="button" id="mEnd" aria-pressed="true"></button><button type="button" id="mClear">清空</button></div>
+    </div>
+  </section>
   <div id="list"></div>
   <section id="tease"><h2>撩人句</h2><p>一來一往，先練熟你的部分，也要聽得懂對方回答。</p><div id="talks"></div></section>
   <section id="call"><h2>稱呼怎麼選</h2><p>句子裡都先用 <span lang="th">พี่</span> phiì 稱呼對方，可以依照年紀換掉。</p>
@@ -197,7 +250,14 @@ const TALK=[
 ["tree","跟我重新開始",[[0,"家裡有種樹嗎？",["ที่บ้านปลูกต้นไม้ไหม","thiì baàn pluǔk tòn maĩ maí"]],[1,"有種",["ปลูกครับ","pluǔk khrãb"]],[0,"回去砍掉，跟我重新開始吧",["กลับไปตัดแล้วเริ่มต้นใหม่กับเรา","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb raō","กลับไปตัดแล้วเริ่มต้นใหม่กับผม","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb phóm"]]],"ต้นไม้ tòn maĩ 是樹，เริ่มต้น rèr:m tòn 是開始，兩個字都有 ต้น tòn，所以砍掉這棵，就可以重新開始。"],
 ["face","打中我的心",[[0,"你的臉是碰到什麼了？",["หน้าไปโดนอะไรมา","naà paī doōn ǎ raī maā"]],[1,"怎麼了嗎？",["ทำไมอะพี่","thām maī ǎ phiì"]],[0,"是不是打中我的心了？",["โดนใจพี่หรือเปล่า","doōn jaī phiì reú: plaǒ"]]],"โดน doōn 是碰到、被打到，โดนใจ doōn jaī 就是打中心、很合心意。最後這句的 พี่ phiì 指的是你自己。"]
 ];
-// 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），撩人句是「代號-第幾句-f.mp3」（從 0 算，只錄你說的部分）。錄好的代號加進 REC，沒有的先用裝置語音
+// 組句方塊：[代號, 中文, [接在中間：女生版, 拼音, 男生版, 拼音], [放在句尾，有加 ค่ะ／คะ／ครับ：女生版, 拼音, 男生版, 拼音]]
+const MIX=[
+["先打招呼",[["hi","你好",["สวัสดี","sǎ wǎd diī","สวัสดี","sǎ wǎd diī"],["สวัสดีค่ะ","sǎ wǎd diī khǎ","สวัสดีครับ","sǎ wǎd diī khrãb"]],["name","我叫＿＿",["เราชื่อ＿＿","raō cheù: ＿＿","ผมชื่อ＿＿","phóm cheù: ＿＿"],["เราชื่อ＿＿ค่ะ","raō cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"]],["from","我來自台灣",["เรามาจากไต้หวัน","raō maā jaǎk taì wán","ผมมาจากไต้หวัน","phóm maā jaǎk taì wán"],["เรามาจากไต้หวันค่ะ","raō maā jaǎk taì wán khǎ","ผมมาจากไต้หวันครับ","phóm maā jaǎk taì wán khrãb"]],["years","我當你的粉絲三年了",["เราเป็นแฟนคลับพี่มาสามปีแล้ว","raō pēn faē:n khlãb phiì maā saám piī laẽ:w","ผมเป็นแฟนคลับพี่มาสามปีแล้ว","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w"],["เราเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","raō pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"]],["welcome","歡迎來台灣",["ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã","ยินดีต้อนรับสู่ไต้หวันนะ","yīn diī tòr:n rãb suǔ taì wán nã"],["ยินดีต้อนรับสู่ไต้หวันนะคะ","yīn diī tòr:n rãb suǔ taì wán nã khã","ยินดีต้อนรับสู่ไต้หวันนะครับ","yīn diī tòr:n rãb suǔ taì wán nã khrãb"]]]],
+["稱讚和告白",[["like","我好喜歡你",["เราชอบพี่มากๆ","raō chòr:b phiì maàk maàk","ผมชอบพี่มากๆ","phóm chòr:b phiì maàk maàk"],["เราชอบพี่มากๆค่ะ","raō chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"]],["song","我好喜歡你的歌",["เราชอบเพลงของพี่มากๆ","raō chòr:b phleēng khór:ng phiì maàk maàk","ผมชอบเพลงของพี่มากๆ","phóm chòr:b phleēng khór:ng phiì maàk maàk"],["เราชอบเพลงของพี่มากๆค่ะ","raō chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"]],["act","我好喜歡你的表演",["เราชอบการแสดงของพี่มากๆ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk","ผมชอบการแสดงของพี่มากๆ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk"],["เราชอบการแสดงของพี่มากๆค่ะ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"]],["lor","你好帥",["พี่หล่อมากๆ","phiì lǒr: maàk maàk","พี่หล่อมากๆ","phiì lǒr: maàk maàk"],["พี่หล่อมากๆค่ะ","phiì lǒr: maàk maàk khǎ","พี่หล่อมากๆครับ","phiì lǒr: maàk maàk khrãb"]],["suay","你好漂亮",["พี่สวยมากๆ","phiì suá:y maàk maàk","พี่สวยมากๆ","phiì suá:y maàk maàk"],["พี่สวยมากๆค่ะ","phiì suá:y maàk maàk khǎ","พี่สวยมากๆครับ","phiì suá:y maàk maàk khrãb"]],["narak","你好可愛",["พี่น่ารักมากๆ","phiì naà rãk maàk maàk","พี่น่ารักมากๆ","phiì naà rãk maàk maàk"],["พี่น่ารักมากๆค่ะ","phiì naà rãk maàk maàk khǎ","พี่น่ารักมากๆครับ","phiì naà rãk maàk maàk khrãb"]],["miss","我超想你的",["คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y","คิดถึงพี่มากๆเลย","khĩd theúng phiì maàk maàk lēr:y"],["คิดถึงพี่มากๆเลยค่ะ","khĩd theúng phiì maàk maàk lēr:y khǎ","คิดถึงพี่มากๆเลยครับ","khĩd theúng phiì maàk maàk lēr:y khrãb"]]]],
+["想請對方做",[["heart","給我一個愛心",["ขอหัวใจหน่อย","khór: huá: jaī nǒr:y","ขอหัวใจหน่อย","khór: huá: jaī nǒr:y"],["ขอหัวใจหน่อยค่ะ","khór: huá: jaī nǒr:y khǎ","ขอหัวใจหน่อยครับ","khór: huá: jaī nǒr:y khrãb"]],["hug","可以抱一下嗎",["ขอกอดหน่อยได้ไหม","khór: kǒr:d nǒr:y daì maí","ขอกอดหน่อยได้ไหม","khór: kǒr:d nǒr:y daì maí"],["ขอกอดหน่อยได้ไหมคะ","khór: kǒr:d nǒr:y daì maí khã","ขอกอดหน่อยได้ไหมครับ","khór: kǒr:d nǒr:y daì maí khrãb"]],["pose","可以比這個動作嗎",["ขอท่านี้ได้ไหม","khór: thaà niĩ daì maí","ขอท่านี้ได้ไหม","khór: thaà niĩ daì maí"],["ขอท่านี้ได้ไหมคะ","khór: thaà niĩ daì maí khã","ขอท่านี้ได้ไหมครับ","khór: thaà niĩ daì maí khrãb"]],["write","可以幫我寫上名字嗎",["ช่วยเขียนชื่อให้หน่อยได้ไหม","chuà:y khiá:n cheù: haì nǒr:y daì maí","ช่วยเขียนชื่อให้หน่อยได้ไหม","chuà:y khiá:n cheù: haì nǒr:y daì maí"],["ช่วยเขียนชื่อให้หน่อยได้ไหมคะ","chuà:y khiá:n cheù: haì nǒr:y daì maí khã","ช่วยเขียนชื่อให้หน่อยได้ไหมครับ","chuà:y khiá:n cheù: haì nǒr:y daì maí khrãb"]]]],
+["最後支持和道別",[["will","我會一直鼓勵你喔",["จะเป็นกำลังใจให้นะ","jǎ pēn kām lāng jaī haì nã","จะเป็นกำลังใจให้นะ","jǎ pēn kām lāng jaī haì nã"],["จะเป็นกำลังใจให้นะคะ","jǎ pēn kām lāng jaī haì nã khã","จะเป็นกำลังใจให้นะครับ","jǎ pēn kām lāng jaī haì nã khrãb"]],["ever","我會永遠支持你",["จะสนับสนุนพี่ตลอดไป","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī","จะสนับสนุนพี่ตลอดไป","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī"],["จะสนับสนุนพี่ตลอดไปค่ะ","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī khǎ","จะสนับสนุนพี่ตลอดไปครับ","jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī khrãb"]],["fight","加油喔",["สู้ๆนะ","suù suù nã","สู้ๆนะ","suù suù nã"],["สู้ๆนะคะ","suù suù nã khã","สู้ๆนะครับ","suù suù nã khrãb"]],["rest","多休息喔",["พักผ่อนเยอะๆนะ","phãk phǒr:n yẽr yẽr nã","พักผ่อนเยอะๆนะ","phãk phǒr:n yẽr yẽr nã"],["พักผ่อนเยอะๆนะคะ","phãk phǒr:n yẽr yẽr nã khã","พักผ่อนเยอะๆนะครับ","phãk phǒr:n yẽr yẽr nã khrãb"]],["health","照顧好身體喔",["ดูแลสุขภาพด้วยนะ","duū laē: sǔk khǎ phaàb duà:y nã","ดูแลสุขภาพด้วยนะ","duū laē: sǔk khǎ phaàb duà:y nã"],["ดูแลสุขภาพด้วยนะคะ","duū laē: sǔk khǎ phaàb duà:y nã khã","ดูแลสุขภาพด้วยนะครับ","duū laē: sǔk khǎ phaàb duà:y nã khrãb"]],["thanks","謝謝你來台灣",["ขอบคุณที่มาไต้หวันนะ","khǒr:b khūn thiì maā taì wán nã","ขอบคุณที่มาไต้หวันนะ","khǒr:b khūn thiì maā taì wán nã"],["ขอบคุณที่มาไต้หวันนะคะ","khǒr:b khūn thiì maā taì wán nã khã","ขอบคุณที่มาไต้หวันนะครับ","khǒr:b khūn thiì maā taì wán nã khrãb"]],["back","要再來台灣喔",["กลับมาไต้หวันอีกนะ","klǎb maā taì wán iǐk nã","กลับมาไต้หวันอีกนะ","klǎb maā taì wán iǐk nã"],["กลับมาไต้หวันอีกนะคะ","klǎb maā taì wán iǐk nã khã","กลับมาไต้หวันอีกนะครับ","klǎb maā taì wán iǐk nã khrãb"]],["see","下次再見喔",["แล้วเจอกันใหม่นะ","laẽ:w jēr: kān maǐ nã","แล้วเจอกันใหม่นะ","laẽ:w jēr: kān maǐ nã"],["แล้วเจอกันใหม่นะคะ","laẽ:w jēr: kān maǐ nã khã","แล้วเจอกันใหม่นะครับ","laẽ:w jēr: kān maǐ nã khrãb"]]]]
+];
+// 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），撩人句是「代號-第幾句-f.mp3」（從 0 算，只錄你說的部分）。組句方塊：放在句尾的用同一個「代號」（heart 的句尾有加 ค่ะ，是「heart-e」），接在中間、沒有語尾的是「代號-0」。錄好的代號加進 REC，沒有的先用裝置語音
 const REC=new Set([]);
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,6 +265,7 @@ const thai=t=>esc(t).replace(/[\u0E00-\u0E7F]+/g,'<span lang="th">$&</span>');
 const keep={get(k){try{return localStorage.getItem('ttfan-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('ttfan-'+k,v)}catch{}}};
 let man=keep.get('sex')==='1'?1:0,slow=false,name=keep.get('name')||'',at=0;
 const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+const ZOOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg>';
 // ALL：可以放大的每一句，依畫面順序
 const ALL=[...SAY.flatMap(g=>g[3].map(x=>({id:x[0],zh:x[1],t:x[2]}))),...TALK.flatMap(t=>t[2].map((l,i)=>l[0]?null:{id:t[0]+'-'+i,zh:l[1],t:l[2]}).filter(Boolean))];
 const IX=new Map(ALL.map((x,i)=>[x.id,i]));
@@ -213,48 +274,126 @@ const put=(s,e)=>name?s.split('＿＿').join(e?' '+name+' ':name):s;
 const text=x=>({th:put(th(x)),py:put(py(x)),zh:put(x.zh)});
 // 名字不要被拆成兩行（太長的才讓它換行）
 const whole=s=>name&&name.length<9?esc(s).replace(esc(name),'<span style="white-space:nowrap">$&</span>'):esc(s);
-function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><button type="button" class="ic" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'">'+ICON+'</button>';}
+function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><span class="two"><button type="button" class="ic" data-play="'+i+'" tabindex="-1" aria-hidden="true">'+ICON+'</button><button type="button" class="ic zoom" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'">'+ZOOM+'</button></span>';}
 function draw(){
-  $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+line(x[0])+(x[0]==='name'?'<label class="fill">填上你的名字<input id="name" maxlength="20" autocomplete="off" value="'+esc(name)+'" placeholder="中文、英文、泰文都可以"></label>':'')+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
+  $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
   $('talks').innerHTML=TALK.map(t=>'<div class="talk"><h3>'+t[1]+'</h3><div class="turns">'+t[2].map((l,i)=>l[0]?'<div class="say star"><div><em>明星</em>'+(l[1]!==l[2][0]?'<span class="zh">'+esc(l[1])+'</span>':'')+'<div class="th" lang="th">'+esc(l[2][0])+'</div>'+(l[2][1]!==l[2][0]?'<span class="py">'+esc(l[2][1])+'</span>':'')+'</div></div>':'<div class="say">'+line(t[0]+'-'+i)+'</div>').join('')+'</div><p class="note">'+thai(t[3])+'</p></div>').join('');
   document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
 }
-$('jump').innerHTML=[...SAY.map(g=>[g[0],g[1]]),['tease','撩人句'],['call','稱呼']].map(x=>'<a href="#'+x[0]+'">'+x[1]+'</a>').join('');
-$('status').textContent='點句子，可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
+$('jump').innerHTML=[['mix','自己組一句'],...SAY.map(g=>[g[0],g[1]]),['tease','撩人句'],['call','稱呼']].map(x=>'<a href="#'+x[0]+'">'+x[1]+'</a>').join('');
+$('status').textContent='點句子就會發音，按右邊的箭頭可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
 
 const synth=window.speechSynthesis,aud=new Audio();let lit=null;
 const off=()=>{lit&&lit.classList.remove('on');lit=null;};
-function device(s){
-  const tip=m=>{$('tip').textContent=m;};
+const glow=b=>{off();if(b){lit=b;b.classList.add('on');}};
+let run=0,keepU;
+const hush=()=>{run++;synth&&synth.cancel();aud.pause();off();$('tip').textContent='';return run;};
+function device(s,done){
+  const tip=m=>{$('tip').textContent=m;off();};
   if(!synth||!window.SpeechSynthesisUtterance)return tip('這個 App 不能播放發音，請改用 Chrome 或 Safari 開啟。');
   const vs=synth.getVoices(),v=vs.find(x=>/^th/i.test(x.lang));
   if(vs.length&&!v)return tip('這台裝置還沒有泰文語音，可以到系統設定下載。');
-  const u=new SpeechSynthesisUtterance(s);u.lang='th-TH';u.rate=slow?.55:.9;if(v)u.voice=v;u.onend=off;synth.speak(u);
+  const u=keepU=new SpeechSynthesisUtterance(s);u.lang='th-TH';u.rate=slow?.55:.9;if(v)u.voice=v;u.onend=done;u.onerror=done;synth.speak(u);
 }
-function play(i,b){
-  const x=ALL[i];$('tip').textContent='';synth&&synth.cancel();aud.pause();off();
-  if(b){lit=b;b.classList.add('on');}
-  const s=text(x).th.replace(/＿/g,' ');
-  if(!REC.has(x.id))return device(s);
-  aud.src='audio/'+x.id+(man?'-m':'-f')+'.mp3';aud.playbackRate=slow?.7:1;aud.onended=off;aud.play().catch(()=>device(s));
+// 一段念完接下一段；parts：[文字, 錄音代號, 要亮起來的按鈕]
+function chain(parts){
+  const me=hush();
+  (function next(i){
+    if(me!==run)return;if(i>=parts.length)return off();
+    const[s,id,el]=parts[i],go=()=>{if(me===run)next(i+1);},t=s.replace(/＿/g,' ');glow(el);
+    if(!REC.has(id))return device(t,go);
+    aud.src='audio/'+id+(man?'-m':'-f')+'.mp3';aud.playbackRate=slow?.7:1;aud.onended=go;aud.play().catch(()=>{if(me===run)device(t,go);});
+  })(0);
 }
+function play(i,b){const x=ALL[i];chain([[text(x).th,x.id,b&&(b.parentElement.querySelector('.ic[data-play]')||b)]]);}
 // 燈牌：字級從大往下試，直到整句放得進去
 function fit(){const t=$('bTh'),s=t.parentElement;let z=Math.min(150,innerWidth*.2);
   do{t.style.fontSize=z+'px';z-=2;}while(z>22&&(s.scrollHeight>s.clientHeight||t.scrollWidth>t.clientWidth+1||s.scrollWidth>s.clientWidth));}
-function show(i){at=(i+ALL.length)%ALL.length;const v=text(ALL[at]);$('bTh').innerHTML=whole(v.th);$('bPy').textContent=v.py;$('bZh').textContent=v.zh;fit();}
+function show(i){const own=i===null;at=own?null:(i+ALL.length)%ALL.length;const v=own?joined():text(ALL[at]);$('bPrev').hidden=$('bNext').hidden=own;$('bTh').innerHTML=own?mine.map((id,i)=>'<span class="seg1">'+whole(piece(id,isEnd(i)).th)+'</span>').join(''):whole(v.th);$('bPy').textContent=v.py;$('bZh').textContent=v.zh;fit();}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.open){$('big').showModal();document.documentElement.style.overflow='hidden';show(+b.dataset.open);}
+  if(b.dataset.open)enlarge(+b.dataset.open);
   else if(b.dataset.play)play(+b.dataset.play,b);
-  else if(b.dataset.sex){man=+b.dataset.sex;keep.set('sex',man);draw();}
+  else if(b.dataset.sex){man=+b.dataset.sex;keep.set('sex',man);hush();draw();rows();tray();}
   else if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);}
 });
-$('bPrev').onclick=()=>show(at-1);$('bNext').onclick=()=>show(at+1);$('bPlay').onclick=()=>play(at);$('bClose').onclick=()=>$('big').close();
-$('big').addEventListener('close',()=>{document.documentElement.style.overflow='';synth&&synth.cancel();aud.pause();});
-$('big').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+$('bPrev').onclick=()=>show(at-1);$('bNext').onclick=()=>show(at+1);$('bPlay').onclick=()=>at===null?playMix():play(at);$('bClose').onclick=()=>$('big').close();
+$('big').addEventListener('close',()=>{document.documentElement.style.overflow='';hush();});
+$('big').addEventListener('keydown',e=>{if(at===null)return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
 addEventListener('resize',()=>{if($('big').open)fit();});
-document.addEventListener('input',e=>{if(e.target.id!=='name')return;name=e.target.value.trim();keep.set('name',name);
-  const r=document.querySelector('[data-row=name]'),v=text(ALL[IX.get('name')]);r.querySelector('.zh').textContent=v.zh;r.querySelector('.th').textContent=v.th;r.querySelector('.py').textContent=v.py;});
+const enlarge=i=>{$('big').showModal();document.documentElement.style.overflow='hidden';show(i);};
+$('name').value=name;
+$('name').addEventListener('input',e=>{name=e.target.value.trim();keep.set('name',name);draw();rows();tray();});
+
+// 自己組一句：mine 是放進組句盤的方塊代號，照順序。最後一塊自動用有 ค่ะ／คะ／ครับ 的說法
+const BL=new Map(MIX.flatMap(g=>g[1]).map(x=>[x[0],x])),MAX=4;
+let mine=(keep.get('mix')||'').split(',').filter(i=>BL.has(i)).slice(0,MAX),polite=keep.get('end')!=='0';
+const piece=(id,end)=>{const x=BL.get(id),t=x[end?3:2];return{th:put(t[man?2:0]),py:put(t[man?3:1]),zh:put(x[1])};};
+const isEnd=i=>polite&&i===mine.length-1;
+const joined=()=>{const a=mine.map((id,i)=>piece(id,isEnd(i)));return{th:a.map(x=>x.th).join(' '),py:a.map(x=>x.py).join(' '),zh:a.map(x=>x.zh).join('，')};};
+const code=(id,end)=>end?(id==='heart'?'heart-e':id):id+'-0';
+function rows(){$('rows').innerHTML=MIX.map(g=>'<div class="row"><h3>'+g[0]+'</h3><div class="blocks">'+g[1].map(x=>{const v=piece(x[0]);return'<div class="b" data-b="'+x[0]+'"><button type="button" class="hear" aria-label="聽：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><button type="button" class="add" aria-label="加入：'+esc(v.zh)+'">＋</button></div>';}).join('')+'</div></div>').join('');}
+function tray(){
+  const n=mine.length;keep.set('mix',mine.join());
+  $('slots').innerHTML=n?mine.map((id,i)=>{const v=piece(id,isEnd(i));return'<div class="p" data-i="'+i+'"><button type="button" class="hear" aria-label="第 '+(i+1)+' 段：'+esc(v.zh)+'，左右鍵可以換順序"><i>'+(i+1)+'</i>'+esc(v.zh)+'</button><button type="button" class="x" aria-label="拿掉：'+esc(v.zh)+'">×</button></div>';}).join(''):'<p>把方塊拉到這裡</p>';
+  const v=joined();$('out').hidden=!n;$('out').innerHTML='<b lang="th">'+esc(v.th)+'</b>'+esc(v.py);
+  for(const k of['mPlay','mBig','mClear'])$(k).disabled=!n;
+  $('mPlay').innerHTML=ICON+'聽整句';$('mBig').innerHTML=ZOOM+'放大';
+  $('mEnd').innerHTML='句尾 <span lang="th">'+(man?'ครับ':'ค่ะ')+'</span>';$('mEnd').setAttribute('aria-pressed',polite);
+}
+function insert(id,k){if(mine.length>=MAX){note5();return false;}mine.splice(k,0,id);tray();return true;}
+function note5(){$('out').innerHTML='最多接 '+MAX+' 段，先拿掉一段再加。';}
+const playMix=()=>chain(mine.map((id,i)=>[piece(id,isEnd(i)).th,code(id,isEnd(i)),$('slots').children[i]]));
+$('mPlay').onclick=playMix;$('mBig').onclick=()=>enlarge(null);$('mClear').onclick=()=>{hush();mine=[];tray();};
+$('mEnd').onclick=()=>{polite=!polite;keep.set('end',polite?1:0);hush();tray();};
+
+// 拖拉：滑鼠按住就能拉；手機手指往下拉方塊就會拿起來，左右滑還是捲動那一排，往上滑還是捲動頁面；組句盤裡的小方塊往哪拉都可以
+let d=null,skip=0;
+const hold=e=>e.target.closest('.b,.p');
+function begin(el,x,y,target){if(target.closest('.x'))return;d={el,x,y,on:false,from:el.classList.contains('p')?+el.dataset.i:-1,id:el.dataset.b||mine[+el.dataset.i]};}
+function lift(){
+  const r=d.el.getBoundingClientRect(),g=d.ghost=d.el.cloneNode(true);d.on=true;d.ox=d.x-r.left;d.oy=d.y-r.top;
+  g.classList.add('ghost');g.style.width=r.width+'px';g.setAttribute('aria-hidden','true');document.body.append(g);d.el.classList.add('held');
+  d.mark=document.createElement('b');d.mark.className='mark';
+}
+function spot(x,y){
+  const t=$('tray').getBoundingClientRect(),c=[...$('slots').querySelectorAll('.p')];
+  if(y<t.top-30||x<t.left||x>t.right||y>t.bottom+40)return-1;
+  let k=c.findIndex(q=>{const r=q.getBoundingClientRect();return y<r.top-3||(y<=r.bottom+3&&x<r.left+r.width/2);});return k<0?c.length:k;
+}
+function drag(x,y){
+  d.ghost.style.transform='translate('+(x-d.ox)+'px,'+(y-d.oy)+'px) rotate(-2deg)';
+  const k=d.at=spot(x,y),s=$('slots');$('tray').classList.toggle('over',k>=0);
+  if(k<0||!mine.length)d.mark.remove();else s.insertBefore(d.mark,s.querySelectorAll('.p')[k]||null);
+}
+function drop(ok){
+  const q=d;d=null;if(!q||!q.on)return;
+  q.ghost.remove();q.mark.remove();q.el.classList.remove('held');$('tray').classList.remove('over');skip=Date.now()+350;
+  if(!ok||q.at<0)return;
+  if(q.from<0)insert(q.id,q.at);else{mine.splice(q.from,1);mine.splice(q.at>q.from?q.at-1:q.at,0,q.id);tray();}
+}
+const zone=$('mix');
+zone.addEventListener('mousedown',e=>{const el=hold(e);if(el&&!e.button)begin(el,e.clientX,e.clientY,e.target);});
+addEventListener('mousemove',e=>{if(!d)return;if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;lift();}e.preventDefault();drag(e.clientX,e.clientY);});
+addEventListener('mouseup',()=>drop(true));
+zone.addEventListener('touchstart',e=>{if(e.touches.length>1)return drop(false);const el=hold(e),t=e.touches[0];if(el)begin(el,t.clientX,t.clientY,e.target);},{passive:true});
+zone.addEventListener('touchmove',e=>{
+  if(!d)return;const t=e.touches[0],x=t.clientX-d.x,y=t.clientY-d.y;
+  if(!d.on){const pull=d.from<0?y>0&&y>Math.abs(x):mine.length>1;if(Math.hypot(x,y)<4)return;if(!pull||!e.cancelable){d=null;return;}lift();}
+  e.preventDefault();drag(t.clientX,t.clientY);
+},{passive:false});
+zone.addEventListener('touchend',e=>{if(d&&d.on)e.preventDefault();drop(true);});zone.addEventListener('touchcancel',()=>drop(false));
+zone.addEventListener('dragstart',e=>e.preventDefault());
+zone.addEventListener('click',e=>{
+  if(Date.now()<skip)return;const b=e.target.closest('button'),el=hold(e);if(!b||!el)return;
+  if(b.className==='x'){hush();mine.splice(+el.dataset.i,1);tray();}
+  else if(b.className==='add')insert(el.dataset.b,mine.length);
+  else if(el.dataset.b)chain([[piece(el.dataset.b).th,code(el.dataset.b),el]]);
+  else{const i=+el.dataset.i;chain([[piece(mine[i],isEnd(i)).th,code(mine[i],isEnd(i)),el]]);}
+});
+zone.addEventListener('keydown',e=>{const el=e.target.closest('.p'),s=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!el||!s)return;
+  const i=+el.dataset.i,k=i+s;if(k<0||k>=mine.length)return;e.preventDefault();[mine[i],mine[k]]=[mine[k],mine[i]];tray();$('slots').children[k].querySelector('.hear').focus();});
+rows();tray();
 draw();
 // 現場沒網路也打得開：存一份在手機裡，有網路時一律用最新的
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{$('offline').hidden=true;});else $('offline').hidden=true;
