@@ -157,15 +157,15 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 .ans .where{margin-top:6px;color:var(--soft)}
 @media(max-width:900px){.scene{grid-template-columns:1fr;padding-top:18px}.shot{padding:0;border:0}.scene .say{padding:18px 0 0}.ans{padding:12px 14px 16px}}
 
-/* 現學現用：左邊情境、右邊句子，沿用街景題的欄位 */
+/* 每日學一點：上面一句現學現用（左邊情境、右邊句子，沿用街景題的欄位），下面兩題小考 */
 .sit{display:grid;align-content:center;justify-items:start;gap:12px;padding-right:26px;border-right:1px solid var(--line)}
 .tag{padding:1px 12px 3px;background:var(--ink);color:#fff;font-weight:700}
 .sit .ask{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.4}
-#now .say>.mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
-#now .cut b{font-size:clamp(1.6rem,3vw,2.3rem)}
-@media(max-width:900px){.sit{padding:0 0 16px;border:0;border-bottom:1px solid var(--line)}#now .say{padding-top:14px}}
-/* 今日小考：兩題並排，選項用泰國考卷的 ก ข ค ง */
-.exam{display:grid;grid-template-columns:1fr 1fr;padding:22px 0 26px}
+#daily .say>.mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
+#daily .cut b{font-size:clamp(1.6rem,3vw,2.3rem)}
+@media(max-width:900px){.sit{padding:0 0 16px;border:0;border-bottom:1px solid var(--line)}#daily .say{padding-top:14px}}
+/* 小考：兩題並排，選項用泰國考卷的 ก ข ค ง */
+.exam{display:grid;grid-template-columns:1fr 1fr;padding:22px 0 26px;border-top:1px solid var(--ink)}
 .item{padding-right:26px}.item+.item{padding:0 0 0 26px;border-left:1px solid var(--line)}
 .item h3{font-size:1.15rem}
 .stem{margin-top:8px;font-size:clamp(1.55rem,2.5vw,1.95rem);font-weight:600;line-height:1.65}
@@ -269,7 +269,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 })();
 </script>
 <div class="paper" id="top">
-<nav class="index" aria-label="今天的版面"><a href="#line"><span class="wide">今日</span>台詞</a><a href="#now"><span class="wide">現學現用</span><span class="slim">一句</span></a><a href="#street">街景<span class="wide">題</span></a><a href="#quiz"><span class="wide">今日</span>小考</a><a href="#help"><span class="wide">分類</span>廣告</a></nav>
+<nav class="index" aria-label="今天的版面"><a href="#line"><span class="wide">今日</span>台詞</a><a href="#street">街景<span class="wide">題</span></a><a href="#daily"><span class="wide">每日</span>學一點</a><a href="#help"><span class="wide">分類</span>廣告</a></nav>
 <header>
   <div class="mast">
     <div class="ear pet"><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
@@ -298,17 +298,6 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 </section>
 <div class="rule"></div>
 
-<section class="street" id="now" aria-labelledby="nowTitle">
-  <h2 id="nowTitle">今日現學現用</h2>
-  <p>每天一句馬上用得到的泰文，有時正經，有時搞笑。</p>
-  <div class="scene">
-    <div class="sit"><span class="tag">什麼時候說</span><p class="ask" id="when"></p></div>
-    <div class="say" id="phrase"></div>
-  </div>
-  <div class="turn" id="nowTurn" hidden><button type="button" id="nowSwap">看昨天那一句</button></div>
-</section>
-<div class="rule"></div>
-
 <section class="street" id="street" aria-labelledby="streetTitle">
   <h2 id="streetTitle">今日街景題</h2>
   <p>先自己想想看這個字是什麼意思，再撕開<span class="wide">右邊</span><span class="slim">下方</span>的報紙查看解答，一天練習一點點，每天都比昨天更進步！</p>
@@ -320,9 +309,13 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 </section>
 <div class="rule"></div>
 
-<section class="street" id="quiz" aria-labelledby="quizTitle">
-  <h2 id="quizTitle">今日小考</h2>
-  <p>兩題就好。選了答案，馬上知道對不對。</p>
+<section class="street" id="daily" aria-labelledby="dailyTitle">
+  <h2 id="dailyTitle">每日學一點</h2>
+  <p>先學一句馬上用得到的泰文，再做兩題小考，選了答案就知道對不對。</p>
+  <div class="scene">
+    <div class="sit"><span class="tag" id="whenTag"></span><p class="ask" id="when"></p></div>
+    <div class="say" id="phrase"></div>
+  </div>
   <div class="exam"><div class="item say" id="q1"></div><div class="item say" id="q2"></div></div>
 </section>
 <div class="rule"></div>
@@ -539,19 +532,19 @@ if(v.showModal){$('dayPdf').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey
   document.documentElement.style.overflow='hidden';v.showModal();$('pages').scrollTop=0;});
 $('viewX').addEventListener('click',()=>v.close());v.addEventListener('close',()=>{document.documentElement.style.overflow='';});}}
 
-// 現學現用：內容在 daily.js，一天一句，只開放今天和昨天。PDAY 從 2027-01-02 開始
+// 每日學一點的那一句：內容在 daily.js，一天一句，只開放今天和昨天。PDAY 從 2027-01-02 開始
 const PDAY=DAY-9;let nback=0;
 const mod=(d,n)=>((d%n)+n)%n;
 function now(){
   const [when,th,zh,cut,why,end]=PHRASES[mod(PDAY-nback,PHRASES.length)];
-  $('nowTitle').textContent=nback?'昨日現學現用':'今日現學現用';$('nowSwap').textContent=nback?'回到今天這一句':'看昨天那一句';$('nowTurn').hidden=PDAY<1;
+  $('whenTag').textContent=nback?'昨天這一句，什麼時候說':'什麼時候說';
   $('when').textContent=when;
-  $('phrase').innerHTML='<div class="cut">'+cut.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(zh)+'</p><p class="use"><b>補充：</b>'+thai(why)+(end?thai(end>1?'句尾加 คะ khã（女生）或 ครับ khrãb（男生），會更客氣。':'句尾加 ค่ะ khǎ（女生）或 ครับ khrãb（男生），會更客氣。'):'')+'</p><div class="acts"><button type="button" data-say="'+esc(th)+'">聽發音</button><a href="../dict/?all='+encodeURIComponent(th)+'">說泰解字看更多</a></div><p class="tip" role="status"></p>';
+  $('phrase').innerHTML='<div class="cut">'+cut.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(zh)+'</p><p class="use"><b>補充：</b>'+thai(why)+(end?thai(end>1?'句尾加 คะ khã（女生）或 ครับ khrãb（男生），會更客氣。':'句尾加 ค่ะ khǎ（女生）或 ครับ khrãb（男生），會更客氣。'):'')+'</p><div class="acts"><button type="button" data-say="'+esc(th)+'">聽發音</button><a href="../dict/?all='+encodeURIComponent(th)+'">說泰解字看更多</a>'+(PDAY<1?'':'<button type="button" id="nowSwap">'+(nback?'回到今天這一句':'看昨天那一句')+'</button>')+'</div><p class="tip" role="status"></p>';
 }
-$('nowSwap').addEventListener('click',()=>{nback=nback?0:1;now();});
+$('phrase').addEventListener('click',e=>{if(e.target.id==='nowSwap'){nback=nback?0:1;now();$('nowSwap').focus({preventScroll:true});}});
 now();
 
-// 今日小考：第一題考昨天的街景題或台詞教過的字（自動出題，兩邊輪流），第二題在 daily.js。選項順序用日期當種子，同一天大家看到的一樣
+// 每日學一點的小考：第一題考昨天的街景題或台詞教過的字（自動出題，兩邊輪流），第二題在 daily.js。選項順序用日期當種子，同一天大家看到的一樣
 // ALIKE：意思太接近的放同一組，不會同時當選項；SKIP：單獨看意思不清楚的字，不拿來考
 const ALIKE=['禁止 不要 先別 不用 沒有','小心 警告 危險 安全 公告','關閉 營業 廢棄 進入 上去','星期日 星期一 一天','想要 喜歡 心動 特別 真誠','大樓 圖書館 廁所 國家 天堂','國家 泰國人 外國人 身障者 流動攤販','糖棕果 榴槤 珍珠','水路 火車','工作 賺錢 營業','那樣 這麼 一些 多少'].map(s=>s.split(' '));
 const SKIP=['就好','得到','這麼','一天','到地上','每位','一些','擺臉色','先別','特別'];
