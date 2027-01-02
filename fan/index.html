@@ -70,6 +70,19 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}.list .s{align-content:start}.list .s:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){.s{padding:16px 18px}.th{font-size:25px}section{margin-top:32px}h2{font-size:25px}}
 
+/* 示範動作的小人 */
+.fig{--under:var(--tint);--lens:#fff;grid-column:1/-1;display:block;width:100%;height:158px;margin-bottom:8px;padding:8px 0 0;border:0;border-radius:14px;background:var(--tint);cursor:pointer}
+.fig svg,.act svg{display:block;width:100%;height:100%;fill:currentColor;stroke:none}
+:is(.fig,.act) path{stroke-linecap:round;stroke-linejoin:round}
+:is(.fig,.act) :is(.arm,.leg,.body,.gap,.lead){fill:none;stroke:currentColor}:is(.fig,.act) .hand path{fill:none;stroke:currentColor}
+.fig .arm,.act .arm{stroke-width:8.4}.fig .leg,.act .leg{stroke-width:9.3}.fig .body,.act .body{stroke-width:20}
+:is(.fig,.act) g path.gap{stroke:var(--under);stroke-width:12}:is(.fig,.act) .lead{stroke-width:1.5}
+:is(.fig,.act) .lens{fill:var(--lens);stroke:currentColor;stroke-width:1.5}:is(.fig,.act) .hand path.in{stroke:var(--lens)}
+:is(.fig,.act) .love{fill:#d9534a}:is(.fig,.act) .star{fill:#f5b914}
+@media(prefers-color-scheme:dark){.fig{--lens:var(--card)}}
+.act{--under:#1a2247;--lens:#1a2247;width:min(360px,70vw);height:min(30vh,250px);margin-bottom:6px;color:#ffd75e}
+.act:empty{display:none}
+
 /* 自己組一句：上面是方塊，下面是固定在畫面底部的組句盤 */
 .row+.row{margin-top:14px}
 .row h3{margin:0 0 8px;font-size:17px;font-weight:400;color:var(--mute)}
@@ -192,7 +205,7 @@ header img{view-transition-name:win}
 </style>
 </head>
 <body>
-<nav class="lampnav" aria-label="阿燈的三個頁面"><a class="site" href="../">泰國紅綠燈 Win</a><div class="seg"><b class="glide" aria-hidden="true"></b><div class="names"><a href="../"><span>阿燈正傳</span></a><a href="../dict/"><span>說泰解字</span></a><a href="../tools/"><span>泰悟時報</span></a></div></div></nav>
+<nav class="lampnav" aria-label="阿燈的三個頁面"><a class="site" href="../">泰國紅綠燈 Win</a><div class="seg"><b class="glide" aria-hidden="true"></b><div class="names"><a href="../"><span>阿燈正傳</span></a><a href="../dict/"><span>說泰解字</span></a><a href="../tools/" style="--k:#2f9c70" aria-current="true"><b class="pill"></b><i></i><span>泰悟時報</span></a></div></div></nav>
 <header><div class="in">
   <img src="../dict/logo.webp" width="260" height="266" alt="">
   <div><h1>追星燈塔</h1><small><span>見面會前，把想對明星說的</span><span>泰文練到順口</span></small></div>
@@ -230,7 +243,7 @@ header img{view-transition-name:win}
 </footer>
 
 <dialog class="big" id="big" aria-label="放大給明星看">
-  <div class="sign"><div id="bTh" lang="th"></div><p id="bPy"></p><p id="bZh"></p></div>
+  <div class="sign"><div class="act" id="bAct" aria-hidden="true"></div><div id="bTh" lang="th"></div><p id="bPy"></p><p id="bZh"></p></div>
   <div class="bar"><button type="button" id="bPrev">上一句</button><button type="button" id="bPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>聽</button><button type="button" id="bNext">下一句</button><button type="button" id="bClose">關閉</button></div>
 </dialog>
 <noscript><p class="in">請開啟瀏覽器的 JavaScript 才能使用這一頁。</p></noscript>
@@ -259,6 +272,30 @@ const MIX=[
 ];
 // 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），撩人句是「代號-第幾句-f.mp3」（從 0 算，只錄你說的部分）。組句方塊：放在句尾的用同一個「代號」（heart 的句尾有加 ค่ะ，是「heart-e」），接在中間、沒有語尾的是「代號-0」。錄好的代號加進 REC，沒有的先用裝置語音
 const REC=new Set([]);
+// 示範動作的小人：每個人是 [頭, 肩, 腰, 左手（4 點）, 右手（4 點）, 左腳（3 點）, 右腳（3 點）]，站著的樣子是 STAND，點了會從站著變成 POSE 裡的動作
+// POSE：代號:[畫面範圍, [[x 位移, 是不是明星, 動作, 哪隻手要畫在身體前面（L／R）]…], 另外畫的東西, 說明]
+const STAND=[[50,8.5],[50,31],[50,54],[[43.5,26],[36,33],[34,42],[34,51]],[[56.5,26],[64,33],[66,42],[66,51]],[[45.1,57],[44.8,76],[44.5,95]],[[54.9,57],[55.2,76],[55.5,95]]];
+const A=(head,sh,waist,l,r,ll,rl)=>[head||STAND[0],sh||STAND[1],waist||STAND[2],l||STAND[3],r||STAND[4],ll||STAND[5],rl||STAND[6]];
+const HEART=(x,y,s)=>'<path class="love" transform="translate('+x+' '+y+') scale('+s+')" d="M0 9C-14 0-9-10-3.5-8.5-1.5-8 0-5.5 0-5.5S1.5-8 3.5-8.5C9-10 14 0 0 9Z"/>';
+const POSE={
+ heart:['0 -30 100 130',[[0,0,A(0,0,0,[[43.5,27],[30,15],[30,-8],[49,-4]],[[56.5,27],[70,15],[70,-8],[51,-4]])]],HEART(50,-21,.85),'雙手舉到頭上比愛心'],
+ mini:['-8 -12 154 112',[[-8,0,A(0,0,0,0,[[56.5,26],[66,35],[72,30],[71,19]])]],HEART(64,6,.5)+'<path class="lead" d="M71 12 86 20"/><clipPath id="lens"><circle cx="114" cy="28" r="29.5"/></clipPath><circle class="lens" cx="114" cy="28" r="30"/><g class="hand" clip-path="url(#lens)"><path d="M114 48V66" style="stroke-width:17"/><path class="in" d="M114 48V66" style="stroke-width:14.4"/><path d="M106.5 47.5H119" style="stroke-width:8"/><path class="in" d="M106.5 47.5H119" style="stroke-width:5.4"/><path d="M105.5 41.5H120" style="stroke-width:8"/><path class="in" d="M105.5 41.5H120" style="stroke-width:5.4"/><path d="M105 35.5H119" style="stroke-width:8"/><path class="in" d="M105 35.5H119" style="stroke-width:5.4"/><path d="M106.5 34Q108 27 118 19.5" style="stroke-width:8.5"/><path class="in" d="M106.5 34Q108 27 118 19.5" style="stroke-width:5.9"/><path d="M122.5 44Q123 31 110.5 19.5" style="stroke-width:8.5"/><path class="in" d="M122.5 44Q123 31 110.5 19.5" style="stroke-width:5.9"/></g>'+HEART(114,8,.55),'拇指和食指交叉，比小愛心'],
+ ung:['2 -12 128 112',[[-14,0,A(0,0,0,0,[[56.5,27],[68,33],[82,34.5],[100,32]])],[42,1,A([44,18.5],[58,36],[67,56],[[58,36],[61,43],[64,49],[67,55]],[[58,36],[61,43],[64,49],[67,55]],[[63,60],[61,78],[58,95]],[[71,60],[71,78],[69,95]]),'']],'','你把手心朝上伸出去，對方把下巴放上來'],
+ hug:['0 -20 100 120',[[-13,0,A([54,9],[52,31],0,0,[[58,28],[68,33],[78,35],[80,35]])],[13,1,A([46,7],[48,31],0,[[42,30],[32,38],[22,42],[15,42]],0),'L']],'','兩個人互相抱一下'],
+ arm:['-4 -20 108 120',[[23,1,A(0,0,0,[[43.5,27],[23,29],[22,46],[42,50]],0)],[-23,0,A(0,0,0,0,[[56.5,27],[66,32],[72,44],[86,39]]),'R']],'','你的手穿過去，勾住對方的手臂'],
+ pose:['-16 -20 132 120',[[-26,0,A(0,0,0,[[43.5,27],[34,20],[28,8],[24,-4]],[[56.5,27],[67,33],[70,42],[58,48]],0,[[54.9,57],[60,76],[65,95]])],[26,1,A(0,0,0,[[43.5,27],[34,20],[28,8],[24,-4]],[[56.5,27],[67,33],[70,42],[58,48]],0,[[54.9,57],[60,76],[65,95]])]],'','你先比一個動作，請對方跟著比'],
+};
+const mixed=(a,b,t)=>typeof a==='number'?a+(b-a)*t:a.map((x,i)=>mixed(x,b[i],t));
+// 手腳都用粗線畫，彎的地方修圓；畫在身體前面的手先墊一圈底色，才看得出來
+const bend=p=>p.length===3?'M'+p[0]+'L'+p[1]+'L'+p[2]:'M'+p[0]+'Q'+p[1]+' '+[(p[1][0]+p[2][0])/2,(p[1][1]+p[2][1])/2]+'Q'+p[2]+' '+p[3];
+function man1(j,front){
+  const[h,s,w,l,r,a,b]=j,arm=(p,f)=>(f?'<path class="gap" d="'+bend(p)+'"/>':'')+'<path class="arm" d="'+bend(p)+'"/>';
+  return'<path class="leg" d="'+bend(a)+bend(b)+'"/>'+(front==='L'?arm(r):front==='R'?arm(l):arm(l)+arm(r))+'<path class="body" d="M'+s+'L'+w+'"/><circle cx="'+h[0]+'" cy="'+h[1]+'" r="8.5"/>'+(front==='L'?arm(l,1):front==='R'?arm(r,1):'');
+}
+function figure(id,t){
+  const[box,ps,extra]=POSE[id],star='<path class="star" d="M0-6.5 1.9-2.1 6.7-1.7 3-1.5 1.9 2.1"/>';
+  return'<svg viewBox="'+box+'" aria-hidden="true">'+ps.map(([dx,st,j,f])=>{const m=mixed(STAND,j,t);return'<g transform="translate('+dx+' 0)">'+man1(m,t>.3&&f)+(st?'<path class="star" transform="translate('+m[0][0]+' '+(m[0][1]-15)+')" d="M0-5.5 1.6-1.8 5.6-1.5 2.5 1.1 3.5 5 0 2.9-3.5 5-2.5 1.1-5.6-1.5-1.6-1.8Z"/>':'')+'</g>';}).join('')+'<g style="opacity:'+Math.max(0,t*2-1)+'">'+extra+'</g></svg>';
+}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thai=t=>esc(t).replace(/[\u0E00-\u0E7F]+/g,'<span lang="th">$&</span>');
@@ -276,7 +313,7 @@ const text=x=>({th:put(th(x)),py:put(py(x)),zh:put(x.zh)});
 const whole=s=>name&&name.length<9?esc(s).replace(esc(name),'<span style="white-space:nowrap">$&</span>'):esc(s);
 function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><span class="two"><button type="button" class="ic" data-play="'+i+'" tabindex="-1" aria-hidden="true">'+ICON+'</button><button type="button" class="ic zoom" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'">'+ZOOM+'</button></span>';}
 function draw(){
-  $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
+  $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+(POSE[x[0]]?'<button type="button" class="fig" data-play="'+IX.get(x[0])+'" aria-label="聽並看動作：'+POSE[x[0]][3]+'">'+figure(x[0],1)+'</button>':'')+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
   $('talks').innerHTML=TALK.map(t=>'<div class="talk"><h3>'+t[1]+'</h3><div class="turns">'+t[2].map((l,i)=>l[0]?'<div class="say star"><div><em>明星</em>'+(l[1]!==l[2][0]?'<span class="zh">'+esc(l[1])+'</span>':'')+'<div class="th" lang="th">'+esc(l[2][0])+'</div>'+(l[2][1]!==l[2][0]?'<span class="py">'+esc(l[2][1])+'</span>':'')+'</div></div>':'<div class="say">'+line(t[0]+'-'+i)+'</div>').join('')+'</div><p class="note">'+thai(t[3])+'</p></div>').join('');
   document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
 }
@@ -305,11 +342,18 @@ function chain(parts){
     aud.src='audio/'+id+(man?'-m':'-f')+'.mp3';aud.playbackRate=slow?.7:1;aud.onended=go;aud.play().catch(()=>{if(me===run)device(t,go);});
   })(0);
 }
-function play(i,b){const x=ALL[i];chain([[text(x).th,x.id,b&&(b.parentElement.querySelector('.ic[data-play]')||b)]]);}
+// 點了之後，小人先站好再做一次動作
+function demo(id){
+  if(!POSE[id]||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const els=[...document.querySelectorAll('[data-row="'+id+'"] .fig')];if($('big').open)els.push($('bAct'));
+  const me=demo.n=(demo.n||0)+1,t0=performance.now();document.querySelectorAll('.fig').forEach(e=>{const k=e.closest('[data-row]').dataset.row;if(k!==id)e.innerHTML=figure(k,1);});
+  requestAnimationFrame(function go(now){if(me!==demo.n)return;const t=Math.max(0,now-t0),k=t<260?1-t/260:t<480?0:Math.min(1,(t-480)/620),e=k*k*(3-2*k);els.forEach(x=>x.innerHTML=figure(id,e));if(t<1100)requestAnimationFrame(go);});
+}
+function play(i,b){const x=ALL[i];demo(x.id);chain([[text(x).th,x.id,b&&(b.parentElement.querySelector('.ic[data-play]')||b)]]);}
 // 燈牌：字級從大往下試，直到整句放得進去
 function fit(){const t=$('bTh'),s=t.parentElement;let z=Math.min(150,innerWidth*.2);
   do{t.style.fontSize=z+'px';z-=2;}while(z>22&&(s.scrollHeight>s.clientHeight||t.scrollWidth>t.clientWidth+1||s.scrollWidth>s.clientWidth));}
-function show(i){const own=i===null;at=own?null:(i+ALL.length)%ALL.length;const v=own?joined():text(ALL[at]);$('bPrev').hidden=$('bNext').hidden=own;$('bTh').innerHTML=own?mine.map((id,i)=>'<span class="seg1">'+whole(piece(id,isEnd(i)).th)+'</span>').join(''):whole(v.th);$('bPy').textContent=v.py;$('bZh').textContent=v.zh;fit();}
+function show(i){const own=i===null;at=own?null:(i+ALL.length)%ALL.length;const v=own?joined():text(ALL[at]);$('bPrev').hidden=$('bNext').hidden=own;$('bAct').innerHTML=!own&&POSE[ALL[at].id]?figure(ALL[at].id,1):'';$('bTh').innerHTML=own?mine.map((id,i)=>'<span class="seg1">'+whole(piece(id,isEnd(i)).th)+'</span>').join(''):whole(v.th);$('bPy').textContent=v.py;$('bZh').textContent=v.zh;fit();}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.open)enlarge(+b.dataset.open);
