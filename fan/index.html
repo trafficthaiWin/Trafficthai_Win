@@ -306,28 +306,36 @@ const neck='<path fill="#f4c6ad" d="M13.800 20h4.400v3a2.200 2.200 0 0 1-4.400 0
 const sleeve=(d,c,w)=>'<path fill="none" stroke="'+c[1]+'" stroke-width="'+((w||4.6)+.9)+'" stroke-dasharray="0 5 99" stroke-linejoin="round" d="'+d+'"/><path fill="none" stroke="'+c[0]+'" stroke-width="'+(w||4.6)+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>';
 // 手：手背和四根手指，r 是方向（0＝手指朝右）
 const palm=(x,y,r,flip)=>'<g transform="translate('+x+' '+y+') rotate('+r+')'+(flip?' scale(1 -1)':'')+'"><path fill="'+SKIN+'" stroke="'+SHADE+'" stroke-width=".35" d="M-2.200-1.900C-.6-2.500 1-2.400 2.200-2.300c1.500.1 2.800.1 2.900.9.100.5-.3.8-.8.9.600.1.900.5.800 1-.1.400-.5.600-.9.600.4.200.6.600.4 1-.2.400-.6.500-1 .5.200.3.200.7-.1.900-.9.700-3.700.5-5.700-.2z"/><path fill="none" stroke="'+SHADE+'" stroke-width=".35" stroke-linecap="round" d="M1.800-.6H4.100M1.800.6H3.900M1.700 1.700H3.200"/></g>';
+// 手臂的動作：d0 是開始、d1 是完成，數字一個一個內插，所以袖子和手從頭到尾都連在一起
+const mix=(a,b,t)=>a+(b-a)*t,path=(d0,d1,t)=>{const n=d1.match(/-?[\d.]+/g);let i=0;return d0.replace(/-?[\d.]+/g,v=>' '+f2(mix(+v,+n[i++],t)));};
+const reach=(d0,d1,t,c,h0,h1,flip,w)=>sleeve(path(d0,d1,t),c,w)+(h0?palm(...h0.map((v,i)=>f2(mix(v,h1[i],t))),flip):'');
+const soft=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
 function figure(id,t){
-  const svg=(b,x)=>'<svg viewBox="'+b+'" preserveAspectRatio="xMidYMax" aria-hidden="true">'+x+'</svg>',late=Math.max(0,t*2-1),gap=(1-t)*5,fade=x=>'<g style="opacity:'+f2(late)+'">'+x+'</g>';
+  const svg=(b,x)=>'<svg viewBox="'+b+'" preserveAspectRatio="xMidYMax" aria-hidden="true">'+x+'</svg>',late=Math.max(0,t*2-1),gap=(1-t)*5;
   if(id==='heart'){
     const a=(1-t)*26,arm=(h,sx)=>'<g transform="rotate('+f2(sx*-a)+' '+(16-sx*9)+' 24)">'+h+'</g>';
     return svg('-6 -8.5 44 38.5',love(16,-3.300,.4*late)+'<g transform="rotate('+f2(9*t)+' 8.500 5)">'+PART.handL+'</g><g transform="rotate('+f2(-9*t)+' 23.500 5)">'+PART.handR+'</g><g fill="'+IDOL[1]+'">'+PART.cuff+'</g><g fill="'+IDOL[0]+'">'+PART.up+'</g>'+head('S',1).replace(star,''));
   }
   if(id==='mini')return svg('-14 -10 60 46','<path fill="none" stroke="'+SKIN+'" stroke-width="9.500" d="M13.500 25L11.500 34"/><path fill="none" stroke="'+IDOL[1]+'" stroke-width="13" d="M12.300 31.500L10 42"/><path fill="none" stroke="'+IDOL[0]+'" stroke-width="13" d="M11.900 33.500L10 42"/>'+PART.mini+love(14.700,-3.500-(1-t)*-3,.5*late));
   if(id==='pose'){
-    const P=(x,c,h)=>'<g transform="translate('+x+' 0)"><g transform="rotate('+f2((1-t)*-14)+' 9 20)">'+PART.rhand+'<g fill="'+c[1]+'">'+PART.rcuff+'</g></g><g fill="'+c[0]+'">'+PART.rbody+'</g><g transform="translate(3.300 -1.500)">'+h+'</g></g>';
-    return svg('-3 -6 66 36',P(0,YOU,head('Y',1))+P(30,IDOL,head('S',1)));
+    // 你先舉手，對方再跟著舉
+    const P=(x,c,h,k)=>'<g transform="translate('+x+' 0)"><g transform="translate(3.300 -1.500)">'+torso(c)+h+'</g><g transform="translate('+f2(mix(-3.200,-1.600,k))+' '+f2(mix(10.500,1,k))+') rotate('+f2(mix(-16,0,k))+' 7.700 12.500)">'+PART.rhand+'</g>'+sleeve(path('M11.500 27C9 32 6 34 5 32L4.600 24.500','M11.500 27C7.500 31 4.700 29 5.100 24L6.100 15.500',k),[c[0],c[0]],5.400)+'</g>';
+    return svg('-3 -6 66 36',P(0,YOU,head('Y',1),soft(t*1.8))+P(30,IDOL,head('S',1),soft(t*1.8-.8)));
   }
   const you=(x,r,hp,extra)=>'<g transform="translate('+f2(x-gap)+' 0)">'+torso(YOU)+(extra||'')+'<g transform="rotate('+r+' 16 23)">'+head('Y',hp)+'</g></g>',
     idol=(x,r,hp,extra)=>'<g transform="translate('+f2(x+gap)+' 0)">'+torso(IDOL)+(extra||'')+'<g transform="rotate('+r+' 16 23)">'+head('S',hp)+'</g></g>';
   if(id==='ung')return svg('-6 -6 64 42',
     idol(20,-11,1,sleeve('M25.300 27.500C28 31 28.300 35 27.800 41',IDOL))+you(0,4,0,sleeve('M6.700 27.500C4 31 3.700 35 4.200 41',YOU))+
-    fade(sleeve('M25 28C27 33.500 30 34.500 32 31.500L33 27.500',YOU)+'<path fill="'+SKIN+'" stroke="'+SHADE+'" stroke-width=".35" d="M31 27.400c-1.800-1.400-3.400-3-3.300-4 .1-.9 1.300-.9 2.100-.3.700.5 1.300 1 2 1.100 2.300.3 4.600-.3 6.500-1.400.9-.5 1.900-.2 2 .6.1.8-.5 1.300-1.300 1.800-1.400 1-2.600 2.200-4.300 2.800z"/>'));
+    sleeve(path('M20 28C20.500 32 20.800 36 20.600 41L20.600 54','M25 28C27 33.500 30 34.500 32 31.500L33 27.500',t),YOU)+'<g transform="translate('+f2(mix(-12,0,t))+' '+f2(mix(27,0,t))+') rotate('+f2(mix(40,0,t))+' 33 28)"><path fill="'+SKIN+'" stroke="'+SHADE+'" stroke-width=".35" d="M31 27.400c-1.800-1.400-3.400-3-3.300-4 .1-.9 1.300-.9 2.100-.3.700.5 1.300 1 2 1.100 2.300.3 4.600-.3 6.500-1.400.9-.5 1.900-.2 2 .6.1.8-.5 1.300-1.300 1.800-1.400 1-2.600 2.200-4.300 2.800z"/></g>');
   if(id==='hug')return svg('-10 -5 64 44',
     idol(15.5,-8,1)+you(0,8,1)+
-    fade(sleeve('M38.300 26.500C42 31 39.500 34 33 33.300L15 31.300',IDOL)+palm(10.500,30.800,186,1)+sleeve('M7.300 26.500C2.800 32 6 37 13 36.600L30 35',YOU)+palm(35,34.500,-5)));
+    reach('M43.300 26.500C46 31 46.500 35 46 41L45.500 58','M38.300 26.500C42 31 39.500 34 33 33.300L15 31.300',t,IDOL,[45.400,62.500,92],[10.500,30.800,186],1)+
+    reach('M2.300 26.500C-.4 31-.9 35-.4 41L.5 58','M7.300 26.500C2.800 32 6 37 13 36.600L30 35',t,YOU,[.8,63,88],[35,34.500,-5]));
   return svg('-10 -5 64 44',
     idol(17,-3,0)+you(0,8,1)+
-    fade(sleeve('M26.800 26.500C24 30 23.500 33.500 25.500 37L33 41',IDOL,5)+palm(25.300,29.300,-12)+sleeve('M7.300 26.500C3.500 32 6 36.800 12 36.300L20 34.800',YOU)+palm(24.500,34,-10)));
+    reach('M31.800 26.500C29.500 31 29 35 29.400 41L29.600 50','M26.800 26.500C24 30 23.500 33.500 25.500 37L33 41',t,IDOL,0,0,0,5)+
+    reach('M19.700 27.500C20 31 20.300 35 20 41L20 54','M22 29C21 30.500 19.500 31.500 19.800 31L20.800 30.300',t,YOU,[20,58.500,92],[25.300,29.300,-12])+
+    reach('M2.300 26.500C-.4 31-.9 35-.4 41L.5 54','M7.300 26.500C3.500 32 6 36.800 12 36.300L20 34.800',t,YOU,[.8,58.500,88],[24.500,34,-10]));
 }
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -387,12 +395,12 @@ function chain(parts){
     aud.src='audio/'+id+(man?'-m':'-f')+'.mp3';aud.playbackRate=slow?.7:1;aud.onended=go;aud.play().catch(()=>{if(me===run)device(t,go);});
   })(0);
 }
-// 點了之後，小人先站好再做一次動作
+// 點了之後，小人先慢慢放下手，再做一次動作；全程連續，沒有淡出淡入
 function demo(id){
   if(!POSE[id]||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const els=[...document.querySelectorAll('[data-row="'+id+'"] .fig')];if($('big').open)els.push($('bAct'));
   const me=demo.n=(demo.n||0)+1,t0=performance.now();document.querySelectorAll('.fig').forEach(e=>{const k=e.closest('[data-row]').dataset.row;if(k!==id)e.innerHTML=figure(k,1);});
-  requestAnimationFrame(function go(now){if(me!==demo.n)return;const t=Math.max(0,now-t0),k=t<260?1-t/260:t<480?0:Math.min(1,(t-480)/620),e=k*k*(3-2*k);els.forEach(x=>x.innerHTML=figure(id,e));if(t<1100)requestAnimationFrame(go);});
+  requestAnimationFrame(function go(now){if(me!==demo.n)return;const t=Math.max(0,now-t0),up=id==='pose'?1500:950,k=t<480?1-t/480:t<600?0:Math.min(1,(t-600)/up),e=id==='pose'?k:k*k*(3-2*k);els.forEach(x=>x.innerHTML=figure(id,e));if(t<600+up)requestAnimationFrame(go);});
 }
 function play(i,b){const x=ALL[i];demo(x.id);const v=text(x);chain([[v.th,v.own&&x.id,b&&(b.parentElement.querySelector('.ic[data-play]')||b)]]);}
 // 燈牌：字級從大往下試，直到整句放得進去
