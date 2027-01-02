@@ -6,7 +6,7 @@
 <title>追星燈塔｜阿燈追星泰文</title>
 <meta name="description" content="見面會前，把想對明星說的泰文練到順口：擊掌、合照、簽名送禮、告白，每句都有拼音和發音。">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; connect-src https://docs.google.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,16 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 .fig svg,.act svg{display:block;width:100%;height:100%;stroke:none;stroke-linecap:butt;stroke-linejoin:miter}
 .act{width:min(420px,74vw);height:min(32vh,270px);margin-bottom:10px;border-radius:18px;background:#fff3cf;overflow:hidden}
 .act:empty{display:none}
+
+/* 留言建議 */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:20px 24px;border-radius:22px;background:var(--card)}
+.ask label,.ask p{grid-column:1/-1;margin:0}.ask label{font-size:17px}
+.ask textarea{width:100%;height:54px;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font:inherit;color:inherit;resize:none;field-sizing:content;max-height:140px}
+.ask textarea::placeholder{color:var(--mute);opacity:1}
+.ask button{min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--band);color:var(--on);font-size:17px;cursor:pointer;white-space:nowrap}
+.ask button:hover{background:#ffd966}.ask button:disabled{opacity:.55;cursor:default}
+.ask p{font-size:15px;color:var(--mute);text-wrap:pretty}.ask p:empty{display:none}.ask #askMsg{font-size:16px;color:var(--ink)}
+@media(max-width:600px){.ask{grid-template-columns:1fr;padding:16px 18px}.ask textarea{height:80px}}
 
 /* 自己組一句：上面是方塊，下面是固定在畫面底部的組句盤 */
 .row+.row{margin-top:14px}
@@ -227,6 +237,15 @@ header img{view-transition-name:win}
     <div class="now" id="now" aria-live="polite"></div>
   </section>
   <div id="list"></div>
+  <section id="ask"><h2>想說的不在這裡？</h2><p>用中文寫給阿燈，適合的句子會補上泰文和拼音，加進這一頁。</p>
+    <form class="ask" id="askForm">
+      <label for="askIn">你想對明星說什麼？</label>
+      <textarea id="askIn" maxlength="100" autocomplete="off" aria-describedby="askTip" placeholder="例如：謝謝你讓我每天都很開心"></textarea>
+      <button type="submit" id="askGo">送給阿燈</button>
+      <p id="askTip">不用留名字，也請不要寫電話、帳號等個人資料。</p>
+      <p id="askMsg" role="status"></p>
+    </form>
+  </section>
   <section id="mix"><h2>自己組一句</h2><p>句子學會了，就來組自己的話。點方塊可以聽發音，把方塊往下拉，或按＋，就能照順序接成一句。</p>
     <div id="rows"></div>
     <div class="tray" id="tray" role="group" aria-label="組句盤">
@@ -342,7 +361,7 @@ function draw(){
   $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+(POSE[x[0]]?'<button type="button" class="fig" data-play="'+IX.get(x[0])+'" aria-label="聽並看動作：'+POSE[x[0]].say+'">'+figure(x[0],1)+'</button>':'')+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
   document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
 }
-$('jump').innerHTML=[['call','稱呼'],...SAY.map(g=>[g[0],g[1]]),['mix','自己組一句']].map(x=>'<a href="#'+x[0]+'"'+(x[0]==='mix'?' class="go"':'')+'>'+x[1]+'</a>').join('');
+$('jump').innerHTML=[['call','稱呼'],...SAY.map(g=>[g[0],g[1]]),['ask','想說的不在這裡'],['mix','自己組一句']].map(x=>'<a href="#'+x[0]+'"'+(x[0]==='mix'?' class="go"':'')+'>'+x[1]+'</a>').join('');
 $('status').textContent='點句子就會發音，按右邊的箭頭可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
 
 const synth=window.speechSynthesis,aud=new Audio();let lit=null;
@@ -473,6 +492,16 @@ zone.addEventListener('keydown',e=>{const el=e.target.closest('.p'),s=e.key==='A
 rows();tray();
 call();draw();
 // 現場沒網路也打得開：存一份在手機裡，有網路時一律用最新的
+// 留言建議：跟字典「請老師收錄」用同一張 Google 表單，前面加上【追星燈塔】，整理時才分得出來
+$('askIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('askForm').requestSubmit();}});
+$('askForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('askIn').value.replace(/\s+/g,' ').trim(),m=$('askMsg'),b=$('askGo');
+  if(v.length<2){m.textContent='先寫下你想說的話，再按「送給阿燈」。';$('askIn').focus();return;}
+  b.disabled=true;m.textContent='送出中…';
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSfeqFXW95pyGwSkFFrSNsk59G5v8qOfg9Hs4_snonsZfncNIQ/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1924441017':'【追星燈塔】'+v})})
+    .then(()=>{$('askIn').value='';m.textContent='送出了，謝謝你。還想到別的，可以再寫一句。';},()=>{m.textContent='沒有送出去，請確認網路後再按一次。';})
+    .finally(()=>{b.disabled=false;});
+});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{$('offline').hidden=true;});else $('offline').hidden=true;
 }
 </script>
