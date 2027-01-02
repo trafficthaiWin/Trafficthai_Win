@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泰想見你｜阿燈追星泰文</title>
+<meta name="description" content="見面會前，把想對明星說的泰文練到順口：擊掌、合照、簽名送禮、告白，每句都有拼音和發音。">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* 顏色、字型、圓角卡片、虛線分隔都跟字典頁（../dict/）同一套；這一頁的重點是「放大給明星看」的應援燈牌 */
+@font-face{font-family:"Thai Looped";font-weight:400;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Thai Looped";font-weight:600;unicode-range:U+0E01-0E5B,U+25CC;src:url(../dict/thai-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fffaed,#171a2b);--tint:light-dark(#fff3cf,#2d3350);--card:light-dark(#fff,#23283f);--ink:light-dark(#1a2247,#f1f2f8);--mute:light-dark(#5b6076,#b4b9ce);--line:light-dark(#e6dcc0,#464d6e);--band:#ffc93c;--on:#1a2247;--soft:light-dark(#ffe9ab,#3b4262);--focus:light-dark(#1f5fd6,#8fb4ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Thai Looped","Huninn","PingFang TC","Noto Sans TC",sans-serif;font-synthesis:none;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.in{max-width:892px;margin:0 auto;padding-inline:16px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header .in{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:44px}
+header img{width:158px;height:auto;flex:none;margin:0 34px -15px 0;position:relative;z-index:2;pointer-events:none}
+header small{display:block;margin:8px 0 26px;font-size:18px;color:var(--mute)}
+header small span{display:inline-block}
+h1{margin:0;font-size:62px;line-height:1.1;font-weight:400;letter-spacing:.02em}
+@media(max-width:600px){header .in{padding-top:24px;gap:8px}header img{width:104px;margin:0 8px -10px 0}h1{font-size:39px}header small{margin:4px 0 18px;font-size:15.5px}}
+
+main{padding-bottom:40px}
+/* 設定：你是誰、放慢 */
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:18px 24px;border:3px solid var(--band);border-radius:26px;background:var(--card);box-shadow:0 14px 34px -20px light-dark(rgba(185,138,10,.55),transparent)}
+.set div{display:flex;align-items:center;gap:10px}
+.set button{min-height:46px;padding:0 20px;border:2px solid var(--line);border-radius:999px;background:none;font-size:17px;cursor:pointer}
+.set button[aria-pressed=true]{border-color:var(--band);background:var(--band);color:var(--on)}
+.set p{flex:1 1 100%;margin:0;font-size:15px;color:var(--mute)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.jump a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+.jump a:hover,.set button:not([aria-pressed=true]):hover{background:var(--tint)}
+.tip{margin:16px 0 0;padding:10px 14px;border:2px solid var(--band);border-radius:12px;background:var(--card)}.tip:empty{display:none}
+@media(max-width:600px){.set{padding:16px 18px;border-radius:22px;gap:10px 18px}.set button{padding:0 15px;font-size:16px}.jump a{padding:0 15px}}
+
+/* 句子：中文在上，泰文，拼音 */
+section{margin-top:38px}
+h2{margin:0;font-size:28px;font-weight:400;line-height:1.3}
+h2+p{margin:4px 0 14px;color:var(--mute)}
+.list{display:grid;gap:14px}
+.s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 24px;border-radius:22px;background:var(--card)}
+.open{display:block;padding:0;border:0;background:none;text-align:start;cursor:pointer;border-radius:8px}
+.open>*{display:block}
+.zh{font-size:17px;line-height:1.5}
+.th{font-weight:600;font-size:28px;line-height:1.55;overflow-wrap:anywhere;text-wrap:balance}
+.py{font-size:17px;line-height:1.45}
+.open:hover .th{text-decoration:underline;text-decoration-color:var(--band);text-decoration-thickness:4px;text-underline-offset:8px}
+.ic{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--soft);cursor:pointer}
+.ic svg,.big svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.on{background:var(--band);color:var(--on)}
+.ic:hover{background:var(--band);color:var(--on)}
+.note{grid-column:1/-1;margin:8px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:15.5px;color:var(--mute)}
+.note [lang=th]{color:var(--ink)}
+.fill{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.fill input{flex:1 1 160px;min-height:46px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}.list .s{align-content:start}.list .s:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:600px){.s{padding:16px 18px}.th{font-size:25px}section{margin-top:32px}h2{font-size:25px}}
+
+/* 撩人句：一來一往 */
+.talk{padding:22px 24px;border-radius:22px;background:var(--card)}
+.talk+.talk{margin-top:14px}
+.talk h3{margin:0 0 12px;font-size:20px;font-weight:400}
+.turns{display:grid;gap:10px}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;justify-self:end;max-width:min(100%,520px);padding:10px 12px 12px 18px;border-radius:20px 20px 4px 20px;background:var(--tint)}
+.say.star{justify-self:start;grid-template-columns:1fr;padding:10px 18px 12px;border-radius:20px 20px 20px 4px;background:none;border:2px solid var(--line)}
+.say .th{font-size:23px}.say .zh,.say .py{font-size:16px}
+.say em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.talk>.note{margin-top:16px}
+@media(max-width:600px){.talk{padding:18px 16px}}
+
+/* 稱呼 */
+.call{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.call div{padding:20px 24px;border-radius:22px;background:var(--card)}
+.call h3{margin:0;font-size:20px;font-weight:400}
+.call dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+.call dt,.call dd{margin:0;padding:10px 0;border-top:1px dashed var(--line);line-height:1.5}
+.call dl>:nth-child(-n+2){border:0}
+.call dt b{display:block;font-weight:600;font-size:22px}
+.call dd{align-self:stretch;display:flex;align-items:center}
+@media(max-width:700px){.call{grid-template-columns:1fr}.call div{padding:18px}}
+
+/* 應援燈牌：全螢幕，深藍底亮黃字，四周一圈燈泡 */
+.big{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#1a2247;color:#fff}
+.big::backdrop{background:#1a2247}
+.big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sign{position:relative;display:grid;place-content:center;justify-items:center;margin:14px 14px 0;padding:34px;text-align:center;border-radius:22px;overflow:hidden}
+.sign::before{--b:radial-gradient(circle,#ffc93c 3.6px,rgba(255,201,60,.22) 4.4px 7px,transparent 7.6px);content:"";position:absolute;inset:0;pointer-events:none;background:var(--b) 0 0/22px 22px round no-repeat,var(--b) 0 100%/22px 22px round no-repeat,var(--b) 0 0/22px 22px no-repeat round,var(--b) 100% 0/22px 22px no-repeat round}
+#bTh{font-weight:600;line-height:1.5;color:#ffd75e;text-wrap:balance;max-width:100%}
+#bPy{margin:10px 0 0;font-size:clamp(17px,2.6vw,26px);line-height:1.5;text-wrap:balance}
+#bZh{margin:4px 0 0;font-size:clamp(16px,2.2vw,22px);color:#c9cfe8}
+.bar{display:flex;justify-content:center;gap:8px;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
+.bar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:2px solid #6d77a8;border-radius:999px;background:none;color:#fff;cursor:pointer;white-space:nowrap}
+.bar #bPlay{border-color:#ffc93c;background:#ffc93c;color:#1a2247}
+.bar button:hover{border-color:#ffc93c}.big :focus-visible{outline-color:#fff}
+@media(max-width:600px){.bar{gap:6px;justify-content:space-between}.bar button{padding:0 13px}.sign{margin:10px 10px 0;padding:30px 28px}}
+@media(max-height:480px){.bar{padding-block:8px}.bar button{min-height:44px}.sign{padding-block:24px}}
+
+footer{padding-block:0 36px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+footer nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px;border-block:2px solid var(--line)}
+footer nav a{display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--ink);font-size:16px;text-decoration:none;white-space:nowrap}
+footer nav a+a{border-inline-start:2px solid var(--line)}
+footer nav a:hover{text-decoration:underline;text-underline-offset:5px}
+</style>
+<style>
+/* 三頁共用的紅綠燈選單和換頁動畫：index.html、tools/、dict/ 這一段要一樣，只有第一行的顏色（底、軌道、滑塊、字、目前頁的字）、插畫的選擇器，和首頁多的固定在頂端那段不同 */
+.lampnav{--nb:light-dark(#fff,#1f2438);--tr:light-dark(#f4eedd,#2f3654);--pl:light-dark(#fff,#4a5486);--tx:light-dark(#5a5c6e,#b9bed3);--on:light-dark(#1a2247,#fff);box-shadow:0 1px light-dark(#efe7d2,#343b5c)}
+@view-transition{navigation:auto}
+.lampnav{font-synthesis:weight;position:relative;z-index:30;display:flex;justify-content:center;align-items:center;height:62px;background:var(--nb);font:500 15px/1.4 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.lampnav .site{display:none}
+.seg{view-transition-name:seg;position:relative;padding:4px;border-radius:23px;background:var(--tr)}
+.names{view-transition-name:names;position:relative;display:flex}
+.names a{position:relative;display:flex;justify-content:center;align-items:center;height:38px;padding:0 24px;border-radius:19px;color:var(--tx);text-decoration:none;white-space:nowrap;transition:color .2s}
+.names a:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+/* 目前頁：白色滑塊、一顆亮燈；字只往右讓一點，三頁的字寬一樣，換頁時才不會晃 */
+.names a[aria-current]{color:var(--on);-webkit-text-stroke:.45px currentColor}
+.names a[aria-current] span{position:relative;transform:translateX(7px)}
+.pill{view-transition-name:pill;position:absolute;inset:0;border-radius:19px;background:var(--pl);box-shadow:0 1px 3px rgba(26,34,71,.16),0 0 0 .5px rgba(26,34,71,.08)}
+.names i{position:absolute;left:17px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--k)}
+/* 滑過去時跟著滑鼠走的淡底色 */
+.glide{position:absolute;left:0;top:4px;height:38px;border-radius:19px;background:var(--on);opacity:0;pointer-events:none}
+.glide.on{opacity:.07}.glide.move{transition:transform .32s cubic-bezier(.3,1,.4,1),width .32s cubic-bezier(.3,1,.4,1),opacity .2s}
+@media(hover:hover){.names a:hover{color:var(--on)}}
+/* 寬螢幕：和站名排在同一列，三頁位置一樣 */
+@media(min-width:1001px){.lampnav{height:64px;justify-content:flex-start;padding-left:max(24px,calc((100% - 1120px)/2))}
+.lampnav .site{display:block;position:absolute;color:var(--on);font-size:17.5px;font-weight:700;text-decoration:none;view-transition-name:site}.seg{margin-left:160px}}
+@media(max-width:600px){.lampnav{height:60px}.seg{width:calc(100% - 28px)}.names a{flex:1;padding:0;font-size:14.5px}.names i{left:calc(50% - 38px)}}
+header img{view-transition-name:win}
+/* 底色、滑塊、名字分開變，滑塊才會從字的下面滑過去 */
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.45,.05,.35,1)}
+::view-transition-group(win){z-index:5}
+::view-transition-group(seg),::view-transition-group(site){z-index:6}
+::view-transition-group(pill){z-index:7;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
+::view-transition-group(names){z-index:8}
+@media(prefers-reduced-motion:reduce){.glide.move{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="lampnav" aria-label="阿燈的三個頁面"><a class="site" href="../">泰國紅綠燈 Win</a><div class="seg"><b class="glide" aria-hidden="true"></b><div class="names"><a href="../"><span>阿燈正傳</span></a><a href="../dict/"><span>說泰解字</span></a><a href="../tools/"><span>泰悟時報</span></a></div></div></nav>
+<header><div class="in">
+  <img src="../dict/logo.webp" width="260" height="266" alt="">
+  <div><h1>泰想見你</h1><small><span>見面會前，把想對明星說的</span><span>泰文練到順口</span></small></div>
+</div></header>
+<main class="in">
+  <div class="set">
+    <div role="group" aria-label="你是">你是<button type="button" data-sex="0">女生</button><button type="button" data-sex="1">男生</button></div>
+    <div><button type="button" id="slow" aria-pressed="false">放慢念</button></div>
+    <p id="status">點句子，可以放大給明星看。</p>
+  </div>
+  <nav class="jump" id="jump" aria-label="選情境"></nav>
+  <p class="tip" id="tip" role="status"></p>
+  <div id="list"></div>
+  <section id="tease"><h2>撩人句</h2><p>一來一往，先練熟你的部分，也要聽得懂對方回答。</p><div id="talks"></div></section>
+  <section id="call"><h2>稱呼怎麼選</h2><p>句子裡都先用 <span lang="th">พี่</span> phiì 稱呼對方，可以依照年紀換掉。</p>
+    <div class="call">
+      <div><h3>稱呼對方</h3><dl><dt><b lang="th">พี่</b>phiì</dt><dd>年紀比你大</dd><dt><b lang="th">น้อง</b>nõr:ng</dt><dd>年紀比你小</dd><dt>本名</dt><dd>不確定年紀，直接叫名字就可以了</dd></dl></div>
+      <div><h3>稱呼自己</h3><dl><dt><b lang="th">เรา</b>raō</dt><dd>跟對方年紀差不多</dd><dt><b lang="th">หนู</b>nuú</dt><dd>女生，年紀比對方小，聽起來比較可愛</dd><dt><b lang="th">ผม</b>phóm</dt><dd>男生，有禮貌，聽起來稍微有一點距離</dd></dl></div>
+    </div>
+  </section>
+</main>
+<footer class="in">
+  <nav aria-label="其他頁面"><a href="../tools/">每天學一句</a><a href="../#courses">跟阿燈上課</a><a href="../#portfolio">找阿燈拍片</a></nav>
+  <p id="offline">這一頁開過一次之後，現場沒有網路也打得開。</p>
+  <p>© 2027 阿燈泰文 Trafficthai　句子、拼音與錄音版權所有，未經授權請勿轉載</p>
+</footer>
+
+<dialog class="big" id="big" aria-label="放大給明星看">
+  <div class="sign"><div id="bTh" lang="th"></div><p id="bPy"></p><p id="bZh"></p></div>
+  <div class="bar"><button type="button" id="bPrev">上一句</button><button type="button" id="bPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>聽</button><button type="button" id="bNext">下一句</button><button type="button" id="bClose">關閉</button></div>
+</dialog>
+<noscript><p class="in">請開啟瀏覽器的 JavaScript 才能使用這一頁。</p></noscript>
+
+<script>
+{
+// 每句：[代號, 中文, [女生版泰文, 拼音, 男生版泰文, 拼音], 補充]，男女說法一樣的只有前兩個。撩人句：[代號, 標題, [[1＝明星說的, 中文, 泰文拼音]…], 補充]
+const SAY=[
+["five","擊掌","通常只有三秒，挑一句最短的練熟。",[["heart","給我一個愛心",["ขอหัวใจหน่อย","khór: huá: jaī nǒr:y"],"「ขอ khór:…หน่อย nǒr:y」就是「請給我…一下」，中間換成想要的動作就可以了。"],["mini","給我一個小愛心",["ขอมินิฮาร์ทหน่อย","khór: mĩ nĩ haàd nǒr:y"],""],["lor","你好帥",["พี่หล่อมากๆค่ะ","phiì lǒr: maàk maàk khǎ","พี่หล่อมากๆครับ","phiì lǒr: maàk maàk khrãb"],""],["suay","你好漂亮",["พี่สวยมากๆค่ะ","phiì suá:y maàk maàk khǎ","พี่สวยมากๆครับ","phiì suá:y maàk maàk khrãb"],""],["narak","你好可愛",["พี่น่ารักมากๆค่ะ","phiì naà rãk maàk maàk khǎ","พี่น่ารักมากๆครับ","phiì naà rãk maàk maàk khrãb"],""],["sane","你好有魅力",["พี่มีเสน่ห์มากๆค่ะ","phiì miī sǎ neě maàk maàk khǎ","พี่มีเสน่ห์มากๆครับ","phiì miī sǎ neě maàk maàk khrãb"],""],["miss","我超想你的",["คิดถึงพี่มากๆเลยค่ะ","khĩd theúng phiì maàk maàk lēr:y khǎ","คิดถึงพี่มากๆเลยครับ","khĩd theúng phiì maàk maàk lēr:y khrãb"],""]]],
+["photo","合照","會碰到對方的動作，記得加 ได้ไหม daì maí「可以嗎」，先問再做。",[["ung","把下巴給我",["ขออุ๋งๆหน่อย","khór: úng úng nǒr:y"],"把手伸出去，請對方把下巴放上來的拍照動作。"],["hug","可以抱一下嗎",["ขอกอดหน่อยได้ไหมคะ","khór: kǒr:d nǒr:y daì maí khã","ขอกอดหน่อยได้ไหมครับ","khór: kǒr:d nǒr:y daì maí khrãb"],""],["arm","可以勾一下手嗎",["ขอคล้องแขนหน่อยได้ไหมคะ","khór: khlõr:ng khaé:n nǒr:y daì maí khã","ขอคล้องแขนหน่อยได้ไหมครับ","khór: khlõr:ng khaé:n nǒr:y daì maí khrãb"],""],["pose","可以比這個動作嗎",["ขอท่านี้ได้ไหมคะ","khór: thaà niĩ daì maí khã","ขอท่านี้ได้ไหมครับ","khór: thaà niĩ daì maí khrãb"],"先把動作比給對方看，再說這一句。"]]],
+["gift","簽名送禮","先報上名字，簽名上就會有你。",[["name","我叫＿＿",["เราชื่อ＿＿ค่ะ","raō cheù: ＿＿ khǎ","ผมชื่อ＿＿ครับ","phóm cheù: ＿＿ khrãb"],""],["write","可以幫我寫上名字嗎",["ช่วยเขียนชื่อให้หน่อยได้ไหมคะ","chuà:y khiá:n cheù: haì nǒr:y daì maí khã","ช่วยเขียนชื่อให้หน่อยได้ไหมครับ","chuà:y khiá:n cheù: haì nǒr:y daì maí khrãb"],""],["give","這個送你",["อันนี้ให้พี่ค่ะ","ān niĩ haì phiì khǎ","อันนี้ให้พี่ครับ","ān niĩ haì phiì khrãb"],""],["made","這是我自己做的喔",["เราทำเองเลยนะคะ","raō thām eēng lēr:y nã khã","ผมทำเองเลยนะครับ","phóm thām eēng lēr:y nã khrãb"],""]]],
+["love","告白支持","時間多一點的時候，慢慢說給對方聽。",[["like","我好喜歡你",["เราชอบพี่มากๆค่ะ","raō chòr:b phiì maàk maàk khǎ","ผมชอบพี่มากๆครับ","phóm chòr:b phiì maàk maàk khrãb"],""],["song","我好喜歡你的歌",["เราชอบเพลงของพี่มากๆค่ะ","raō chòr:b phleēng khór:ng phiì maàk maàk khǎ","ผมชอบเพลงของพี่มากๆครับ","phóm chòr:b phleēng khór:ng phiì maàk maàk khrãb"],""],["act","我好喜歡你的表演",["เราชอบการแสดงของพี่มากๆค่ะ","raō chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khǎ","ผมชอบการแสดงของพี่มากๆครับ","phóm chòr:b kaān sǎ daē:ng khór:ng phiì maàk maàk khrãb"],"演戲和舞台都可以用 การแสดง kaān sǎ daē:ng。想說喜歡他的作品，換成 ผลงาน phón ngaān。"],["years","我當你的粉絲三年了",["เราเป็นแฟนคลับพี่มาสามปีแล้วค่ะ","raō pēn faē:n khlãb phiì maā saám piī laẽ:w khǎ","ผมเป็นแฟนคลับพี่มาสามปีแล้วครับ","phóm pēn faē:n khlãb phiì maā saám piī laẽ:w khrãb"],"สาม saám 是三，換成你喜歡他幾年就可以了。"],["cheer","加油，我會一直鼓勵你",["สู้ๆนะ เราจะเป็นกำลังใจให้","suù suù nã raō jǎ pēn kām lāng jaī haì","สู้ๆนะ ผมจะเป็นกำลังใจให้","suù suù nã phóm jǎ pēn kām lāng jaī haì"],""],["always","不論你做什麼，我都會一直支持你",["ไม่ว่าพี่จะทำอะไร เราจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī raō jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī","ไม่ว่าพี่จะทำอะไร ผมจะสนับสนุนพี่ตลอดไป","maì waà phiì jǎ thām ǎ raī phóm jǎ sǎ nǎb sǎ nún phiì tǎ lǒr:d paī"],""]]],
+["care","歡迎道別","接機、送機，或是活動最後說再見的時候。",[["welcome","歡迎來台灣",["ยินดีต้อนรับสู่ไต้หวันนะคะ","yīn diī tòr:n rãb suǔ taì wán nã khã","ยินดีต้อนรับสู่ไต้หวันนะครับ","yīn diī tòr:n rãb suǔ taì wán nã khrãb"],""],["tired","累不累",["เหนื่อยไหมคะ","neuǎ:y maí khã","เหนื่อยไหมครับ","neuǎ:y maí khrãb"],""],["rest","多休息喔",["พักผ่อนเยอะๆนะคะ","phãk phǒr:n yẽr yẽr nã khã","พักผ่อนเยอะๆนะครับ","phãk phǒr:n yẽr yẽr nã khrãb"],""],["health","照顧好身體喔",["ดูแลสุขภาพด้วยนะคะ","duū laē: sǔk khǎ phaàb duà:y nã khã","ดูแลสุขภาพด้วยนะครับ","duū laē: sǔk khǎ phaàb duà:y nã khrãb"],""],["safe","一路平安",["เดินทางปลอดภัยนะคะ","dēr:n thaāng plǒr:d phāy nã khã","เดินทางปลอดภัยนะครับ","dēr:n thaāng plǒr:d phāy nã khrãb"],""],["back","要再來台灣喔",["กลับมาไต้หวันอีกนะคะ","klǎb maā taì wán iǐk nã khã","กลับมาไต้หวันอีกนะครับ","klǎb maā taì wán iǐk nã khrãb"],""]]]
+];
+const TALK=[
+["count","從現在起只有你",[[0,"1234，接下來數什麼？",["พี่ๆ 1234 นับอะไรต่อ","phiì phiì 1234 nãb ǎ raī tǒr:"]],[1,"5678",["5678","5678"]],[0,"不是不是",["ไม่ใช่ๆ","maì chaì maì chaì"]],[1,"為什麼？",["ทำไม","thām maī"]],[0,"從現在起，就只有你了",["นับตั้งแต่นี้จะมีแต่พี่","nãb tàng taě: niĩ jǎ miī taě: phiì"]]],"นับ nãb 是數數，นับตั้งแต่นี้ nãb tàng taě: niĩ 是「從現在起」，所以才能從數字接到只有你。"],
+["tree","跟我重新開始",[[0,"家裡有種樹嗎？",["ที่บ้านปลูกต้นไม้ไหม","thiì baàn pluǔk tòn maĩ maí"]],[1,"有種",["ปลูกครับ","pluǔk khrãb"]],[0,"回去砍掉，跟我重新開始吧",["กลับไปตัดแล้วเริ่มต้นใหม่กับเรา","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb raō","กลับไปตัดแล้วเริ่มต้นใหม่กับผม","klǎb paī tǎd laẽ:w rèr:m tòn maǐ kǎb phóm"]]],"ต้นไม้ tòn maĩ 是樹，เริ่มต้น rèr:m tòn 是開始，兩個字都有 ต้น tòn，所以砍掉這棵，就可以重新開始。"],
+["face","打中我的心",[[0,"你的臉是碰到什麼了？",["หน้าไปโดนอะไรมา","naà paī doōn ǎ raī maā"]],[1,"怎麼了嗎？",["ทำไมอะพี่","thām maī ǎ phiì"]],[0,"是不是打中我的心了？",["โดนใจพี่หรือเปล่า","doōn jaī phiì reú: plaǒ"]]],"โดน doōn 是碰到、被打到，โดนใจ doōn jaī 就是打中心、很合心意。最後這句的 พี่ phiì 指的是你自己。"]
+];
+// 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），撩人句是「代號-第幾句-f.mp3」（從 0 算，只錄你說的部分）。錄好的代號加進 REC，沒有的先用裝置語音
+const REC=new Set([]);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thai=t=>esc(t).replace(/[\u0E00-\u0E7F]+/g,'<span lang="th">$&</span>');
+const keep={get(k){try{return localStorage.getItem('ttfan-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('ttfan-'+k,v)}catch{}}};
+let man=keep.get('sex')==='1'?1:0,slow=false,name=keep.get('name')||'',at=0;
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+// ALL：可以放大的每一句，依畫面順序
+const ALL=[...SAY.flatMap(g=>g[3].map(x=>({id:x[0],zh:x[1],t:x[2]}))),...TALK.flatMap(t=>t[2].map((l,i)=>l[0]?null:{id:t[0]+'-'+i,zh:l[1],t:l[2]}).filter(Boolean))];
+const IX=new Map(ALL.map((x,i)=>[x.id,i]));
+const th=x=>man&&x.t[2]?x.t[2]:x.t[0],py=x=>man&&x.t[2]?x.t[3]:x.t[1];
+const put=(s,e)=>name?s.split('＿＿').join(e?' '+name+' ':name):s;
+const text=x=>({th:put(th(x)),py:put(py(x)),zh:put(x.zh)});
+// 名字不要被拆成兩行（太長的才讓它換行）
+const whole=s=>name&&name.length<9?esc(s).replace(esc(name),'<span style="white-space:nowrap">$&</span>'):esc(s);
+function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><button type="button" class="ic" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'">'+ICON+'</button>';}
+function draw(){
+  $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+line(x[0])+(x[0]==='name'?'<label class="fill">填上你的名字<input id="name" maxlength="20" autocomplete="off" value="'+esc(name)+'" placeholder="中文、英文、泰文都可以"></label>':'')+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
+  $('talks').innerHTML=TALK.map(t=>'<div class="talk"><h3>'+t[1]+'</h3><div class="turns">'+t[2].map((l,i)=>l[0]?'<div class="say star"><div><em>明星</em>'+(l[1]!==l[2][0]?'<span class="zh">'+esc(l[1])+'</span>':'')+'<div class="th" lang="th">'+esc(l[2][0])+'</div>'+(l[2][1]!==l[2][0]?'<span class="py">'+esc(l[2][1])+'</span>':'')+'</div></div>':'<div class="say">'+line(t[0]+'-'+i)+'</div>').join('')+'</div><p class="note">'+thai(t[3])+'</p></div>').join('');
+  document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
+}
+$('jump').innerHTML=[...SAY.map(g=>[g[0],g[1]]),['tease','撩人句'],['call','稱呼']].map(x=>'<a href="#'+x[0]+'">'+x[1]+'</a>').join('');
+$('status').textContent='點句子，可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
+
+const synth=window.speechSynthesis,aud=new Audio();let lit=null;
+const off=()=>{lit&&lit.classList.remove('on');lit=null;};
+function device(s){
+  const tip=m=>{$('tip').textContent=m;};
+  if(!synth||!window.SpeechSynthesisUtterance)return tip('這個 App 不能播放發音，請改用 Chrome 或 Safari 開啟。');
+  const vs=synth.getVoices(),v=vs.find(x=>/^th/i.test(x.lang));
+  if(vs.length&&!v)return tip('這台裝置還沒有泰文語音，可以到系統設定下載。');
+  const u=new SpeechSynthesisUtterance(s);u.lang='th-TH';u.rate=slow?.55:.9;if(v)u.voice=v;u.onend=off;synth.speak(u);
+}
+function play(i,b){
+  const x=ALL[i];$('tip').textContent='';synth&&synth.cancel();aud.pause();off();
+  if(b){lit=b;b.classList.add('on');}
+  const s=text(x).th.replace(/＿/g,' ');
+  if(!REC.has(x.id))return device(s);
+  aud.src='audio/'+x.id+(man?'-m':'-f')+'.mp3';aud.playbackRate=slow?.7:1;aud.onended=off;aud.play().catch(()=>device(s));
+}
+// 燈牌：字級從大往下試，直到整句放得進去
+function fit(){const t=$('bTh'),s=t.parentElement;let z=Math.min(150,innerWidth*.2);
+  do{t.style.fontSize=z+'px';z-=2;}while(z>22&&(s.scrollHeight>s.clientHeight||t.scrollWidth>t.clientWidth+1||s.scrollWidth>s.clientWidth));}
+function show(i){at=(i+ALL.length)%ALL.length;const v=text(ALL[at]);$('bTh').innerHTML=whole(v.th);$('bPy').textContent=v.py;$('bZh').textContent=v.zh;fit();}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open){$('big').showModal();document.documentElement.style.overflow='hidden';show(+b.dataset.open);}
+  else if(b.dataset.play)play(+b.dataset.play,b);
+  else if(b.dataset.sex){man=+b.dataset.sex;keep.set('sex',man);draw();}
+  else if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);}
+});
+$('bPrev').onclick=()=>show(at-1);$('bNext').onclick=()=>show(at+1);$('bPlay').onclick=()=>play(at);$('bClose').onclick=()=>$('big').close();
+$('big').addEventListener('close',()=>{document.documentElement.style.overflow='';synth&&synth.cancel();aud.pause();});
+$('big').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+addEventListener('resize',()=>{if($('big').open)fit();});
+document.addEventListener('input',e=>{if(e.target.id!=='name')return;name=e.target.value.trim();keep.set('name',name);
+  const r=document.querySelector('[data-row=name]'),v=text(ALL[IX.get('name')]);r.querySelector('.zh').textContent=v.zh;r.querySelector('.th').textContent=v.th;r.querySelector('.py').textContent=v.py;});
+draw();
+// 現場沒網路也打得開：存一份在手機裡，有網路時一律用最新的
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{$('offline').hidden=true;});else $('offline').hidden=true;
+}
+</script>
+</body>
+</html>
