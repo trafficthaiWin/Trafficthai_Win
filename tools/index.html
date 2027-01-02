@@ -157,6 +157,35 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 .ans .where{margin-top:6px;color:var(--soft)}
 @media(max-width:900px){.scene{grid-template-columns:1fr;padding-top:18px}.shot{padding:0;border:0}.scene .say{padding:18px 0 0}.ans{padding:12px 14px 16px}}
 
+/* 現學現用：左邊情境、右邊句子，沿用街景題的欄位 */
+.sit{display:grid;align-content:center;justify-items:start;gap:12px;padding-right:26px;border-right:1px solid var(--line)}
+.tag{padding:1px 12px 3px;background:var(--ink);color:#fff;font-weight:700}
+.sit .ask{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.4}
+#now .say>.mean{margin-top:12px;font-size:1.5rem;font-weight:900;line-height:1.5}
+#now .cut b{font-size:clamp(1.6rem,3vw,2.3rem)}
+@media(max-width:900px){.sit{padding:0 0 16px;border:0;border-bottom:1px solid var(--line)}#now .say{padding-top:14px}}
+/* 今日小考：兩題並排，選項用泰國考卷的 ก ข ค ง */
+.exam{display:grid;grid-template-columns:1fr 1fr;padding:22px 0 26px}
+.item{padding-right:26px}.item+.item{padding:0 0 0 26px;border-left:1px solid var(--line)}
+.item h3{font-size:1.15rem}
+.stem{margin-top:8px;font-size:clamp(1.55rem,2.5vw,1.95rem);font-weight:600;line-height:1.65}
+.stem u{display:inline-block;min-width:2.6em;margin-inline:.12em;border-bottom:2px solid var(--ink);text-align:center;text-decoration:none;line-height:1.35}
+.stem+p{font-size:1.02rem;line-height:1.6}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.opts button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;min-height:60px;padding:8px 12px;border:1px solid var(--ink);background:none;text-align:left;line-height:1.45;cursor:pointer}
+.opts i{display:grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;font-style:normal;font-weight:600;line-height:1}
+.opts b{font-size:1.25rem;font-weight:700}.opts b[lang=th]{font-size:1.35rem;font-weight:600}
+.opts small{display:block;font-size:.95rem}
+@media(hover:hover){.opts button:enabled:hover{background:#fff}}
+.opts button:disabled{color:inherit;cursor:default}
+.opts .yes{background:var(--ink);color:#fff!important}
+.opts .no b{text-decoration:line-through;text-decoration-thickness:2px}
+.opts .no{background:#dfdcd4}
+.why{margin-top:14px}.why h4{margin:0;font-size:1.25rem;font-weight:900}
+.why .full{margin-top:4px;font-size:1.05rem}
+@media(max-width:900px){.exam{grid-template-columns:1fr;padding-top:16px}.item{padding:0 0 20px}.item+.item{padding:18px 0 0;border:0;border-top:1px solid var(--line)}}
+@media(max-width:420px){.opts button{column-gap:8px;padding:8px}.opts i{width:28px;height:28px}.opts b{font-size:1.12rem}.opts b[lang=th]{font-size:1.2rem}.opts small{font-size:.88rem}}
+
 /* 街景題 PDF 預覽：先看，再自己按下載 */
 #view{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#3a393d;color:#fff}
 #view[open]{display:grid;grid-template-rows:auto 1fr}
@@ -240,7 +269,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 })();
 </script>
 <div class="paper" id="top">
-<nav class="index" aria-label="今天的版面"><a href="#line">今日台詞</a><a href="#street">街景題</a><a href="#help">分類廣告</a></nav>
+<nav class="index" aria-label="今天的版面"><a href="#line"><span class="wide">今日</span>台詞</a><a href="#now"><span class="wide">現學現用</span><span class="slim">一句</span></a><a href="#street">街景<span class="wide">題</span></a><a href="#quiz"><span class="wide">今日</span>小考</a><a href="#help"><span class="wide">分類</span>廣告</a></nav>
 <header>
   <div class="mast">
     <div class="ear pet"><img src="../images/mascot.webp" width="670" height="686" alt="阿燈抱著紅綠燈的插畫"></div>
@@ -269,6 +298,17 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 </section>
 <div class="rule"></div>
 
+<section class="street" id="now" aria-labelledby="nowTitle">
+  <h2 id="nowTitle">今日現學現用</h2>
+  <p>每天一句馬上用得到的泰文，有時正經，有時搞笑。</p>
+  <div class="scene">
+    <div class="sit"><span class="tag">什麼時候說</span><p class="ask" id="when"></p></div>
+    <div class="say" id="phrase"></div>
+  </div>
+  <div class="turn" id="nowTurn" hidden><button type="button" id="nowSwap">看昨天那一句</button></div>
+</section>
+<div class="rule"></div>
+
 <section class="street" id="street" aria-labelledby="streetTitle">
   <h2 id="streetTitle">今日街景題</h2>
   <p>先自己想想看這個字是什麼意思，再撕開<span class="wide">右邊</span><span class="slim">下方</span>的報紙查看解答，一天練習一點點，每天都比昨天更進步！</p>
@@ -277,6 +317,13 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
     <div class="say"><p class="ask" id="ask"></p><div class="ans" id="ans"></div><p class="tip" role="status"></p></div>
   </div>
   <div class="turn" id="streetTurn" hidden><button type="button" id="streetSwap">看昨天的街景題</button></div>
+</section>
+<div class="rule"></div>
+
+<section class="street" id="quiz" aria-labelledby="quizTitle">
+  <h2 id="quizTitle">今日小考</h2>
+  <p>兩題就好。選了答案，馬上知道對不對。</p>
+  <div class="exam"><div class="item say" id="q1"></div><div class="item say" id="q2"></div></div>
 </section>
 <div class="rule"></div>
 
@@ -301,6 +348,7 @@ h1{font-size:clamp(2.7rem,7.9vw,5.55rem);line-height:1.16;letter-spacing:.12em;t
 </footer>
 </div>
 
+<script src="daily.js?v=1"></script>
 <script>
 {
 // 一句台詞一筆。video＝YouTube 影片 ID，from／to＝秒數。words：[泰文, 拼音, 中文, 例句, 例句拼音, 例句中文, 用法提醒（可省略）]
@@ -490,6 +538,49 @@ if(v.showModal){$('dayPdf').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey
   if(!$('pages').innerHTML)$('pages').innerHTML=['題目','解答'].map((x,i)=>'<figure><img src="'+n+'-'+(i+1)+'.webp" width="1080" height="1350" alt="街景題'+x+'"><figcaption>第 '+(i+1)+' 頁，共 2 頁｜'+x+'</figcaption></figure>').join('');
   document.documentElement.style.overflow='hidden';v.showModal();$('pages').scrollTop=0;});
 $('viewX').addEventListener('click',()=>v.close());v.addEventListener('close',()=>{document.documentElement.style.overflow='';});}}
+
+// 現學現用：內容在 daily.js，一天一句，只開放今天和昨天。PDAY 從 2027-01-02 開始
+const PDAY=DAY-9;let nback=0;
+const mod=(d,n)=>((d%n)+n)%n;
+function now(){
+  const [when,th,zh,cut,why,end]=PHRASES[mod(PDAY-nback,PHRASES.length)];
+  $('nowTitle').textContent=nback?'昨日現學現用':'今日現學現用';$('nowSwap').textContent=nback?'回到今天這一句':'看昨天那一句';$('nowTurn').hidden=PDAY<1;
+  $('when').textContent=when;
+  $('phrase').innerHTML='<div class="cut">'+cut.map((w,i)=>'<div style="--w:'+RAINBOW[i*2%7]+'"><small>'+esc(w[2])+'</small><b lang="th">'+esc(w[0])+'</b><span>'+esc(w[1])+'</span></div>').join('')+'</div><p class="mean">'+esc(zh)+'</p><p class="use"><b>補充：</b>'+thai(why)+(end?thai(end>1?'句尾加 คะ khã（女生）或 ครับ khrãb（男生），會更客氣。':'句尾加 ค่ะ khǎ（女生）或 ครับ khrãb（男生），會更客氣。'):'')+'</p><div class="acts"><button type="button" data-say="'+esc(th)+'">聽發音</button><a href="../dict/?all='+encodeURIComponent(th)+'">說泰解字看更多</a></div><p class="tip" role="status"></p>';
+}
+$('nowSwap').addEventListener('click',()=>{nback=nback?0:1;now();});
+now();
+
+// 今日小考：第一題考昨天的街景題或台詞教過的字（自動出題，兩邊輪流），第二題在 daily.js。選項順序用日期當種子，同一天大家看到的一樣
+// ALIKE：意思太接近的放同一組，不會同時當選項；SKIP：單獨看意思不清楚的字，不拿來考
+const ALIKE=['禁止 不要 先別 不用 沒有','小心 警告 危險 安全 公告','關閉 營業 廢棄 進入 上去','星期日 星期一 一天','想要 喜歡 心動 特別 真誠','大樓 圖書館 廁所 國家 天堂','國家 泰國人 外國人 身障者 流動攤販','糖棕果 榴槤 珍珠','水路 火車','工作 賺錢 營業','那樣 這麼 一些 多少'].map(s=>s.split(' '));
+const SKIP=['就好','得到','這麼','一天','到地上','每位','一些','擺臉色','先別','特別'];
+const askable=w=>/^[\u4e00-\u9fff]{2,4}$/.test(w[2])&&/^[\u0e00-\u0e7f]+$/.test(w[0])&&!SKIP.includes(w[2]);
+const near=(a,b)=>[...a].some(c=>b.includes(c))||ALIKE.some(g=>g.includes(a)&&g.includes(b));
+const shuffle=(a,R)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+{
+const R=rand(7919*(mod(PDAY,1e5)+11)),T=STREET[mod(SDAY-1,STREET.length)].words,K=CARDS.length?CARDS[mod(DAY-1,CARDS.length)].words:[];
+const src=[['昨天的街景題',T],['昨天的台詞',K]];if(PDAY%2)src.reverse();
+const all=shuffle([...new Map([...STREET,...CARDS].flatMap(c=>c.words).filter(askable).map(w=>[w[2],w])).values()],R);
+let from='',word=null;for(const[n,ws]of src){const ok=ws.filter(askable);if(ok.length){from=n;word=ok[Math.floor(R()*ok.length)];break;}}
+if(!word)word=all[0];
+const set=[word];for(const w of all)if(set.length<4&&set.every(x=>x[0]!==w[0]&&!near(x[2],w[2])))set.push(w);
+const one=w=>'<span lang="th">'+esc(w[0])+'</span> '+esc(w[1]);
+const exam=(box,head,stem,opts,miss,html,done)=>{
+  const el=$(box),o=shuffle(opts,R),good=o.indexOf(opts[0]);
+  el.innerHTML='<h3>'+head+'</h3>'+stem+'<div class="opts">'+o.map((w,i)=>'<button type="button"><i lang="th" aria-hidden="true">'+'กขคง'[i]+'</i><span>'+html(w)+'</span></button>').join('')+'</div><div class="why" role="status"></div><p class="tip" role="status"></p>';
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    const bs=[...el.querySelectorAll('.opts button')],hit=bs.indexOf(b)===good;
+    bs.forEach((x,i)=>{x.disabled=true;x.querySelector('span').innerHTML=html(o[i],1);if(i===good)x.classList.add('yes');else if(x===b)x.classList.add('no');});
+    el.querySelector('.why').innerHTML='<h4>'+(hit?'答對了！':'差一點，答案是'+miss)+'</h4>'+done();});
+};
+exam('q1','一、這個字是什麼意思？','<p class="stem" lang="th">'+esc(word[0])+'</p><p>'+esc(word[1])+'</p>',set,'「'+esc(word[2])+'」',(w,open)=>'<b>'+esc(w[2])+'</b>'+(open?'<small>'+one(w)+'</small>':''),
+  ()=>'<p class="use">'+(from?from+'出現過這個字。':'')+(word[3]?'例句：'+one([word[3],word[4]])+'，'+esc(word[5])+(/[？！。]$/.test(word[5])?'':'。'):'')+'</p><div class="acts"><button type="button" data-say="'+esc(word[0])+'">聽發音</button><a href="../dict/?all='+encodeURIComponent(word[0])+'">說泰解字看更多</a></div>');
+const B=BLANKS[mod(PDAY,BLANKS.length)],ans=B[5][0],full=B[0]+ans[0]+B[2];
+exam('q2','二、空格要填哪一個字？','<p class="stem" lang="th">'+esc(B[0])+'<u aria-label="空格">&nbsp;</u>'+esc(B[2])+'</p><p>'+esc(B[1])+' ＿＿ '+esc(B[3])+'</p>',B[5],' '+one(ans),(w,open)=>'<b lang="th">'+esc(w[0])+'</b><small>'+esc(w[1])+(open?'　'+esc(w[2]):'')+'</small>',
+  ()=>{$('q2').querySelector('.stem u').textContent=ans[0];$('q2').querySelector('.stem+p').textContent=(B[1]+' '+ans[1]+' '+B[3]).trim();
+    return'<p class="full">'+esc(B[4])+'</p><p class="use">'+thai(B[6])+'</p><div class="acts"><button type="button" data-say="'+esc(full)+'">聽整句</button><a href="../dict/?all='+encodeURIComponent(full)+'">說泰解字看更多</a></div>';});
+}
 
 // 發音：裝置內建的泰文語音
 const synth=window.speechSynthesis;
