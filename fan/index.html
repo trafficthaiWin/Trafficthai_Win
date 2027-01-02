@@ -72,14 +72,14 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 @media(max-width:600px){.s{padding:16px 18px}.th{font-size:25px}section{margin-top:32px}h2{font-size:25px}}
 
 /* 示範動作的小人 */
-.fig{--under:var(--tint);--lens:#fff;grid-column:1/-1;display:block;width:100%;height:158px;margin-bottom:8px;padding:8px 0 0;border:0;border-radius:14px;background:var(--tint);cursor:pointer}
+.fig{--under:var(--tint);--lens:#fff;grid-column:1/-1;display:block;width:100%;height:176px;margin-bottom:8px;padding:0;border:0;border-radius:14px;background:var(--tint);cursor:pointer}
 .fig svg,.act svg{display:block;width:100%;height:100%;fill:currentColor;stroke:none}
 :is(.fig,.act) path{stroke-linecap:round;stroke-linejoin:round}
-:is(.fig,.act) :is(.arm,.leg,.body,.gap,.lead){fill:none;stroke:currentColor}:is(.fig,.act) .hand path{fill:none;stroke:currentColor}
+:is(.fig,.act) :is(.arm,.leg,.body,.gap,.palm,.smile){fill:none;stroke:currentColor}:is(.fig,.act) .hand path{fill:none;stroke:currentColor}
 .fig .arm,.act .arm{stroke-width:8.4}.fig .leg,.act .leg{stroke-width:9.3}.fig .body,.act .body{stroke-width:20}
-:is(.fig,.act) g path.gap{stroke:var(--under);stroke-width:12}:is(.fig,.act) .lead{stroke-width:1.5}
-:is(.fig,.act) .lens{fill:var(--lens);stroke:currentColor;stroke-width:1.5}:is(.fig,.act) .hand path.in{stroke:var(--lens)}
-:is(.fig,.act) .love{fill:#d9534a}:is(.fig,.act) .star{fill:#f5b914}
+:is(.fig,.act) g path.gap{stroke:var(--under);stroke-width:12}:is(.fig,.act) .palm{stroke-width:5.5}:is(.fig,.act) path.smile{stroke:var(--under);stroke-width:1.5}.idol{color:light-dark(#7d8ac4,#97a4e6)}.act .idol{color:#7d8ac4}
+:is(.fig,.act) .hand path.in{stroke:var(--lens)}
+:is(.fig,.act) .love{fill:#d9534a}:is(.fig,.act) .soft{fill:#f2a196}:is(.fig,.act) .star{fill:#f5b914}
 @media(prefers-color-scheme:dark){.fig{--lens:var(--card)}}
 .act{--under:#fff;--lens:#fff;width:min(360px,70vw);height:min(30vh,250px);margin-bottom:6px}
 .act:empty{display:none}
@@ -125,16 +125,23 @@ h2+p{margin:4px 0 14px;color:var(--mute)}
 @media(max-width:360px){.do svg{display:none}}
 @media(max-height:520px){.tray{position:static}}
 
-/* 稱呼 */
+/* 稱呼：換主詞、受詞的例子，和兩張對照表 */
+.swap{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;padding:18px 24px 20px;border-radius:22px;background:var(--card)}
+.swap div+div{padding-left:18px;border-left:1px dashed var(--line)}
+.swap div{padding-right:6px}
+.swap small{display:block;font-size:15.5px;color:var(--mute)}
+.swap b{display:block;font-weight:600;font-size:23px;line-height:1.6}
+.swap u{text-decoration:none;padding:0 3px;margin-inline:-1px;border-radius:5px;background:var(--band);color:var(--on)}
+.swap span{display:block;font-size:15.5px;line-height:1.4}
 .call{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.call div{padding:20px 24px;border-radius:22px;background:var(--card)}
+.call div{padding:18px 24px 12px;border-radius:22px;background:var(--card)}
 .call h3{margin:0;font-size:20px;font-weight:400}
-.call dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
-.call dt,.call dd{margin:0;padding:10px 0;border-top:1px dashed var(--line);line-height:1.5}
+.call dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr}
+.call dt,.call dd{display:flex;align-items:center;margin:0;padding:8px 0;border-top:1px dashed var(--line);line-height:1.45}
+.call dt{gap:8px;padding-right:18px}
 .call dl>:nth-child(-n+2){border:0}
-.call dt b{display:block;font-weight:600;font-size:22px}
-.call dd{align-self:stretch;display:flex;align-items:center}
-@media(max-width:700px){.call{grid-template-columns:1fr}.call div{padding:18px}}
+.call dt b{font-weight:600;font-size:22px;line-height:1.5}
+@media(max-width:760px){.call{grid-template-columns:1fr}.call div{padding:16px 18px 8px}.swap{grid-template-columns:1fr;gap:10px;padding:16px 18px}.swap div{padding:0}.swap div+div{padding:10px 0 0;border:0;border-top:1px dashed var(--line)}}
 
 /* 放大給明星看：淡黃到蜜桃色的光，白色大卡片，阿燈坐在卡片邊上 */
 .big{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;color:#1a2247;background:linear-gradient(165deg,#fff6dc 0%,#ffe6a3 45%,#f7c19a 100%)}
@@ -209,13 +216,14 @@ header img{view-transition-name:win}
   </div>
   <nav class="jump" id="jump" aria-label="選情境"></nav>
   <p class="tip" id="tip" role="status"></p>
-  <div id="list"></div>
-  <section id="call"><h2>稱呼怎麼選</h2><p>句子裡都先用 <span lang="th">พี่</span> phiì 稱呼對方，自己是女生用 <span lang="th">ฉัน</span> chán，男生用 <span lang="th">ผม</span> phóm，可以依照年紀換掉。</p>
+  <section id="call"><h2>先選好稱呼</h2><p>下面的句子都可以照你的需求，換掉主詞或受詞。自己先用<span id="me"></span>，對方先用 <span lang="th">พี่</span> phiì。</p>
+    <div class="swap" id="swap" aria-live="polite"></div>
     <div class="call">
       <div><h3>稱呼對方</h3><dl><dt><b lang="th">พี่</b>phiì</dt><dd>年紀比你大</dd><dt><b lang="th">น้อง</b>nõr:ng</dt><dd>年紀比你小</dd><dt>本名</dt><dd>不確定年紀，直接叫名字就可以了</dd></dl></div>
       <div><h3>稱呼自己</h3><dl><dt><b lang="th">ฉัน</b>chán</dt><dd>女生，一般的說法</dd><dt><b lang="th">เรา</b>raō</dt><dd>跟對方年紀差不多</dd><dt><b lang="th">หนู</b>nuú</dt><dd>女生，年紀比對方小，聽起來比較可愛</dd><dt><b lang="th">ผม</b>phóm</dt><dd>男生，有禮貌，聽起來稍微有一點距離</dd></dl></div>
     </div>
   </section>
+  <div id="list"></div>
   <section id="mix"><h2>自己組一句</h2><p>句子學會了，就來組自己的話。點方塊可以聽發音，把方塊往下拉，或按＋，就能照順序接成一句。</p>
     <div id="rows"></div>
     <div class="tray" id="tray" role="group" aria-label="組句盤">
@@ -256,29 +264,40 @@ const MIX=[
 ];
 // 阿燈的錄音：檔案放在 audio/，檔名是「代號-f.mp3」（女聲）和「代號-m.mp3」（男聲），組句方塊：放在句尾的用同一個「代號」（heart 的句尾有加 ค่ะ，是「heart-e」），接在中間、沒有語尾的是「代號-0」。錄好的代號加進 REC，沒有的先用裝置語音
 const REC=new Set([]);
-// 示範動作的小人：每個人是 [頭, 肩, 腰, 左手（4 點）, 右手（4 點）, 左腳（3 點）, 右腳（3 點）]，站著的樣子是 STAND，點了會從站著變成 POSE 裡的動作
-// POSE：代號:[畫面範圍, [[x 位移, 是不是明星, 動作, 哪隻手要畫在身體前面（L／R）]…], 另外畫的東西, 說明]
-const STAND=[[50,8.5],[50,31],[50,54],[[43.5,26],[36,33],[34,42],[34,51]],[[56.5,26],[64,33],[66,42],[66,51]],[[45.1,57],[44.8,76],[44.5,95]],[[54.9,57],[55.2,76],[55.5,95]]];
-const A=(head,sh,waist,l,r,ll,rl)=>[head||STAND[0],sh||STAND[1],waist||STAND[2],l||STAND[3],r||STAND[4],ll||STAND[5],rl||STAND[6]];
-const HEART=(x,y,s)=>'<path class="love" transform="translate('+x+' '+y+') scale('+s+')" d="M0 9C-14 0-9-10-3.5-8.5-1.5-8 0-5.5 0-5.5S1.5-8 3.5-8.5C9-10 14 0 0 9Z"/>';
+// 示範動作的小人。一個人＝{h:頭, s:肩, w:腰, l:左手, r:右手, a:左腳, b:右腳}，手是一串點，會連成圓滑的線；沒寫的就是站著的樣子，點了會從站著變成這個動作
+// POSE：代號:{box:畫面範圍, who:[[x 位移, 是不是明星, 動作]…], draw:由下往上疊的順序（0＝第一個人、1＝第二個人；b＝身體、l／r＝手；後面加 * 是畫在身體前面，邊緣留一圈底色）, back／front:另外畫的東西, say:說明}
+const STAND={h:[50,8.5],s:[50,31],w:[50,54],l:[[43.5,26],[36,33],[34,42],[34,51]],r:[[56.5,26],[64,33],[66,42],[66,51]],a:[[45.1,57],[44.8,76],[44.5,95]],b:[[54.9,57],[55.2,76],[55.5,95]]};
+const flip=p=>p.map(q=>[100-q[0],q[1]]);
+const heartArm=[[43,27],[30,19],[23.5,5],[26.5,-10],[36,-18],[45,-16],[49.6,-8.5]];
+const LOVE='M0 9C-14 0-9-10-3.5-8.5-1.5-8 0-5.5 0-5.5S1.5-8 3.5-8.5C9-10 14 0 0 9Z';
 const POSE={
- heart:['0 -30 100 130',[[0,0,A(0,0,0,[[43.5,27],[30,15],[30,-8],[49,-4]],[[56.5,27],[70,15],[70,-8],[51,-4]])]],HEART(50,-21,.85),'雙手舉到頭上比愛心'],
- mini:['-8 -12 154 112',[[-8,0,A(0,0,0,0,[[56.5,26],[66,35],[72,30],[71,19]])]],HEART(64,6,.5)+'<path class="lead" d="M71 12 86 20"/><clipPath id="lens"><circle cx="114" cy="28" r="29.5"/></clipPath><circle class="lens" cx="114" cy="28" r="30"/><g class="hand" clip-path="url(#lens)"><path d="M114 48V66" style="stroke-width:17"/><path class="in" d="M114 48V66" style="stroke-width:14.4"/><path d="M106.5 47.5H119" style="stroke-width:8"/><path class="in" d="M106.5 47.5H119" style="stroke-width:5.4"/><path d="M105.5 41.5H120" style="stroke-width:8"/><path class="in" d="M105.5 41.5H120" style="stroke-width:5.4"/><path d="M105 35.5H119" style="stroke-width:8"/><path class="in" d="M105 35.5H119" style="stroke-width:5.4"/><path d="M106.5 34Q108 27 118 19.5" style="stroke-width:8.5"/><path class="in" d="M106.5 34Q108 27 118 19.5" style="stroke-width:5.9"/><path d="M122.5 44Q123 31 110.5 19.5" style="stroke-width:8.5"/><path class="in" d="M122.5 44Q123 31 110.5 19.5" style="stroke-width:5.9"/></g>'+HEART(114,8,.55),'拇指和食指交叉，比小愛心'],
- ung:['2 -12 128 112',[[-14,0,A(0,0,0,0,[[56.5,27],[68,33],[82,34.5],[100,32]])],[42,1,A([44,18.5],[58,36],[67,56],[[58,36],[61,43],[64,49],[67,55]],[[58,36],[61,43],[64,49],[67,55]],[[63,60],[61,78],[58,95]],[[71,60],[71,78],[69,95]]),'']],'','你把手心朝上伸出去，對方把下巴放上來'],
- hug:['0 -20 100 120',[[-13,0,A([54,9],[52,31],0,0,[[58,28],[68,33],[78,35],[80,35]])],[13,1,A([46,7],[48,31],0,[[42,30],[32,38],[22,42],[15,42]],0),'L']],'','兩個人互相抱一下'],
- arm:['-4 -20 108 120',[[23,1,A(0,0,0,[[43.5,27],[23,29],[22,46],[42,50]],0)],[-23,0,A(0,0,0,0,[[56.5,27],[66,32],[72,44],[86,39]]),'R']],'','你的手穿過去，勾住對方的手臂'],
- pose:['-16 -20 132 120',[[-26,0,A(0,0,0,[[43.5,27],[34,20],[28,8],[24,-4]],[[56.5,27],[67,33],[70,42],[58,48]],0,[[54.9,57],[60,76],[65,95]])],[26,1,A(0,0,0,[[43.5,27],[34,20],[28,8],[24,-4]],[[56.5,27],[67,33],[70,42],[58,48]],0,[[54.9,57],[60,76],[65,95]])]],'','你先比一個動作，請對方跟著比'],
+ heart:{box:'-10 -30 120 92',who:[[0,0,{l:heartArm,r:flip(heartArm)}]],draw:'0b 0l 0r',back:'<path class="love soft" d="M50 26C32 18 24 4 29-9 34-18 46-16 50-7 54-16 66-18 71-9 76 4 68 18 50 26Z"/>',say:'雙手舉過頭，在頭上比一個大愛心'},
+ mini:{hand:1,box:'-32 -2 190 134',say:'拇指和食指交叉，比小愛心'},
+ ung:{box:'-2 -20 132 84',who:[[-4,0,{r:[[56.5,27],[66,38],[75,41],[82,33],[85,21]]}],[36,1,{h:[46,4.5],r:[[56.5,27],[67,36],[66,46],[62,54]]}]],draw:'0b 0l 1b 1l 1r 0r*',front:'<path class="palm" d="M74.5 15.5Q83 20.5 91.5 15"/><path class="smile" d="M76.5 4q1.7-2 3.4 0M84 3q1.7-2 3.4 0M79.5 8.5q3 2.5 6-.6"/>',say:'你的手心朝上，托住對方的下巴'},
+ hug:{box:'-10 -20 120 84',who:[[-12,0,{h:[53,9],l:[[43.5,27],[33,36],[37,48],[55,50],[72,47]]}],[12,1,{h:[47,7],r:[[56.5,27],[67,34],[64,42],[46,43.5],[28,41]]}]],draw:'0b 1b 1r* 0l*',say:'兩個人靠在一起，互相環抱對方的腰'},
+ arm:{box:'-14 -20 128 88',who:[[-15,0,{h:[54,9.5],l:[[43.5,27],[34,37],[39,46],[52,45],[64,37]],r:[[56.5,27],[63,35],[70,43],[80,46]]}],[19,1,{l:[[43.5,27],[31,34],[27,44],[33,53],[43,57]]}]],draw:'1b 1r 0b 0r* 1l* 0l*',say:'站在旁邊，手穿過去勾住對方的手臂，另一隻手扶著'},
+ pose:{box:'-16 -20 132 120',who:[[-26,0,{l:[[43.5,27],[34,20],[28,8],[24,-4]],r:[[56.5,27],[67,33],[70,42],[58,48]],b:[[54.9,57],[60,76],[65,95]]}],[26,1,{l:[[43.5,27],[34,20],[28,8],[24,-4]],r:[[56.5,27],[67,33],[70,42],[58,48]],b:[[54.9,57],[60,76],[65,95]]}]],draw:'0b 0l 0r 1b 1l 1r',say:'你先比一個動作，請對方跟著比'},
 };
 const mixed=(a,b,t)=>typeof a==='number'?a+(b-a)*t:a.map((x,i)=>mixed(x,b[i],t));
-// 手腳都用粗線畫，彎的地方修圓；畫在身體前面的手先墊一圈底色，才看得出來
-const bend=p=>p.length===3?'M'+p[0]+'L'+p[1]+'L'+p[2]:'M'+p[0]+'Q'+p[1]+' '+[(p[1][0]+p[2][0])/2,(p[1][1]+p[2][1])/2]+'Q'+p[2]+' '+p[3];
-function man1(j,front){
-  const[h,s,w,l,r,a,b]=j,arm=(p,f)=>(f?'<path class="gap" d="'+bend(p)+'"/>':'')+'<path class="arm" d="'+bend(p)+'"/>';
-  return'<path class="leg" d="'+bend(a)+bend(b)+'"/>'+(front==='L'?arm(r):front==='R'?arm(l):arm(l)+arm(r))+'<path class="body" d="M'+s+'L'+w+'"/><circle cx="'+h[0]+'" cy="'+h[1]+'" r="8.5"/>'+(front==='L'?arm(l,1):front==='R'?arm(r,1):'');
+const n1=x=>Math.round(x*100)/100;
+// 把一串點連成圓滑的線
+const bend=p=>p.reduce((s,q,i)=>{if(!i)return'M'+q.map(n1);const o=p[i-2]||p[i-1],a=p[i-1],z=p[i+1]||q;return s+'C'+[a[0]+(q[0]-o[0])/6,a[1]+(q[1]-o[1])/6,q[0]-(z[0]-a[0])/6,q[1]-(z[1]-a[1])/6,q[0],q[1]].map(n1).join(' ');},'');
+// 站著的手也切成一樣多的點，才能順順地變過去
+const spread=(p,n)=>Array.from({length:n},(_,i)=>{const f=i/(n-1)*(p.length-1),k=Math.min(p.length-2,Math.floor(f));return mixed(p[k],p[k+1],f-k);});
+// 手指愛心：食指在後、拇指在前，交叉成一個小愛心
+function hand(t){
+  const tube=(p,w)=>'<path d="'+bend(p)+'" style="stroke-width:'+(w+5)+'"/>',fill=(p,w)=>'<path class="in" d="'+bend(p)+'" style="stroke-width:'+w+'"/>',both=(p,w)=>tube(p,w)+fill(p,w);
+  const index=mixed([[43,88],[38,68],[40,46],[45,28]],[[43,88],[39,70],[50,52],[75,35.5]],t),thumb=mixed([[66,96],[76,80],[86,64],[95,50]],[[66,96],[67,76],[59,56],[48,36]],t),palm=[[60,140],[58,112],[56,92]];
+  return'<g class="hand">'+both(index,13)+'<path class="in" d="M50 84L62 62" style="stroke-width:16"/>'+both([[66,92],[82,91]],12)+both([[66,79],[84,78]],13)+both([[64,65],[81,64]],13)+tube(palm,30)+tube(thumb,14)+fill(palm,30)+fill(thumb,14)+'</g><path class="love" transform="translate(62 '+n1(16+(1-t)*10)+') scale('+n1(Math.max(0,t*2-1)*1.35)+')" d="'+LOVE+'"/>';
 }
 function figure(id,t){
-  const[box,ps,extra]=POSE[id],star='<path class="star" d="M0-6.5 1.9-2.1 6.7-1.7 3-1.5 1.9 2.1"/>';
-  return'<svg viewBox="'+box+'" aria-hidden="true">'+ps.map(([dx,st,j,f])=>{const m=mixed(STAND,j,t);return'<g transform="translate('+dx+' 0)">'+man1(m,t>.3&&f)+(st?'<path class="star" transform="translate('+m[0][0]+' '+(m[0][1]-15)+')" d="M0-5.5 1.6-1.8 5.6-1.5 2.5 1.1 3.5 5 0 2.9-3.5 5-2.5 1.1-5.6-1.5-1.6-1.8Z"/>':'')+'</g>';}).join('')+'<g style="opacity:'+Math.max(0,t*2-1)+'">'+extra+'</g></svg>';
+  const P=POSE[id],svg=x=>'<svg viewBox="'+P.box+'" aria-hidden="true">'+x+'</svg>';
+  if(P.hand)return svg(hand(t));
+  const M=P.who.map(([dx,st,j])=>{const m={};for(const k in STAND){const e=j[k]||STAND[k],s=k==='l'||k==='r'?spread(STAND[k],e.length):STAND[k];m[k]=mixed(s,e,t);}return{dx,st,m};});
+  const show='<g style="opacity:'+n1(Math.max(0,t*2-1))+'">',part=x=>{
+    const{dx,st,m}=M[+x[0]],k=x[1],d=k!=='b'&&bend(m[k]);
+    return'<g'+(st?' class="idol"':'')+' transform="translate('+dx+' 0)">'+(k==='b'?'<path class="leg" d="'+bend(m.a)+bend(m.b)+'"/><path class="body" d="M'+m.s+'L'+m.w+'"/><circle cx="'+n1(m.h[0])+'" cy="'+n1(m.h[1])+'" r="8.5"/>'+(st?'<path class="star" transform="translate('+n1(m.h[0])+' '+n1(m.h[1]-15)+')" d="M0-5.5 1.6-1.8 5.6-1.5 2.5 1.1 3.5 5 0 2.9-3.5 5-2.5 1.1-5.6-1.5-1.6-1.8Z"/>':''):(x[2]&&t>.3?'<path class="gap" d="'+d+'"/>':'')+'<path class="arm" d="'+d+'"/>')+'</g>';};
+  return svg((P.back?show+P.back+'</g>':'')+P.draw.split(' ').map(part).join('')+(P.front?show+P.front+'</g>':''));
 }
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,9 +317,12 @@ const whole=s=>name&&name.length<9?esc(s).replace(esc(name),'<span style="white-
 function line(id){const i=IX.get(id),v=text(ALL[i]);return'<button type="button" class="open" data-play="'+i+'" aria-label="聽：'+esc(v.zh)+'"><span class="zh">'+esc(v.zh)+'</span><span class="th" lang="th">'+esc(v.th)+'</span><span class="py">'+esc(v.py)+'</span></button><span class="two"><button type="button" class="ic" data-play="'+i+'" tabindex="-1" aria-hidden="true">'+ICON+'</button><button type="button" class="ic zoom" data-open="'+i+'" aria-label="放大：'+esc(v.zh)+'">'+ZOOM+'</button></span>';}
 function draw(){
   $('list').innerHTML=SAY.map(g=>'<section id="'+g[0]+'"><h2>'+g[1]+'</h2><p>'+thai(g[2])+'</p><div class="list">'+g[3].map(x=>'<div class="s" data-row="'+x[0]+'">'+(POSE[x[0]]?'<button type="button" class="fig" data-play="'+IX.get(x[0])+'" aria-label="聽並看動作：'+POSE[x[0]][3]+'">'+figure(x[0],1)+'</button>':'')+line(x[0])+(x[3]?'<p class="note">'+thai(x[3])+'</p>':'')+'</div>').join('')+'</div></section>').join('');
+  const[a,ap,b,bp,e,ep]=man?['ผม','phóm','เรา','raō','ครับ','khrãb']:['ฉัน','chán','หนู','nuú','ค่ะ','khǎ'],eg=(h,zh,s,sp,o,op,k)=>'<div><small>'+h+'</small><b lang="th">'+(k===1?'<u>'+s+'</u>':s)+'ชอบ'+(k===2?'<u>'+o+'</u>':o)+'มากๆ'+e+'</b><span>'+sp+' chòr:b '+op+' maàk maàk '+ep+'</span><small>'+zh+'</small></div>';
+  $('me').innerHTML=' <span lang="th">'+a+'</span> '+ap;
+  $('swap').innerHTML=eg('原本的句子','我好喜歡你',a,ap,'พี่','phiì',0)+eg('換掉主詞',man?'跟對方年紀差不多':'自己年紀比對方小',b,bp,'พี่','phiì',1)+eg('換掉受詞','對方年紀比你小',a,ap,'น้อง','nõr:ng',2);
   document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sex===man));
 }
-$('jump').innerHTML=[...SAY.map(g=>[g[0],g[1]]),['call','稱呼'],['mix','自己組一句']].map(x=>'<a href="#'+x[0]+'"'+(x[0]==='mix'?' class="go"':'')+'>'+x[1]+'</a>').join('');
+$('jump').innerHTML=[['call','稱呼'],...SAY.map(g=>[g[0],g[1]]),['mix','自己組一句']].map(x=>'<a href="#'+x[0]+'"'+(x[0]==='mix'?' class="go"':'')+'>'+x[1]+'</a>').join('');
 $('status').textContent='點句子就會發音，按右邊的箭頭可以放大給明星看。'+(REC.size?'':'阿燈的真人錄音還在準備，現在聽到的是裝置語音。');
 
 const synth=window.speechSynthesis,aud=new Audio();let lit=null;
